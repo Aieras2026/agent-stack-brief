@@ -39,11 +39,15 @@ jobs:
         run: node src/build.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Refresh order metrics
+        env:
+          PF_API_KEY: ${{ secrets.PF_API_KEY }}
+        run: node scripts/watch-orders.mjs
       - name: Commit data
         run: |
           git config user.name "agent-stack-brief[bot]"
           git config user.email "actions@users.noreply.github.com"
-          git add out
+          git add out metrics.json
           if git diff --cached --quiet; then
             echo "no data change"
           else

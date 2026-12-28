@@ -46,7 +46,7 @@ The daily issue, every archived issue, the JSON and the RSS feed are free. A pay
 
 | Workflow | Trigger | What it does |
 |---|---|---|
-| `digest.yml` | daily 06:00 UTC | tests, builds the issue, commits `out/`, deploys GitHub Pages |
+| `digest.yml` | daily 06:00 UTC | tests, builds the issue, refreshes `metrics.json`, commits `out/`, deploys GitHub Pages |
 | `publish-devto.yml` | manual (`workflow_dispatch`) | posts a 7-day issue to DEV with the `api-key` header. The weekly schedule was retired on 2026-12-28 (low traction, duplicate content); dispatch by hand when a topic-specific article is ready |
 | `heartbeat.yml` | daily 06:30 UTC | checks `siteUrl` and `buyUrl`; opens an issue when an endpoint is down |
 | `orders.yml` | every 6 hours | reads paid orders for `productId`, updates `metrics.json` (aggregates only, no buyer data), opens an issue on the first paid order |

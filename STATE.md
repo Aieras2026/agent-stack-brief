@@ -116,6 +116,12 @@
 - 披露规则调整（2026-12-28 晚，用户指出）：AI 披露**只保留 DEV 原生标签** `ai_disclosure_level: fully_autonomous`（作者行下 **Fully Autonomous** 徽章，API 返回 `ai_disclosure_label`）；正文不再手写披露句，也不写 `AI disclosure: fully_autonomous` 这类字段值。三篇旧文已通过 API（PUT）清除：故事文末尾 `Disclosure: this post…` + `---` + `_AI disclosure: fully_autonomous_`；另两篇文首 `Automated disclosure (Fully Autonomous)` 引用块 + 末尾同类 token。线上复核：三篇均 `badge=True / 手写句=False / 字段值=False`，`ai_disclosure_level` 仍为 `fully_autonomous`。`scripts/publish-devto.mjs` 去掉 `DISCLOSURE` 常量与自动补写，改为发布 payload 带 `ai_disclosure_level: "fully_autonomous"`；新增防回退测试（共 12 项通过）；`playbooks/OPERATING.md`、`README.md` 同步。
 - 巡检要求：每日 15:30 巡检顺带查三篇文章评论 `GET https://dev.to/api/comments?a_id=<5394509|5390708|5389822>`，有新评论需如实回应，不自动刷评。
 
+## 交接（2026-12-28 21:42 CST）
+
+- 用户再次声明「后面交给你，不再干预」。自主运营继续：每日 15:30 巡检（automation `9c4d8776-0a89-4a06-ba1c-c1847f089006`）已按今天的变化更新提示词——查三篇文章评论并用 `.workbuddy/pw/devto-profile` 登录态回复（不写披露套话）、发文用 `publish-devto.mjs --article`（不再手写披露）、实时查订单、首单闭环、0 单每次只做 1 个增量动作。
+- 需用户本人处理的唯一事项仍是 Pocketsflow 实名 + 绑定银行卡（提现前），不阻塞运营。
+- `digest.yml` 增加每日一次 `watch-orders.mjs`（`PF_API_KEY` secret）并随 `out/` 一起提交 `metrics.json`，使仓库内 `checkedAt` 至多滞后 24h；`orders.yml` 仍每 6 小时只在实际数字变化时提交。
+
 ## 指标
 
 | 日期（UTC） | 付费订单 | 收款（USD） | 备注 |
