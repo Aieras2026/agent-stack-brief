@@ -1,13 +1,21 @@
 {
   "brand": "Agent Stack Brief",
-  "generatedAt": "2026-12-28T13:42:56.903Z",
+  "generatedAt": "2026-12-28T22:55:24.243Z",
   "window": {
-    "since": "2026-12-27T13:42:56.903Z",
-    "until": "2026-12-28T13:42:56.903Z"
+    "since": "2026-12-27T22:55:24.243Z",
+    "until": "2026-12-28T22:55:24.243Z"
   },
   "sections": {
     "mcp": {
       "items": [
+        {
+          "name": "ac.anticheat/ocean-anticheat",
+          "title": "Ocean Anti-Cheat",
+          "description": "Look up scanned players, read risk scores, create and read Ocean PC scan pins, manage webhooks.",
+          "version": "1.0.0",
+          "transport": "streamable-http",
+          "publishedAt": "2026-12-28T20:48:16.858922Z"
+        },
         {
           "name": "ac.newscience/clinical-evidence",
           "title": "NewScience clinical trial results, PubMed papers and FDA dates",
@@ -31,34 +39,26 @@
       "items": [
         {
           "name": "@storybook/addon-mcp",
-          "version": "11.1.1",
+          "version": "11.1.2",
           "description": "Help agents automatically write and test stories for your UI components",
-          "updated": "2026-12-28T08:14:15.271Z",
+          "updated": "2026-12-28T14:09:54.150Z",
           "weekly": 3586065,
           "url": "https://www.npmjs.com/package/@storybook/addon-mcp"
         },
         {
-          "name": "fallow",
-          "version": "4.1.0",
-          "description": "Keep TypeScript and JavaScript codebases clean without reading every line. Catches dead code, duplication, architecture rule violations…",
-          "updated": "2026-12-27T15:28:48.532Z",
-          "weekly": 3168950,
-          "url": "https://www.npmjs.com/package/fallow"
-        },
-        {
           "name": "@storybook/mcp",
-          "version": "11.1.1",
+          "version": "11.1.2",
           "description": "MCP server that serves knowledge about your components based on your Storybook stories and documentation",
-          "updated": "2026-12-28T08:12:24.830Z",
+          "updated": "2026-12-28T14:07:24.900Z",
           "weekly": 2448577,
           "url": "https://www.npmjs.com/package/@storybook/mcp"
         },
         {
           "name": "eve",
-          "version": "1.29.0",
+          "version": "1.30.0",
           "description": "Filesystem-first framework for durable backend AI agents. Run `eve init <name> --non-interactive` first to create a new project (scaffolds…",
-          "updated": "2026-12-27T13:50:08.913Z",
-          "weekly": 1954031,
+          "updated": "2026-12-28T16:02:07.418Z",
+          "weekly": 1979783,
           "url": "https://www.npmjs.com/package/eve"
         },
         {
@@ -70,12 +70,20 @@
           "url": "https://www.npmjs.com/package/agent-device"
         },
         {
-          "name": "@bytebase/dbhub",
-          "version": "2.9.0",
-          "description": "Token-efficient database MCP server for PostgreSQL, MySQL, and other SQL databases",
-          "updated": "2026-12-27T17:00:34.131Z",
-          "weekly": 1024776,
-          "url": "https://www.npmjs.com/package/@bytebase/dbhub"
+          "name": "@posthog/mcp",
+          "version": "1.17.0",
+          "description": "PostHog SDK for Model Context Protocol (MCP) servers — tracks tool usage, intent, and identity",
+          "updated": "2026-12-28T20:20:36.449Z",
+          "weekly": 1147698,
+          "url": "https://www.npmjs.com/package/@posthog/mcp"
+        },
+        {
+          "name": "@lovable.dev/mcp-js",
+          "version": "3.8.0",
+          "description": "Author MCP servers for Lovable apps. Declare tools with defineTool, register them in defineMcp, and a framework adapter (TanStack or…",
+          "updated": "2026-12-28T10:57:57.242Z",
+          "weekly": 881312,
+          "url": "https://www.npmjs.com/package/@lovable.dev/mcp-js"
         }
       ],
       "warnings": []
@@ -84,18 +92,18 @@
       "items": [
         {
           "repo": "modelcontextprotocol/registry",
-          "tag": "v1.8.46",
-          "name": "v1.8.46",
-          "url": "https://github.com/modelcontextprotocol/registry/releases/tag/v1.8.46",
-          "publishedAt": "2026-12-28T10:40:41Z",
+          "tag": "v1.8.47",
+          "name": "v1.8.47",
+          "url": "https://github.com/modelcontextprotocol/registry/releases/tag/v1.8.47",
+          "publishedAt": "2026-12-28T19:05:53Z",
           "prerelease": false
         },
         {
           "repo": "openai/codex",
-          "tag": "rust-v0.181.0-alpha.33",
-          "name": "0.181.0-alpha.33",
-          "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.33",
-          "publishedAt": "2026-12-28T06:53:21Z",
+          "tag": "rust-v0.181.0-alpha.34",
+          "name": "0.181.0-alpha.34",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.34",
+          "publishedAt": "2026-12-28T17:39:14Z",
           "prerelease": true
         }
       ],
@@ -106,18 +114,10 @@
         {
           "title": "FastAPI now supports MCP (powered by FastMCP)",
           "url": "https://fastapi.tiangolo.com/tutorial/mcp/",
-          "points": 11,
-          "comments": 2,
+          "points": 177,
+          "comments": 44,
           "hnUrl": "https://news.ycombinator.com/item?id=51086720",
           "createdAt": "2026-12-28T12:43:26Z"
-        },
-        {
-          "title": "AI agents struggle to adapt in conversation",
-          "url": "https://www.mpg.de/27161166/ai-agents-struggle-to-adapt-to-their-communication-partner-in-a-conversation",
-          "points": 5,
-          "comments": 0,
-          "hnUrl": "https://news.ycombinator.com/item?id=51077868",
-          "createdAt": "2026-12-27T20:28:47Z"
         }
       ],
       "warnings": []
@@ -129,27 +129,19 @@
     "devto": {
       "items": [
         {
-          "title": "Day 49/90: Building a Read-Only MCP Server and Verifying Backend Security",
-          "url": "https://dev.to/rimsha_kanwal/day-4990-building-a-read-only-mcp-server-and-verifying-backend-security-311n",
-          "author": "Rimsha Kanwal",
-          "reactions": 10,
-          "comments": 3,
-          "publishedAt": "2026-12-27T16:29:18Z"
-        },
-        {
-          "title": "Keeping your MCP server's Agent Skill current",
-          "url": "https://dev.to/gunnargrosch/keeping-your-mcp-servers-agent-skill-current-2ec5",
-          "author": "Gunnar Grosch",
-          "reactions": 7,
-          "comments": 2,
-          "publishedAt": "2026-12-27T14:45:57Z"
+          "title": "I Built an AI Agent for Blender. Then the Phone Rang.",
+          "url": "https://dev.to/dansasser/i-built-an-ai-agent-for-blender-then-the-phone-rang-4hjh",
+          "author": "Daniel T Sasser II",
+          "reactions": 21,
+          "comments": 1,
+          "publishedAt": "2026-12-28T15:00:00Z"
         },
         {
           "title": "Claude Haiku Paid My Test Refund Twice After One MCP Error",
           "url": "https://dev.to/vladimir_beskorovainyi/claude-haiku-paid-my-test-refund-twice-after-one-mcp-error-4hi9",
           "author": "Vladimir Beskorovainyi",
-          "reactions": 1,
-          "comments": 4,
+          "reactions": 2,
+          "comments": 5,
           "publishedAt": "2026-12-28T04:38:46Z"
         }
       ],
