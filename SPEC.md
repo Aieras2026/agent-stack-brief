@@ -29,7 +29,7 @@
 
 - 现金成本：$0（GitHub public 仓库 + Actions 免费额度 + Pages + Pocketsflow 无月费）。
 - 我的持续投入：零（脚本无外部依赖、无 LLM 调用、无数据库）。
-- 失效模式：某个数据源改接口或失败 → 该分区为空、其余照常，且简报会在摘要下方印出 **Coverage note** 点名失败的源与原因，页脚固定列出 `Sources checked: … ✓/✗`（已写入 HTML / Markdown；警告详情仍在 `sections[k].warnings` 与构建日志）；全部失败 → 仍会生成一期只有页脚的简报（可在 `build.mjs` 加「为空则不发布」开关，当前未加）。
+- 失效模式：某个数据源改接口或失败 → 该分区为空、其余照常，且简报会在摘要下方印出 **Coverage note** 点名失败的源与原因，页脚固定列出 `Sources checked: … ✓/✗`（已写入 HTML / Markdown；警告详情仍在 `sections[k].warnings` 与构建日志）；列表型源（MCP 100 / npm 50 / DEV 20 行分页）返回行数低于 10 / 5 / 3 时同样记 warning 并进 Coverage note，满页但窗口内 0 条仍算正常安静日；全部失败 → 仍会生成一期只有页脚的简报（可在 `build.mjs` 加「为空则不发布」开关，当前未加）。
 
 ## 4. 运营节奏（详见 playbooks/OPERATING.md）
 
