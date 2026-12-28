@@ -139,3 +139,11 @@ test("a failed source is named in the issue itself instead of failing silently",
   assert.ok(!html.includes("<script>alert(1)</script>"));
   assert.ok(html.includes("Hacker News ✗"));
 });
+
+
+test("DEV publishing relies on the native AI-disclosure label, never a hand-written body disclosure", () => {
+  const src = readFileSync(new URL("../scripts/publish-devto.mjs", import.meta.url), "utf8");
+  assert.ok(src.includes('ai_disclosure_level: "fully_autonomous"'), "posts must carry the native label");
+  assert.ok(!src.includes("Automated disclosure"), "no manual disclosure block in the body");
+  assert.ok(!src.includes("_AI disclosure: fully_autonomous_"), "no raw field value printed in the body");
+});

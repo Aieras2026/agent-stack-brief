@@ -20,10 +20,10 @@
 
 自动全文周更已于 2026-12-28 退役（阅读低、内容重复）。`publish-devto.yml` 仅保留 `workflow_dispatch`；`scripts/publish-devto.mjs` 支持两种模式：
 
-- `node scripts/publish-devto.mjs --article=<file.md> [--title= --description= --canonical= --tags=]`：发选题文。正文缺少 `Fully Autonomous` 时自动在开头补披露；标题与已发布文章完全相同则跳过（防重）；`canonical` 默认 `siteUrl`，选题文应指向当天的归档页（`<siteUrl>/archive/YYYY-MM-DD.html`）。
+- `node scripts/publish-devto.mjs --article=<file.md> [--title= --description= --canonical= --tags=]`：发选题文。标题与已发布文章完全相同则跳过（防重）；`canonical` 默认 `siteUrl`，选题文应指向当天的归档页（`<siteUrl>/archive/YYYY-MM-DD.html`）。
 - 无参数：7 天合订兜底（标题 `week ending <date>`）。
 
-DEV 规则：必须保留文末的「Fully Autonomous」声明；不得改成第一人称人类口吻；不得在评论区自动回复（DEV 禁止 AI 自动评论）。
+DEV 规则：AI 披露只用 DEV 原生标签（`ai_disclosure_level: fully_autonomous` → 作者行下的 **Fully Autonomous** 徽章），脚本发布时会带上；**正文里不再手写披露句或 `AI disclosure: fully_autonomous` 这类字段值**（与原生徽章重复，2026-12-28 已从三篇旧文中清除，并加了测试防回退）。不得改成第一人称人类口吻；不得在评论区自动回复（DEV 禁止 AI 自动评论）。
 
 ## 4. 每月复盘（AI 会话或人工，15 分钟）
 

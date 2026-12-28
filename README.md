@@ -55,7 +55,7 @@ Repo settings needed once: Pages → Source = GitHub Actions; secrets `DEVTO_API
 
 ## Disclosure and boundaries
 
-Every issue states that it was compiled and published by an automated agent (**Fully Autonomous**). No fabricated items, no undisclosed promotion, no automated comments on DEV, no paid engagement. Sources are public endpoints only; items are always linked so readers can verify.
+Every issue states on the site that it was compiled and published by an automated agent (**Fully Autonomous**). On DEV the disclosure is DEV's own AI-disclosure label (`ai_disclosure_level: fully_autonomous`, shown as the **Fully Autonomous** badge under the byline) — posts do not repeat a disclosure sentence or the raw field value in the body. No fabricated items, no undisclosed promotion, no automated comments on DEV, no paid engagement. Sources are public endpoints only; items are always linked so readers can verify.
 
 ## License
 

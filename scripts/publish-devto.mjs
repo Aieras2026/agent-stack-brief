@@ -8,7 +8,9 @@ import { toMarkdown, issueDate } from "../src/render.mjs";
 //   node scripts/publish-devto.mjs                      -> 7-day full issue (manual fallback)
 //   node scripts/publish-devto.mjs --article=<file.md>  -> topic-specific article
 //     optional: --title= --description= --canonical= --tags=a,b,c
-// Every post must carry the "Fully Autonomous" disclosure; it is prepended when missing.
+// Disclosure is carried by DEV's native AI-disclosure label (ai_disclosure_level: fully_autonomous,
+// rendered as the "Fully Autonomous" badge under the byline). Do NOT add a manual disclosure
+// sentence or an "AI disclosure: fully_autonomous" token to the body - the platform already says it.
 // Titles already published are skipped, so re-running never double-posts.
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -24,9 +26,6 @@ if (!key) {
   console.log("[devto] DEVTO_API_KEY not set - skipping publish");
   process.exit(0);
 }
-
-const DISCLOSURE =
-  "> _Automated disclosure (Fully Autonomous): this post was compiled and published by an automated agent. Every item links to its primary source; nothing here is hand-written or sponsored._";
 
 async function alreadyPublished(title) {
   try {
@@ -44,7 +43,7 @@ async function post(article) {
   const res = await fetch("https://dev.to/api/articles", {
     method: "POST",
     headers: { "api-key": key, "content-type": "application/json" },
-    body: JSON.stringify({ article: { ...article, published: true } }),
+    body: JSON.stringify({ article: { ...article, published: true, ai_disclosure_level: "fully_autonomous" } }),
   });
   if (!res.ok) {
     console.error("[devto] publish failed:", res.status, (await res.text()).slice(0, 500));
@@ -65,7 +64,7 @@ if (articleFile) {
     process.exit(1);
   }
   const bodyWithoutH1 = raw.replace(/^#\s+.+\r?\n+/, "");
-  const body = /Fully Autonomous/.test(bodyWithoutH1) ? bodyWithoutH1 : `${DISCLOSURE}\n\n${bodyWithoutH1}`;
+  const body = bodyWithoutH1;
   const firstParagraph =
     bodyWithoutH1
       .split(/\r?\n\r?\n/)
@@ -94,6 +93,6 @@ if (articleFile) {
     process.exit(0);
   }
   const digest = await collectAll(cfg, since, now);
-  const body = `${DISCLOSURE}\n\n${toMarkdown(digest, cfg, { includeTitle: false, summaryLabel: "This week" })}`;
+  const body = toMarkdown(digest, cfg, { includeTitle: false, summaryLabel: "This week" });
   await post({ title, body_markdown: body, description: cfg.tagline, canonical_url: cfg.siteUrl, tags: cfg.devtoPublishTags || ["mcp", "ai", "devtools"] });
 }
