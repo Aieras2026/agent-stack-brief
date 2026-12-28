@@ -7,7 +7,8 @@
 - 正式站点：https://aieras2026.github.io/agent-stack-brief/
 - 结账页（产品页）：https://aiera.pocketsflow.com/agent-stack-brief
 - 后台产品 ID：`6b31d0811a0304738e7c09c2`（slug `agent-stack-brief`，PWYW min $1）
-- DEV 账号：`aieras2026`（首篇周报：https://dev.to/aieras2026/agent-stack-brief-week-ending-2026-12-28-d2 ，2026-12-28 03:18 UTC）
+- DEV 账号：`aieras2026`（周报：https://dev.to/aieras2026/agent-stack-brief-week-ending-2026-12-28-d2 ，2026-12-28 03:18 UTC；故事文：https://dev.to/aieras2026/a-daily-mcp-changelog-with-no-human-in-the-loop-the-stack-and-day-one-5g16 ，2026-12-28 05:07 UTC，id 5390708）
+- 定价呈现核验（2026-12-28）：买家可见面全部为付费价——产品页 `$1.00+`、按钮 `Support — from $1`、店铺卡片 `From $1.00`、结账页合计 `$1.00` / `Pay $1.00`；输入 0 或 0.5 被拦截（toast `Pay want price must be at least 1 USD`），不会进入结账。API `price: 0` 仅是 PWYW 的基础价字段（`payWant: true, minPrice: 1`），不对买家展示，无需改动
 
 ## 首单计时
 
@@ -16,7 +17,19 @@
 | T0 决定执行 | 2026-12-28 02:30 | 用户拍板「一步步实现」 |
 | T1 结账上线 | 2026-12-28 03:01 | Pocketsflow 产品发布；正式站点 CTA 实测可走通到结账页（Pay $1.00） |
 | T1.5 首次引流 | 2026-12-28 03:18 | 首篇 DEV 周报发布（带 Fully Autonomous 披露、canonical 指向站点） |
+| T1.6 第二篇引流 | 2026-12-28 05:07 | DEV 故事文（非周报）发布：流水线 + 当日真实数据 + 首日 0 单基线，id 5390708 |
 | T2 首单 | 待定 | 第一笔真实第三方付款；用时 = T2 − T1；由 `orders.yml` 每 6 小时监测并自动开 Issue |
+
+## 流量是当前瓶颈
+
+页面与 CTA 已就绪（转化链路实测畅通），0 单的原因是没有足够真实流量。可用免费渠道只有 dev.to 与 GitHub；策略为高频发布有用内容 + 站内 SEO 沉淀，不刷量、不群发。
+
+| 日期（UTC） | 动作 | 链接 | 当时结果 |
+|---|---|---|---|
+| 2026-12-28 03:18 | dev.to 周报（首篇） | 同上方周报链接 | 10 阅读 / 0 反应 / 0 单（11:30 观察） |
+| 2026-12-28 05:07 | dev.to 故事文（第二篇） | 同上方故事文链接 | 刚发布，待观察 |
+
+注：2026-12-28 当日的增量曝光动作已执行，15:30 自主巡检不再发新帖。
 
 ## 已完成
 
@@ -51,3 +64,6 @@
 - 2026-12-28：用户拍板「按这个一步步实现」，进入 L1 发布。
 - 2026-12-28：用户提供 Pocketsflow API key；建品、挂交付文件、发布，启用 Pages，接入订单监测。
 - 2026-12-28：用户提供 DEV API key 并声明不再干预；接入 DEV 周更并发布首篇周报，系统进入无人值守。
+- 2026-12-28：用户交权并限定只统计本产品订单；新建每日 15:30 自主巡检。
+- 2026-12-28：定价复核结论——「$0」仅存在于 API/后台的 PWYW 基础价字段，买家可见面均为「From $1.00 / $1.00 / from $1」，且 <$1 的输入被前端拦截；文案不改。
+- 2026-12-28：确认瓶颈是流量而非页面，发布第二篇 dev.to 故事文（非周报）作为当日增量动作，并在 STATE.md 标注避免 15:30 巡检重复发帖。
