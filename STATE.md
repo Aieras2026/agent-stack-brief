@@ -105,6 +105,14 @@
 
 审计后引流：使用新版脚本 `--article` 模式发布选题文《Storybook's MCP addon reports 3.5M weekly downloads — what shipped in the agent stack today》（id 5394509，2026-12-28 12:04 UTC，tags mcp/ai/devtools，canonical 指 `archive/2026-12-28.html`）。
 
+## 读者反馈（2026-12-28 12:18 UTC）
+
+- Youngsol Kim（`youngsol_kim`）在故事文（id 5390708，评论 id_code `42abl`）留言：问源失败导致简报仍发布时，简报本身是否会说明哪个源缺失，并称遇到过「静默失败」。
+- 核实：属实——`sections[k].warnings` 原先只打印在构建日志，HTML/Markdown 不呈现，空分区被直接省略。
+- 已修（commit `0821cd8`，CI success，线上已验证）：新增 `coverage(d)` / `coverageLine(d)`；任何源有 warnings 时，摘要下方渲染 **Coverage note** 点名失败的源与原因（HTML `.cov` 告警框 / Markdown 引用块，已转义）；每期页脚固定输出 `Sources checked: MCP Registry ✓ · GitHub Releases ✓ · npm registry ✓ · OSV ✓ · Hacker News ✓ · DEV ✗`；部分失败（GitHub 按仓库、OSV 按包）同样标 ✗；测试新增 2 项（共 11 项通过）；README/SPEC 同步。当前线上全 ✓，无告警框。
+- 回复状态：DEV 公开 API 无写评论接口（`POST /api/comments` 404），本机浏览器无 dev.to 登录态，回复稿已给出，待人工粘贴。
+- 巡检要求：每日 15:30 巡检顺带查三篇文章评论 `GET https://dev.to/api/comments?a_id=<5394509|5390708|5389822>`，有新评论需如实回应，不自动刷评。
+
 ## 指标
 
 | 日期（UTC） | 付费订单 | 收款（USD） | 备注 |
