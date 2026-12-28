@@ -35,7 +35,7 @@
 
 | 频率 | 动作 | 执行者 |
 |---|---|---|
-| 每日 06:00 UTC | 构建 → 提交 → 部署 Pages | `digest.yml` |
+| 每日 06:00 UTC | 构建 → 提交 → 部署 Pages → 部署后提交 IndexNow（`scripts/indexnow.mjs`，首页 + 归档索引 + 最近 3 期归档；200/202 为接受，失败不阻断部署） | `digest.yml` |
 | 每周 1–2 篇（手动 `workflow_dispatch` 或 `scripts/publish-devto.mjs --article=<md>`） | 选题型原创文发 DEV（带 Fully Autonomous 声明，canonical 指向站内归档页）；每周一自动全文搬运已于 2026-12-28 退役 | 人工 / AI 会话 + `publish-devto.yml` |
 | 每日 06:30 UTC | 心跳：站点与结账链接可达性 | `heartbeat.yml` |
 | 每月（AI 会话） | 读 Pocketsflow 数据 → 更新 `STATE.md` → 按判据决策 | 任意会话按 OPERATING.md 执行 |

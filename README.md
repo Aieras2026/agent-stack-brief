@@ -29,6 +29,7 @@ Outputs under `out/`:
 | `history.json` | All issues, newest first |
 | `rss.xml` | Feed |
 | `sitemap.xml`, `robots.txt` | Crawler discovery for the archive |
+| `<indexNowKey>.txt` | IndexNow key file served at the site root (the key is public by design) |
 
 ## Configuration
 
@@ -37,6 +38,7 @@ All knobs live in `config.json`: brand, tagline, `siteUrl`, `buyUrl`, `price`, `
 - `siteUrl` is `https://aieras2026.github.io/agent-stack-brief/`.
 - `buyUrl` is `https://aiera.pocketsflow.com/agent-stack-brief` (pay-what-you-want, minimum $1). If it is ever cleared, the support CTA is omitted from the HTML and Markdown instead of shipping a broken button.
 - `productId` is the Pocketsflow product id used by the order watcher (`scripts/watch-orders.mjs`).
+- `indexNowKey` is the public IndexNow key; `build.mjs` writes it to `out/<key>.txt` and `scripts/indexnow.mjs` submits the pages that change with each issue (home, archive index, last three archive pages) to `api.indexnow.org` after deploy. Accepted = HTTP 200/202.
 
 ## Support
 
@@ -46,7 +48,7 @@ The daily issue, every archived issue, the JSON and the RSS feed are free. A pay
 
 | Workflow | Trigger | What it does |
 |---|---|---|
-| `digest.yml` | daily 06:00 UTC | tests, builds the issue, refreshes `metrics.json`, commits `out/`, deploys GitHub Pages |
+| `digest.yml` | daily 06:00 UTC | tests, builds the issue, refreshes `metrics.json`, commits `out/`, deploys GitHub Pages, pings IndexNow |
 | `publish-devto.yml` | manual (`workflow_dispatch`) | posts a 7-day issue to DEV with the `api-key` header. The weekly schedule was retired on 2026-12-28 (low traction, duplicate content); dispatch by hand when a topic-specific article is ready |
 | `heartbeat.yml` | daily 06:30 UTC | checks `siteUrl` and `buyUrl`; opens an issue when an endpoint is down |
 | `orders.yml` | every 6 hours | reads paid orders for `productId`, updates `metrics.json` (aggregates only, no buyer data), opens an issue on the first paid order |

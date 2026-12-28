@@ -78,6 +78,13 @@
 2. dev.to 改版：停自动全文周更，改每周 1–2 篇原始选题文，canonical 指站内归档页
 3. 转化文案：产品页/交付说明/README 写清 "免费每日简报 + $1 起支持"，kit 表述改为便利包
 
+## 流量优化（2026-12-29，用户拍板按建议顺序执行，先做 IndexNow）
+
+- 数据基线（2026-12-28 23:25 UTC，dev.to 账号接口）：故事文 26 阅读 / 0 反应 / 4 评论；周报 10 阅读；选题文 0 阅读（发布约 11h）。结论：dev.to 新号发帖自然分发≈0，互动是唯一已验证曝光；站内 SEO 刚上线，处于索引等待期。
+- 优化方向清单（已给用户）：① 搜索引擎收录（IndexNow / GSC / JSON-LD）② 需求型常青聚合页 ③ dev.to 从发帖改为参与 ④ GitHub（awesome list PR、Release）⑤ 月报数据资产换外链 ⑥ 新渠道 HN/Reddit/X（需用户授权，不擅自开）；转化侧低优先。
+- **① IndexNow 已上线**（commit `bb9757a`，digest CI success）：`config.indexNowKey` 公开密钥（`1bc677f8212562f54ca49ed960661443`），`build.mjs` 写入 `out/<key>.txt` 并在站点根目录可访问（实测 200 text/plain）；`scripts/indexnow.mjs` 先确认密钥文件可达，再 POST 首页、`/archive/`、最近 3 期归档页到 `api.indexnow.org/indexnow`（200/202 接受，非 2xx 退出 1）；`digest.yml` 在 `deploy-pages` 后执行该步（`continue-on-error`，不阻断部署）。CI 实测步骤 success；本地执行返回 `200 submitted=3`。测试新增 `test/indexnow.test.mjs` 共 17 项通过。
+- 下一步：① 剩 GSC/Bing Webmaster（需用户登录账号验证）与 JSON-LD；② 第一个常青聚合页 + ③ dev.to 参与 2–3 个讨论；④ 1 个 awesome list PR；⑤ 等 3 周数据；⑥ 等用户授权。站点统计目前缺失（建议 GoatCounter 或 GA4，需用户开账号）。
+
 ## 待办
 
 - [ ] Pocketsflow 实名 + 国内银行卡（提现前）
