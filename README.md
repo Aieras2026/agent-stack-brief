@@ -28,8 +28,9 @@ Outputs under `out/`:
 
 All knobs live in `config.json`: brand, tagline, `siteUrl`, `buyUrl`, `price`, `windowHours`, source queries, watch lists and per-section limits. Change behaviour there, not in code.
 
-- `siteUrl` is already set to `https://aieras2026.github.io/agent-stack-brief/`.
-- `buyUrl` stays empty until the Pocketsflow checkout exists. While it is empty, the support CTA is omitted from the HTML and Markdown instead of shipping a broken button. Paste the checkout link and the next build turns it on.
+- `siteUrl` is `https://aieras2026.github.io/agent-stack-brief/`.
+- `buyUrl` is `https://aiera.pocketsflow.com/agent-stack-brief` (pay-what-you-want, minimum $1). If it is ever cleared, the support CTA is omitted from the HTML and Markdown instead of shipping a broken button.
+- `productId` is the Pocketsflow product id used by the order watcher (`scripts/watch-orders.mjs`).
 - WorkBuddy hosted preview (index only, requires the share code): `https://agent-stack-brief.app.workbuddy.host/?sharecode=WZCTJH6URT`
 
 ## How it runs itself
@@ -39,8 +40,9 @@ All knobs live in `config.json`: brand, tagline, `siteUrl`, `buyUrl`, `price`, `
 | `digest.yml` | daily 06:00 UTC | tests, builds the issue, commits `out/`, deploys GitHub Pages |
 | `publish-devto.yml` | weekly, Mon 07:00 UTC | builds a 7-day issue and posts it to DEV with the `api-key` header (skips if `DEVTO_API_KEY` is unset or this week's title already exists) |
 | `heartbeat.yml` | daily 06:30 UTC | checks `siteUrl` and `buyUrl`; opens an issue when an endpoint is down |
+| `orders.yml` | every 6 hours | reads paid orders for `productId`, updates `metrics.json` (aggregates only, no buyer data), opens an issue on the first paid order |
 
-Repo settings needed once: Pages → Source = GitHub Actions; secret `DEVTO_API_KEY`; Actions read/write permission for `GITHUB_TOKEN` (the default with `permissions:` in the workflow).
+Repo settings needed once: Pages → Source = GitHub Actions; secrets `DEVTO_API_KEY` (optional) and `PF_API_KEY` (Pocketsflow live API key, needed by `orders.yml`); Actions read/write permission for `GITHUB_TOKEN` (the default with `permissions:` in the workflow).
 
 ## Disclosure and boundaries
 

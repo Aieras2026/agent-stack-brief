@@ -4,6 +4,7 @@
   "tagline": "A daily, source-linked changelog of the tools developers use to build and run AI agents.",
   "siteUrl": "https://aieras2026.github.io/agent-stack-brief/",
   "buyUrl": "https://aiera.pocketsflow.com/agent-stack-brief",
+  "productId": "6b31d0811a0304738e7c09c2",
   "price": {
     "model": "pwyw",
     "minUsd": 1,

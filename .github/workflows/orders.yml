@@ -1,0 +1,44 @@
+name: orders
+
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check paid orders for the product
+        id: check
+        env:
+          PF_API_KEY: ${{ secrets.PF_API_KEY }}
+        run: node scripts/watch-orders.mjs
+      - name: Commit metrics when the numbers change
+        run: |
+          if [ -z "$(git status --porcelain -- metrics.json)" ]; then
+            echo "no metric change"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add metrics.json
+          git commit -m "chore(metrics): paid=${{ steps.check.outputs.paid_orders }}"
+          git pull --rebase -q origin main
+          git push
+      - name: Open an issue on the first paid order
+        if: steps.check.outputs.first_order == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue create \
+            --title "First paid order" \
+            --body "First paid order detected at ${{ steps.check.outputs.first_order_at }} (UTC). Orders dashboard: https://app.pocketsflow.com/orders"
