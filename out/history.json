@@ -2,13 +2,13 @@
   {
     "date": "2026-12-28",
     "file": "digest-2026-12-28.md",
-    "total": 11,
+    "total": 12,
     "bySection": {
       "mcp": 2,
       "gh": 2,
       "npm": 6,
       "osv": 0,
-      "hn": 0,
+      "hn": 1,
       "devto": 1
     }
   }
