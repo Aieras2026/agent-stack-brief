@@ -1,9 +1,9 @@
 {
   "brand": "Agent Stack Brief",
-  "generatedAt": "2026-12-28T13:14:06.646Z",
+  "generatedAt": "2026-12-28T13:22:17.711Z",
   "window": {
-    "since": "2026-12-27T13:14:06.646Z",
-    "until": "2026-12-28T13:14:06.646Z"
+    "since": "2026-12-27T13:22:17.711Z",
+    "until": "2026-12-28T13:22:17.711Z"
   },
   "sections": {
     "mcp": {
@@ -103,6 +103,14 @@
     },
     "hn": {
       "items": [
+        {
+          "title": "FastAPI now supports MCP (powered by FastMCP)",
+          "url": "https://fastapi.tiangolo.com/tutorial/mcp/",
+          "points": 5,
+          "comments": 0,
+          "hnUrl": "https://news.ycombinator.com/item?id=51086720",
+          "createdAt": "2026-12-28T12:43:26Z"
+        },
         {
           "title": "AI agents struggle to adapt in conversation",
           "url": "https://www.mpg.de/27161166/ai-agents-struggle-to-adapt-to-their-communication-partner-in-a-conversation",
