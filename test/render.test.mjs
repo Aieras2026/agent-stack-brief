@@ -147,3 +147,43 @@ test("DEV publishing relies on the native AI-disclosure label, never a hand-writ
   assert.ok(!src.includes("Automated disclosure"), "no manual disclosure block in the body");
   assert.ok(!src.includes("_AI disclosure: fully_autonomous_"), "no raw field value printed in the body");
 });
+
+test("issue HTML carries Article JSON-LD and an RSS autodiscovery link", () => {
+  const canonical = "https://aieras2026.github.io/agent-stack-brief/archive/2026-12-28.html";
+  const html = toHtml(digest, cfgWithBuy, { canonical });
+  assert.ok(html.includes('<link rel="alternate" type="application/rss+xml"'));
+  const m = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(m, "JSON-LD block missing");
+  const ld = JSON.parse(m[1]);
+  assert.equal(ld["@context"], "https://schema.org");
+  assert.equal(ld["@type"], "Article");
+  assert.equal(ld.headline, "Agent Stack Brief — 2026-12-28");
+  assert.equal(ld.url, canonical);
+  assert.equal(ld.mainEntityOfPage, canonical);
+  assert.equal(ld.datePublished, digest.generatedAt);
+  assert.equal(ld.author.name, "Agent Stack Brief");
+});
+
+test("JSON-LD escapes '<' so hostile text cannot break out of the script tag", () => {
+  const hostile = structuredClone(digest);
+  hostile.sections.mcp.items[0].title = "</script><script>alert(1)</script>";
+  const html = toHtml(hostile, cfgWithBuy);
+  assert.ok(!html.includes("</script><script>alert(1)</script>"));
+  const m = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(m);
+  assert.ok(JSON.parse(m[1]).description.length > 0, "JSON-LD still parses");
+});
+
+test("archive index carries a CollectionPage JSON-LD listing its issues", () => {
+  const history = [
+    { date: "2026-12-28", total: 6, bySection: { mcp: 1 } },
+    { date: "2026-12-27", total: 3, bySection: { mcp: 0 } },
+  ];
+  const idx = toArchiveIndex(history, cfg);
+  const m = idx.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(m);
+  const ld = JSON.parse(m[1]);
+  assert.equal(ld["@type"], "CollectionPage");
+  assert.equal(ld.hasPart.length, 2);
+  assert.equal(ld.hasPart[0].url, "https://aieras2026.github.io/agent-stack-brief/archive/2026-12-28.html");
+});

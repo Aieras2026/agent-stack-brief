@@ -162,6 +162,33 @@ function htmlSection(title, items, render) {
   return `<section><h2>${esc(title)}</h2><ul>${items.map((i) => render(i)).join("")}</ul></section>`;
 }
 
+// JSON-LD for crawlers (Article per issue). "<" is escaped so content can never close the script tag.
+function jsonLd(obj) {
+  return `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, "\\u003c")}</script>`;
+}
+
+export function issueJsonLd(d, cfg, opts = {}) {
+  const base = siteBase(cfg);
+  const date = issueDate(d.generatedAt);
+  const canonical = opts.canonical || `${base}/`;
+  const c = counts(d);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: `${cfg.brand} — ${date}`,
+    description: `${date}: ${summaryLine(c)} — ${cfg.tagline}`,
+    datePublished: d.generatedAt || date,
+    dateModified: d.generatedAt || date,
+    url: canonical,
+    mainEntityOfPage: canonical,
+    image: `${base}/cover.jpg`,
+    inLanguage: "en",
+    isAccessibleForFree: true,
+    author: { "@type": "Organization", name: cfg.brand },
+    publisher: { "@type": "Organization", name: cfg.brand, logo: { "@type": "ImageObject", url: `${base}/cover-square.jpg` } },
+  };
+}
+
 export function toHtml(d, cfg, opts = {}) {
   const date = issueDate(d.generatedAt);
   const base = siteBase(cfg);
@@ -208,6 +235,8 @@ export function toHtml(d, cfg, opts = {}) {
 <meta name="twitter:title" content="${esc(`${cfg.brand} — ${date}`)}">
 <meta name="twitter:description" content="${esc(desc)}">
 <meta name="twitter:image" content="${esc(`${base}/cover.jpg`)}">
+<link rel="alternate" type="application/rss+xml" title="${esc(cfg.brand)} RSS" href="${esc(`${base}/rss.xml`)}">
+${jsonLd(issueJsonLd(d, cfg, { canonical }))}
 <style>${STYLE}</style></head><body><main>
 <nav class="nav"><a href="${esc(base)}/">Today</a><a href="${esc(base)}/archive/">Archive</a><a href="${esc(base)}/rss.xml">RSS</a></nav>
 <h1>${esc(cfg.brand)} — ${esc(date)}</h1>
@@ -235,6 +264,14 @@ export function toArchiveIndex(history, cfg) {
 <title>${esc(cfg.brand)} — Archive</title>
 <meta name="description" content="Every issue of ${esc(cfg.brand)}. ${esc(cfg.tagline)}">
 <link rel="canonical" href="${esc(base)}/archive/">
+<link rel="alternate" type="application/rss+xml" title="${esc(cfg.brand)} RSS" href="${esc(base)}/rss.xml">
+${jsonLd({
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: `${cfg.brand} — Archive`,
+  url: `${base}/archive/`,
+  hasPart: history.slice(0, 50).map((h) => ({ "@type": "Article", headline: `${cfg.brand} — ${h.date}`, url: `${base}/archive/${h.date}.html`, datePublished: h.date })),
+})}
 <style>${STYLE}</style></head><body><main>
 <nav class="nav"><a href="${esc(base)}/">Today</a><a href="${esc(base)}/archive/">Archive</a><a href="${esc(base)}/rss.xml">RSS</a></nav>
 <h1>${esc(cfg.brand)} — Archive</h1>
