@@ -83,7 +83,11 @@
 - 数据基线（2026-12-28 23:25 UTC，dev.to 账号接口）：故事文 26 阅读 / 0 反应 / 4 评论；周报 10 阅读；选题文 0 阅读（发布约 11h）。结论：dev.to 新号发帖自然分发≈0，互动是唯一已验证曝光；站内 SEO 刚上线，处于索引等待期。
 - 优化方向清单（已给用户）：① 搜索引擎收录（IndexNow / GSC / JSON-LD）② 需求型常青聚合页 ③ dev.to 从发帖改为参与 ④ GitHub（awesome list PR、Release）⑤ 月报数据资产换外链 ⑥ 新渠道 HN/Reddit/X（需用户授权，不擅自开）；转化侧低优先。
 - **① IndexNow 已上线**（commit `bb9757a`，digest CI success）：`config.indexNowKey` 公开密钥（`1bc677f8212562f54ca49ed960661443`），`build.mjs` 写入 `out/<key>.txt` 并在站点根目录可访问（实测 200 text/plain）；`scripts/indexnow.mjs` 先确认密钥文件可达，再 POST 首页、`/archive/`、最近 3 期归档页到 `api.indexnow.org/indexnow`（200/202 接受，非 2xx 退出 1）；`digest.yml` 在 `deploy-pages` 后执行该步（`continue-on-error`，不阻断部署）。CI 实测步骤 success；本地执行返回 `200 submitted=3`。测试新增 `test/indexnow.test.mjs` 共 17 项通过。
-- 下一步：① 剩 GSC/Bing Webmaster（需用户登录账号验证）与 JSON-LD；② 第一个常青聚合页 + ③ dev.to 参与 2–3 个讨论；④ 1 个 awesome list PR；⑤ 等 3 周数据；⑥ 等用户授权。站点统计目前缺失（建议 GoatCounter 或 GA4，需用户开账号）。
+- **① JSON-LD + RSS autodiscovery 已上线**（commit `2255457`，CI success）：每期页内嵌 schema.org `Article` JSON-LD（canonical/日期/封面/发布者）、`<link rel=alternate type=application/rss+xml>`；归档索引页内嵌 `CollectionPage` JSON-LD（含各期条目）；JSON-LD 转义 `<` 防脚本逃逸；测试 20 项通过；线上已复核 `"@type":"Article"` / `"CollectionPage"`。
+- **② 第一个常青聚合页已上线**（commit `cf48807`，CI success）：`monthlyRollup()` 把当月各期条目按分区去重（新数据覆盖旧、记录 seen 日期），生成 `/monthly/2026-12.html`（标题 “Agent Stack Brief — December 2026 in review”，14 items across 1 issue）与 `/monthly/index.html`，带 `CollectionPage + ItemList` JSON-LD；导航加 Monthly；sitemap 收录；IndexNow 提交 `/monthly/` 与当月页；线上 5 个地址全 200，Ping IndexNow 步骤 success；测试 22 项通过。
+- 下一步：③ dev.to 参与需用户拍板——README 既定红线是「不自动评论 DEV」，在他人帖子下自动评论会越过该红线；回复自己文章下的读者评论（已做）不受影响。若用户授权「以 Aieras2026 账号在 mcp/ai/devtools 相关帖下发 1–2 条有数据含量的评论」，我可起草后执行；否则仅做已有读者维护。
+- 待用户：GSC/Bing Webmaster 验证（需 Google/Microsoft 账号登录）；站点访问统计（GoatCounter 免费无 Cookie 或 GA4，需开账号）；新渠道（HN/Reddit/X）授权。
+- 剩余可自主推进：④ GitHub（awesome list PR、README 首屏、Release）⑤ 月报（等 3 周数据）；① 的 IndexNow/JSON-LD 与 ② 的月度页已闭环。
 
 ## 待办
 

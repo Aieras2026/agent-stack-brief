@@ -25,11 +25,14 @@ Outputs under `out/`:
 | `index.html` | Today's issue (canonical page on GitHub Pages) |
 | `archive/YYYY-MM-DD.html` | Permanent page per issue (own canonical URL, indexed) |
 | `archive/index.html` | List of every issue |
+| `monthly/YYYY-MM.html`, `monthly/index.html` | Evergreen monthly rollup: distinct items across the month's issues, newest data wins |
 | `data/latest.json` | Machine-readable issue |
 | `history.json` | All issues, newest first |
 | `rss.xml` | Feed |
-| `sitemap.xml`, `robots.txt` | Crawler discovery for the archive |
+| `sitemap.xml`, `robots.txt` | Crawler discovery for the archive and monthly rollups |
 | `<indexNowKey>.txt` | IndexNow key file served at the site root (the key is public by design) |
+
+SEO metadata: issue pages carry schema.org `Article` JSON-LD and an RSS autodiscovery link; the archive and monthly pages carry `CollectionPage` JSON-LD.
 
 ## Configuration
 
@@ -38,7 +41,7 @@ All knobs live in `config.json`: brand, tagline, `siteUrl`, `buyUrl`, `price`, `
 - `siteUrl` is `https://aieras2026.github.io/agent-stack-brief/`.
 - `buyUrl` is `https://aiera.pocketsflow.com/agent-stack-brief` (pay-what-you-want, minimum $1). If it is ever cleared, the support CTA is omitted from the HTML and Markdown instead of shipping a broken button.
 - `productId` is the Pocketsflow product id used by the order watcher (`scripts/watch-orders.mjs`).
-- `indexNowKey` is the public IndexNow key; `build.mjs` writes it to `out/<key>.txt` and `scripts/indexnow.mjs` submits the pages that change with each issue (home, archive index, last three archive pages) to `api.indexnow.org` after deploy. Accepted = HTTP 200/202.
+- `indexNowKey` is the public IndexNow key; `build.mjs` writes it to `out/<key>.txt` and `scripts/indexnow.mjs` submits the pages that change with each issue (home, archive index, last three archive pages, `/monthly/` and the current month) to `api.indexnow.org` after deploy. Accepted = HTTP 200/202.
 
 ## Support
 
