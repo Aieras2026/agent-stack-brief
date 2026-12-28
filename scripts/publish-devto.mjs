@@ -4,56 +4,96 @@ import { fileURLToPath } from "node:url";
 import { collectAll } from "../src/sources.mjs";
 import { toMarkdown, issueDate } from "../src/render.mjs";
 
+// Publishes to DEV. Two modes:
+//   node scripts/publish-devto.mjs                      -> 7-day full issue (manual fallback)
+//   node scripts/publish-devto.mjs --article=<file.md>  -> topic-specific article
+//     optional: --title= --description= --canonical= --tags=a,b,c
+// Every post must carry the "Fully Autonomous" disclosure; it is prepended when missing.
+// Titles already published are skipped, so re-running never double-posts.
+
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const cfg = JSON.parse(readFileSync(path.join(root, "config.json"), "utf8"));
 const key = process.env.DEVTO_API_KEY;
+
+function arg(name) {
+  const hit = process.argv.find((a) => a.startsWith(`--${name}=`));
+  return hit ? hit.slice(name.length + 3) : null;
+}
 
 if (!key) {
   console.log("[devto] DEVTO_API_KEY not set - skipping publish");
   process.exit(0);
 }
 
-const now = Date.now();
-const since = now - 7 * 24 * 3600 * 1000;
-const date = issueDate(now);
-const title = `${cfg.brand} — week ending ${date}`;
-
-try {
-  const r = await fetch("https://dev.to/api/articles/me?per_page=30", { headers: { "api-key": key } });
-  if (r.ok) {
-    const mine = await r.json();
-    if (mine.some((a) => String(a.title || "").includes(`week ending ${date}`))) {
-      console.log("[devto] already published this week - skipping");
-      process.exit(0);
-    }
-  }
-} catch (e) {
-  console.warn("[devto] duplicate check skipped:", e.message);
-}
-
-const digest = await collectAll(cfg, since, now);
-const disclosure =
+const DISCLOSURE =
   "> _Automated disclosure (Fully Autonomous): this post was compiled and published by an automated agent. Every item links to its primary source; nothing here is hand-written or sponsored._";
-const body = `${disclosure}\n\n${toMarkdown(digest, cfg, { includeTitle: false, summaryLabel: "This week" })}`;
 
-const res = await fetch("https://dev.to/api/articles", {
-  method: "POST",
-  headers: { "api-key": key, "content-type": "application/json" },
-  body: JSON.stringify({
-    article: {
-      title,
-      body_markdown: body,
-      description: cfg.tagline,
-      canonical_url: cfg.siteUrl,
-      published: true,
-      tags: cfg.devtoPublishTags || ["mcp", "ai", "devtools"],
-    },
-  }),
-});
-
-if (!res.ok) {
-  console.error("[devto] publish failed:", res.status, (await res.text()).slice(0, 500));
-  process.exit(1);
+async function alreadyPublished(title) {
+  try {
+    const r = await fetch("https://dev.to/api/articles/me/published?per_page=100", { headers: { "api-key": key } });
+    if (!r.ok) return false;
+    const mine = await r.json();
+    return Array.isArray(mine) && mine.some((a) => String(a.title || "").trim() === title.trim());
+  } catch (e) {
+    console.warn("[devto] duplicate check skipped:", e.message);
+    return false;
+  }
 }
-const created = await res.json();
-console.log(`[devto] published: ${created.url} (id ${created.id})`);
+
+async function post(article) {
+  const res = await fetch("https://dev.to/api/articles", {
+    method: "POST",
+    headers: { "api-key": key, "content-type": "application/json" },
+    body: JSON.stringify({ article: { ...article, published: true } }),
+  });
+  if (!res.ok) {
+    console.error("[devto] publish failed:", res.status, (await res.text()).slice(0, 500));
+    process.exit(1);
+  }
+  const created = await res.json();
+  console.log(`[devto] published: ${created.url} (id ${created.id})`);
+}
+
+const articleFile = arg("article");
+
+if (articleFile) {
+  const raw = readFileSync(path.resolve(root, articleFile), "utf8").trim();
+  const heading = raw.match(/^#\s+(.+)$/m);
+  const title = arg("title") || (heading ? heading[1].trim() : null);
+  if (!title) {
+    console.error("[devto] --article needs a title: pass --title=... or start the file with '# Title'");
+    process.exit(1);
+  }
+  const bodyWithoutH1 = raw.replace(/^#\s+.+\r?\n+/, "");
+  const body = /Fully Autonomous/.test(bodyWithoutH1) ? bodyWithoutH1 : `${DISCLOSURE}\n\n${bodyWithoutH1}`;
+  const firstParagraph =
+    bodyWithoutH1
+      .split(/\r?\n\r?\n/)
+      .map((p) => p.trim())
+      .find((p) => p && !p.startsWith(">") && !p.startsWith("#")) || cfg.tagline;
+  const description =
+    arg("description") ||
+    firstParagraph
+      .replace(/[*_`\[\]]|\(https?:[^)]+\)/g, "")
+      .replace(/\s+/g, " ")
+      .trim()
+      .slice(0, 160);
+  const tags = arg("tags") ? arg("tags").split(",").map((t) => t.trim()).filter(Boolean) : cfg.devtoPublishTags || ["mcp", "ai", "devtools"];
+
+  if (await alreadyPublished(title)) {
+    console.log(`[devto] already published: ${title}`);
+    process.exit(0);
+  }
+  await post({ title, body_markdown: body, description, canonical_url: arg("canonical") || cfg.siteUrl, tags });
+} else {
+  const now = Date.now();
+  const since = now - 7 * 24 * 3600 * 1000;
+  const title = `${cfg.brand} — week ending ${issueDate(now)}`;
+  if (await alreadyPublished(title)) {
+    console.log("[devto] already published this week - skipping");
+    process.exit(0);
+  }
+  const digest = await collectAll(cfg, since, now);
+  const body = `${DISCLOSURE}\n\n${toMarkdown(digest, cfg, { includeTitle: false, summaryLabel: "This week" })}`;
+  await post({ title, body_markdown: body, description: cfg.tagline, canonical_url: cfg.siteUrl, tags: cfg.devtoPublishTags || ["mcp", "ai", "devtools"] });
+}

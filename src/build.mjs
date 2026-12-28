@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync } from
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { collectAll } from "./sources.mjs";
-import { toMarkdown, toHtml, toRss, issueDate, counts, siteBase, toArchiveIndex, toSitemap, toRobots } from "./render.mjs";
+import { toMarkdown, toHtml, toRss, issueDate, counts, siteBase, summaryLine, toArchiveIndex, toSitemap, toRobots } from "./render.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const cfg = JSON.parse(readFileSync(path.join(root, "config.json"), "utf8"));
@@ -36,7 +36,7 @@ writeFileSync(path.join(out, "index.html"), toHtml(digest, cfg, { canonical: `${
 
 const historyFile = path.join(out, "history.json");
 const history = existsSync(historyFile) ? JSON.parse(readFileSync(historyFile, "utf8")) : [];
-const entry = { date, file: `digest-${date}.md`, total: counts(digest).total, bySection: counts(digest).bySection };
+const entry = { date, file: `digest-${date}.md`, total: counts(digest).total, bySection: counts(digest).bySection, summary: summaryLine(counts(digest)) };
 const merged = [entry, ...history.filter((h) => h.date !== date)].sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 400);
 writeFileSync(historyFile, JSON.stringify(merged, null, 2));
 writeFileSync(path.join(archiveDir, "index.html"), toArchiveIndex(merged, cfg));

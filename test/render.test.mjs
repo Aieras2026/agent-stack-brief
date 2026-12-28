@@ -60,17 +60,20 @@ test("html advertises the cover as og:image and twitter card", () => {
   assert.ok(html.includes('<meta name="twitter:image" content="https://aieras2026.github.io/agent-stack-brief/cover.jpg">'));
 });
 
-test("rss lists history entries newest first", () => {
+test("rss lists history entries newest first and links to the HTML archive, not raw markdown", () => {
   const rss = toRss(
     [
-      { date: "2026-12-28", file: "digest-2026-12-28.md", title: "Agent Stack Brief — 2026-12-28" },
+      { date: "2026-12-28", file: "digest-2026-12-28.md", title: "Agent Stack Brief — 2026-12-28", summary: "2 new MCP servers · 2 releases" },
       { date: "2026-12-27", file: "digest-2026-12-27.md", title: "Agent Stack Brief — 2026-12-27" },
     ],
     cfg,
   );
   assert.ok(rss.startsWith("<?xml"));
   assert.ok(rss.indexOf("2026-12-28") < rss.indexOf("2026-12-27"));
-  assert.ok(rss.includes("digest-2026-12-27.md"));
+  assert.ok(rss.includes("<link>https://aieras2026.github.io/agent-stack-brief/archive/2026-12-27.html</link>"));
+  assert.ok(!rss.includes(".md</link>"), "feed must not point readers at raw markdown");
+  assert.ok(rss.includes("<description>2 new MCP servers · 2 releases</description>"));
+  assert.ok(rss.includes(`<description>${cfg.tagline}</description>`), "entries without a summary fall back to the tagline");
 });
 
 test("archive page carries its own canonical, dated summary and absolute nav links", () => {

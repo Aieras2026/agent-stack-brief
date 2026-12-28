@@ -1,6 +1,6 @@
 # STATE
 
-- 阶段：**L1 自主运行中，首单计时中** —— 站点、结账、订单监测、周更 DEV 引流全部在线
+- 阶段：**L1 自主运行中，首单计时中** —— 站点、结账、订单监测、站内归档与每日 15:30 自主巡检在线；dev.to 改为选题文手动发布
 - 最后更新：2026-12-28
 - 当前项目：Agent Stack Brief（自动简报 + 数据档案，PWYW 最低 $1）
 - 仓库：https://github.com/Aieras2026/agent-stack-brief
@@ -46,13 +46,13 @@
 - Pocketsflow 产品已创建并发布（官方 API）：`Agent Stack Brief — Support & Kit`，PWYW 最低 $1，交付文件 `agent-stack-brief-kit.zip`（含生成器与当前档案）
 - 端到端实测：站点首页 → 产品页 → 结账页（`/checkout/clientSecret/...`，Pay $1.00）
 - 订单监测：`scripts/watch-orders.mjs` + `.github/workflows/orders.yml`（每 6 小时）：只写聚合指标到 `metrics.json`（无买家信息）；首单自动开 Issue；`PF_API_KEY` 存于 Actions Secret
-- DEV 周更：`scripts/publish-devto.mjs` + `.github/workflows/publish-devto.yml`（每周一 07:00 UTC；按标题防重；无 key 自动跳过）；`DEVTO_API_KEY` 存于 Actions Secret；首篇已发并验证
+- DEV 发布：`scripts/publish-devto.mjs`（支持 `--article=<md>` 选题文与无参数 7 天合订兜底；自动补 Fully Autonomous 披露；按标题防重）+ `.github/workflows/publish-devto.yml`（仅手动触发；每周一自动全文周更已于 2026-12-28 退役）；`DEVTO_API_KEY` 存于 Actions Secret
 - 修复：`toHtml` 每节重复渲染 ${body} 两次的缺陷；新增回归断言（每节只出现一次）
 - 周报正文改进：顶部自动披露、去掉与标题重复的 H1、`**This week:**` 汇总、`canonical_url` 指向站点、`description`
 - 店铺站点地图已收录：`https://aiera.pocketsflow.com/sitemap.xml`（lastmod 2026-12-28）；仓库 topics 已加
 - `config.json`：`siteUrl`、`buyUrl`、`productId` 已填；`buyUrl` 为空时自动隐藏 CTA
 
-## 取舍决定（2026-12-28 复盘，待执行）
+## 取舍决定（2026-12-28 复盘，已执行）
 
 数据基线：首单 0；两篇 dev.to 各 10 阅读 / 0 反应 / 0 评论；GitHub 0 star / 0 访问。
 
@@ -90,6 +90,17 @@
 - 文案：Pocketsflow 产品 subtitle / description / checkoutText / thankYouText 更新——写清「每日简报与全部归档免费，PWYW $1 起」，kit 明确为便利包（与公开 MIT 仓库同码，非独家）。
 - 交付包：新增 `scripts/pack-kit.mjs`（零依赖 zip 打包，`npm run pack`），重建 zip（30 个文件，含 archive/sitemap/robots）并上传，产品 file 已更新。
 - 封面（2026-12-28 晚）：`assets/cover.jpg`（2400×1260，OG/README 横幅）与 `assets/cover-square.jpg`（2160×2160，产品缩略图）；`toHtml` 增加 og:image / twitter:card 元标签，build 自动复制到 `out/`；测试 9 项通过；Pocketsflow `thumbnail` 已设为 `cover-square.jpg`，交付 zip 重传（32 文件）；线上 `/cover.jpg`、`/cover-square.jpg` 均 200。
+
+## 360° 审计（2026-12-28 20:05 CST）
+
+范围：源码 / 脚本 / 工作流 / 线上 9 个端点 / 产品 API / 订单接口契约 / 交付 zip / 文档一致性。实测基线：`npm test` 9 项通过；线上 `/`、`/archive/`、`/archive/2026-12-28.html`、`/sitemap.xml`、`/robots.txt`、`/rss.xml`、`/cover.jpg`、`/cover-square.jpg`、`/data/latest.json` 全 200；产品页与店铺 200；`published=true, payWant=true, minPrice=1`；订单实时 `totalCount=0`。
+
+已修：
+- RSS：`toRss` 改为链接归档 HTML（不再指向 `.md`）并补 `<description>` 摘要、`guid isPermaLink`、频道链接补尾斜杠；`build.mjs` 历史条目写入 `summary`；测试同步更新。
+- 指标：`watch-orders.mjs` 每次运行刷新 `checkedAt` 并输出 `changed`；`orders.yml` 仅在 `changed=true` 时提交，`checkedAt` 不再长期停在旧时间；订单状态按接口枚举 `paid/refunded/disputed/failed` 只计 `paid`，金额兼容 `gross ?? grossAmount`。
+- 交付包：`pack-kit.mjs` 纳入 `assets/` 与 `LICENSE`（zip 35 文件）；新增 MIT LICENSE；重打包并重传 Pocketsflow。
+- DEV 发布脚本：`scripts/publish-devto.mjs` 增加 `--article=<md>` 选题文模式（`--title/--description/--canonical/--tags`；缺披露自动补 Fully Autonomous；标题已发则跳过），无参数保留 7 天合订兜底。
+- 文档同步：`SPEC.md` §4、`playbooks/OPERATING.md` §3、`STATE.md` 修正“每周一自动发周报/待执行”等过期表述。
 
 ## 指标
 

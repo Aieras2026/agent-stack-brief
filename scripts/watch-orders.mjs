@@ -33,20 +33,23 @@ for (let page = 1; ; page += 1) {
 }
 
 // Only aggregate numbers land in this public repo: no buyer emails or order ids.
+// Status is the documented order enum ("paid" | "refunded" | "disputed" | "failed");
+// refunded/disputed orders are deliberately excluded from paidOrders and grossPaid.
 const paid = orders.filter((o) => o.status === "paid");
 const stamps = paid.map((o) => o.createdAt).filter(Boolean).sort();
 const next = {
   productId: cfg.productId,
   checkedAt: new Date().toISOString(),
   paidOrders: paid.length,
-  grossPaid: Number(paid.reduce((sum, o) => sum + (Number(o.gross) || 0), 0).toFixed(2)),
+  grossPaid: Number(paid.reduce((sum, o) => sum + (Number(o.gross ?? o.grossAmount) || 0), 0).toFixed(2)),
   currency: "USD",
   firstOrderAt: stamps[0] || null,
   lastOrderAt: stamps[stamps.length - 1] || null,
 };
+// checkedAt is refreshed on every run so "last checked" is truthful; the repo only commits
+// when the numbers themselves move (see the workflow's `changed` gate).
 const changed = !prev || ["paidOrders", "grossPaid", "firstOrderAt", "lastOrderAt"].some((k) => prev[k] !== next[k]);
-
-if (changed) writeFileSync(out, JSON.stringify(next, null, 2) + "\n");
+writeFileSync(out, JSON.stringify(next, null, 2) + "\n");
 console.log(
   `[orders] paid=${next.paidOrders} gross=$${next.grossPaid} first=${next.firstOrderAt || "none"}${changed ? "" : " (no change)"}`,
 );
@@ -55,7 +58,7 @@ if (process.env.GITHUB_OUTPUT) {
   const first = !prev?.firstOrderAt && Boolean(next.firstOrderAt);
   writeFileSync(
     process.env.GITHUB_OUTPUT,
-    `first_order=${first}\nfirst_order_at=${next.firstOrderAt || ""}\npaid_orders=${next.paidOrders}\n`,
+    `changed=${changed}\nfirst_order=${first}\nfirst_order_at=${next.firstOrderAt || ""}\npaid_orders=${next.paidOrders}\n`,
     { flag: "a" },
   );
 }

@@ -27,7 +27,7 @@ export function counts(d) {
   return { bySection, total };
 }
 
-function summaryLine(c) {
+export function summaryLine(c) {
   const b = c.bySection;
   const parts = [];
   if (b.mcp) parts.push(`${b.mcp} new MCP server${b.mcp > 1 ? "s" : ""}`);
@@ -221,7 +221,11 @@ export function toRobots(cfg) {
 export function toRss(items, cfg) {
   const base = siteBase(cfg);
   const entries = items
-    .map((it) => `<item><title>${esc(it.title)}</title><link>${esc(`${base}/${it.file}`)}</link><guid>${esc(`${base}/${it.file}`)}</guid><pubDate>${new Date(it.date).toUTCString()}</pubDate></item>`)
+    .map((it) => {
+      const link = `${base}/archive/${it.date}.html`;
+      const desc = it.summary || cfg.tagline;
+      return `<item><title>${esc(it.title)}</title><link>${esc(link)}</link><guid isPermaLink="true">${esc(link)}</guid><pubDate>${new Date(it.date).toUTCString()}</pubDate><description>${esc(desc)}</description></item>`;
+    })
     .join("");
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>${esc(cfg.brand)}</title><link>${esc(base)}</link><description>${esc(cfg.tagline)}</description>${entries}</channel></rss>\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>${esc(cfg.brand)}</title><link>${esc(base)}/</link><description>${esc(cfg.tagline)}</description>${entries}</channel></rss>\n`;
 }

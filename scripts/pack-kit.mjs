@@ -9,8 +9,8 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const outFile = path.join(root, "dist", "agent-stack-brief-kit.zip");
 
-const INCLUDE_FILES = ["README.md", "SPEC.md", "STATE.md", "config.json", "package.json"];
-const INCLUDE_DIRS = ["src", "scripts", "test", "playbooks", ".github", "out"];
+const INCLUDE_FILES = ["README.md", "SPEC.md", "STATE.md", "LICENSE", "config.json", "package.json"];
+const INCLUDE_DIRS = ["src", "scripts", "test", "playbooks", ".github", "out", "assets"];
 
 function walk(rel, acc) {
   const abs = path.join(root, rel);

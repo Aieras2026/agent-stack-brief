@@ -23,6 +23,7 @@ jobs:
           PF_API_KEY: ${{ secrets.PF_API_KEY }}
         run: node scripts/watch-orders.mjs
       - name: Commit metrics when the numbers change
+        if: steps.check.outputs.changed == 'true'
         run: |
           if [ -z "$(git status --porcelain -- metrics.json)" ]; then
             echo "no metric change"
