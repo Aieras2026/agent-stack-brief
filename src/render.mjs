@@ -61,14 +61,14 @@ function mdSection(key, sec, cfg) {
   return "";
 }
 
-export function toMarkdown(d, cfg) {
+export function toMarkdown(d, cfg, opts = {}) {
   const date = issueDate(d.generatedAt);
   const c = counts(d);
   const s = d.sections || {};
   const lines = [];
-  lines.push(`# ${cfg.brand} — ${date}`, "");
+  if (opts.includeTitle !== false) lines.push(`# ${cfg.brand} — ${date}`, "");
   lines.push(`_${cfg.tagline}_`, "");
-  lines.push(`**Today:** ${summaryLine(c)}`, "");
+  lines.push(`**${opts.summaryLabel || "Today"}:** ${summaryLine(c)}`, "");
 
   const parts = [];
   for (const sec of SECTIONS) {
@@ -95,7 +95,7 @@ export function toMarkdown(d, cfg) {
     footer.push(`_Found this useful? Support it — pay what you want, from $${cfg.price.minUsd}: ${cfg.buyUrl}_`);
   }
   footer.push(`_Free JSON, archive and RSS: ${cfg.siteUrl}_`);
-  lines.push(...footer);
+  lines.push(footer.join("\n\n"));
   return lines.join("\n") + "\n";
 }
 
@@ -146,7 +146,6 @@ footer{margin-top:28px;color:var(--muted);font-size:12.5px}
 <h1>${esc(cfg.brand)} — ${esc(date)}</h1>
 <div class="meta">${esc(cfg.tagline)}</div>
 <div class="summary"><strong>Today:</strong> ${esc(summaryLine(c))}</div>
-${body}
 ${body}
 ${cta}
 <footer>Sources: official MCP Registry, GitHub, npm, OSV, Hacker News, DEV. Machine-readable: <a href="data/latest.json">data/latest.json</a>. Disclosure: Fully Autonomous.</footer>

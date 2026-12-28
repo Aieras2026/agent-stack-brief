@@ -42,6 +42,15 @@ test("html escapes hostile titles and keeps the layout contract", () => {
   assert.ok(html.includes("&lt;script&gt;alert(1)&lt;/script&gt;"));
   assert.ok(html.includes(`href="${cfgWithBuy.buyUrl}"`));
   assert.ok(html.includes("<h1>Agent Stack Brief — 2026-12-28</h1>"));
+  assert.equal(html.split("<h2>New in the MCP Registry</h2>").length - 1, 1, "sections must render once");
+});
+
+test("weekly dev post options drop the duplicate H1 and switch the summary label", () => {
+  const md = toMarkdown(digest, cfgWithBuy, { includeTitle: false, summaryLabel: "This week" });
+  assert.ok(!md.startsWith("# "));
+  assert.ok(md.includes("**This week:**"));
+  assert.ok(!md.includes("**Today:**"));
+  assert.ok(md.split("\n\n_Compiled and published by an automated agent").length - 1 === 1);
 });
 
 test("rss lists history entries newest first", () => {

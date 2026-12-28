@@ -1,9 +1,9 @@
 {
   "brand": "Agent Stack Brief",
-  "generatedAt": "2026-12-28T03:08:55.991Z",
+  "generatedAt": "2026-12-28T03:16:43.436Z",
   "window": {
-    "since": "2026-12-27T03:08:55.991Z",
-    "until": "2026-12-28T03:08:55.991Z"
+    "since": "2026-12-27T03:16:43.436Z",
+    "until": "2026-12-28T03:16:43.436Z"
   },
   "sections": {
     "mcp": {
@@ -81,25 +81,15 @@
       "warnings": []
     },
     "gh": {
-      "items": [
-        {
-          "repo": "openai/codex",
-          "tag": "rust-v0.181.0-alpha.32",
-          "name": "0.181.0-alpha.32",
-          "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.32",
-          "publishedAt": "2026-12-27T20:21:22Z",
-          "prerelease": true
-        },
-        {
-          "repo": "modelcontextprotocol/registry",
-          "tag": "v1.8.45",
-          "name": "v1.8.45",
-          "url": "https://github.com/modelcontextprotocol/registry/releases/tag/v1.8.45",
-          "publishedAt": "2026-12-27T09:48:08Z",
-          "prerelease": false
-        }
-      ],
-      "warnings": []
+      "items": [],
+      "warnings": [
+        "openai/codex: HTTP 403 api.github.com",
+        "modelcontextprotocol/registry: HTTP 403 api.github.com",
+        "modelcontextprotocol/python-sdk: HTTP 403 api.github.com",
+        "anthropics/claude-code: HTTP 403 api.github.com",
+        "modelcontextprotocol/typescript-sdk: HTTP 403 api.github.com",
+        "modelcontextprotocol/servers: HTTP 403 api.github.com"
+      ]
     },
     "hn": {
       "items": [],

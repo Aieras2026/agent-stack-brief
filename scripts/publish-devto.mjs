@@ -32,7 +32,9 @@ try {
 }
 
 const digest = await collectAll(cfg, since, now);
-const body = toMarkdown(digest, cfg);
+const disclosure =
+  "> _Automated disclosure (Fully Autonomous): this post was compiled and published by an automated agent. Every item links to its primary source; nothing here is hand-written or sponsored._";
+const body = `${disclosure}\n\n${toMarkdown(digest, cfg, { includeTitle: false, summaryLabel: "This week" })}`;
 
 const res = await fetch("https://dev.to/api/articles", {
   method: "POST",
@@ -41,6 +43,8 @@ const res = await fetch("https://dev.to/api/articles", {
     article: {
       title,
       body_markdown: body,
+      description: cfg.tagline,
+      canonical_url: cfg.siteUrl,
       published: true,
       tags: cfg.devtoPublishTags || ["mcp", "ai", "devtools"],
     },
