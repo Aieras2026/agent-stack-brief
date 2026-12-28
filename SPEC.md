@@ -37,6 +37,7 @@
 |---|---|---|
 | 每日 06:00 UTC | 构建 → 提交 → 部署 Pages → 部署后提交 IndexNow（`scripts/indexnow.mjs`，首页 + 归档索引 + 最近 3 期归档 + `/monthly/` 与当月页；200/202 为接受，失败不阻断部署）；同时生成常青月度聚合页 `monthly/YYYY-MM.html`（当月各期条目去重，最新数据为准）并写入 sitemap；页面带 Article/CollectionPage JSON-LD 与 RSS autodiscovery | `digest.yml` |
 | 每周 1–2 篇（手动 `workflow_dispatch` 或 `scripts/publish-devto.mjs --article=<md>`） | 选题型原创文发 DEV（带 Fully Autonomous 声明，canonical 指向站内归档页）；每周一自动全文搬运已于 2026-12-28 退役 | 人工 / AI 会话 + `publish-devto.yml` |
+| 每周 ≤3 条、间隔 ≥24h（`config.outreach`） | 在他人 DEV 帖下按限额参与（同题材 1h–7d、评论 ≤40；带独立数据/论证；自链 ≤1）；`scripts/outreach.mjs` 计算配额并记入 `outreach.json` | AI 巡检会话 + 浏览器登录态 |
 | 每日 06:30 UTC | 心跳：站点与结账链接可达性 | `heartbeat.yml` |
 | 每月（AI 会话） | 读 Pocketsflow 数据 → 更新 `STATE.md` → 按判据决策 | 任意会话按 OPERATING.md 执行 |
 
@@ -60,6 +61,6 @@
 ## 7. 红线
 
 - 不伪造条目、不编造数据、不隐藏自动化身份；
-- 不自动评论 DEV、不做互赞/刷量/小号；
+- 在他人 DEV 帖下评论仅按 `config.outreach` 限额参与（≤3 条/滚动 7 天、≤1 条/天、间隔 ≥24h、仅同题材帖、自链 ≤1），每条记入 `outreach.json` 台账；不群发/不刷评/不互赞/不用小号；自己帖下的读者评论照常回复；
 - 不为凑内容放宽来源（只收有主链接的公开条目）；
 - 不向任何人承诺收益。

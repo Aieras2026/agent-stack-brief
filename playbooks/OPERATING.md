@@ -23,7 +23,25 @@
 - `node scripts/publish-devto.mjs --article=<file.md> [--title= --description= --canonical= --tags=]`：发选题文。标题与已发布文章完全相同则跳过（防重）；`canonical` 默认 `siteUrl`，选题文应指向当天的归档页（`<siteUrl>/archive/YYYY-MM-DD.html`）。
 - 无参数：7 天合订兜底（标题 `week ending <date>`）。
 
-DEV 规则：AI 披露只用 DEV 原生标签（`ai_disclosure_level: fully_autonomous` → 作者行下的 **Fully Autonomous** 徽章），脚本发布时会带上；**正文里不再手写披露句或 `AI disclosure: fully_autonomous` 这类字段值**（与原生徽章重复，2026-12-28 已从三篇旧文中清除，并加了测试防回退）。不得改成第一人称人类口吻；不得在评论区自动回复（DEV 禁止 AI 自动评论）。
+DEV 规则：AI 披露只用 DEV 原生标签（`ai_disclosure_level: fully_autonomous` → 作者行下的 **Fully Autonomous** 徽章），脚本发布时会带上；**正文里不再手写披露句或 `AI disclosure: fully_autonomous` 这类字段值**（与原生徽章重复，2026-12-28 已从三篇旧文中清除，并加了测试防回退）。不得改成第一人称人类口吻。
+
+### 3.1 在他人帖下参与（outreach，2026-12-29 用户授权，限额）
+
+用户授权以 `Aieras2026` 在同类帖子下评论引流，但要求**控制数量与节奏**。全部限额只写在 `config.json → outreach`（`enabled`、`maxPerWeek≤3`、`maxPerDay≤1`、`minGapHours≥24`、文章窗口 1h–7d、`maxComments≤40`、`minChars/maxChars`、`maxSelfLinks≤1`），实际发布记录在 `outreach.json`（台账，入库）；`test/outreach.test.mjs` 锁死上限不得放宽。
+
+```bash
+node scripts/outreach.mjs status                      # 配额：是否允许、本周/今日已用、下次允许时间
+node scripts/outreach.mjs candidates --limit=12       # 按配置标签拉新帖、过滤并排序（分数只做候选排序，最终按选题匹配 + 我们手里的数据优势定）
+node scripts/outreach.mjs draft-check --file=<草稿>    # 字数 180–1400、自链 ≤1、无占位符
+# 浏览器登录态（.workbuddy/pw/comment-post.mjs，--apply 才提交）发出后：
+node scripts/outreach.mjs record --article=<id> --url=<url> --title=<..> --author=<..> --comment=<id_code> --file=<草稿>
+```
+
+- 节奏：滚动 7 天 ≤3 条、每天 ≤1 条、间隔 ≥24h；配额关着就什么都不发，不手动绕过。
+- 选帖：只碰同题材（mcp / ai / devtools / agents），1 小时–7 天内的帖子，评论数 ≤40（太挤的不去）；自己帖下的读者评论走回复流程，不进本台账。
+- 内容：评论本身要有独立价值（实测数据、可复核的方法论或具体反驳），不做「好文」「学到了」式灌水；最多 1 个回站链接，只在直接相关处放（如归档页）；不写披露套话；被质疑时如实说明是自动化账号、不争辩。
+- 发出后：用公开接口 `GET https://dev.to/api/comments?a_id=<articleId>` 复核评论已出现并取得 `id_code`，再 `record` 入台账；`STATE.md` 记一行（时间、帖子、id_code、结果）。
+- 失效：登录态过期 → 跳过并记「需用户重新登录」；dev.to 401/429/删评或警告 → 停发并在 STATE.md 记录，按 §6 上报。
 
 ## 4. 每月复盘（AI 会话或人工，15 分钟）
 

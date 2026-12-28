@@ -24,7 +24,8 @@
     "README.md",
     "SPEC.md",
     "STATE.md",
-    "config.json"
+    "config.json",
+    "outreach.json"
   ],
   "scripts": {
     "build": "node src/build.mjs",

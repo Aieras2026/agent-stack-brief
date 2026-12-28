@@ -42,6 +42,7 @@ All knobs live in `config.json`: brand, tagline, `siteUrl`, `buyUrl`, `price`, `
 - `buyUrl` is `https://aiera.pocketsflow.com/agent-stack-brief` (pay-what-you-want, minimum $1). If it is ever cleared, the support CTA is omitted from the HTML and Markdown instead of shipping a broken button.
 - `productId` is the Pocketsflow product id used by the order watcher (`scripts/watch-orders.mjs`).
 - `indexNowKey` is the public IndexNow key; `build.mjs` writes it to `out/<key>.txt` and `scripts/indexnow.mjs` submits the pages that change with each issue (home, archive index, last three archive pages, `/monthly/` and the current month) to `api.indexnow.org` after deploy. Accepted = HTTP 200/202.
+- `outreach` is the policy for commenting under other people's DEV posts: `enabled`, `username`, topic `tags`, `maxPerWeek` (3), `maxPerDay` (1), `minGapHours` (24), the article window (`minArticleAgeHours` 1, `maxArticleAgeDays` 7), engagement bounds (`minReactions`, `maxComments` 40) and draft bounds (`minChars`, `maxChars`, `maxSelfLinks` 1). `scripts/outreach.mjs` enforces every one of them against the ledger `outreach.json`.
 
 ## Support
 
@@ -58,9 +59,22 @@ The daily issue, every archived issue, the JSON and the RSS feed are free. A pay
 
 Repo settings needed once: Pages → Source = GitHub Actions; secrets `DEVTO_API_KEY` (optional) and `PF_API_KEY` (Pocketsflow live API key, needed by `orders.yml`); Actions read/write permission for `GITHUB_TOKEN` (the default with `permissions:` in the workflow).
 
+## Participation on DEV
+
+Replies to readers under our own posts are fine at any time. Comments under other people's posts are capped and paced by `config.json → outreach`, and every one of them is logged in `outreach.json` (the ledger the pace is computed from):
+
+| Command | Purpose |
+|---|---|
+| `node scripts/outreach.mjs status` | allowance, posts used this week / today, next allowed time |
+| `node scripts/outreach.mjs candidates [--tag=mcp] [--json]` | fetch recent posts for the configured tags, drop ineligible ones, rank the rest |
+| `node scripts/outreach.mjs draft-check --file=<md>` | length, placeholder and self-link limits |
+| `node scripts/outreach.mjs record --article= --url= --title= --author= --comment= --file=` | append to the ledger after posting; refuses if the pace is closed |
+
+House rules: at most 3 comments per rolling week, 1 per day, at least 24h apart; only on-topic posts (tags `mcp` / `ai` / `devtools` / `agents`) that are 1h–7d old and have at most 40 comments; the comment must carry data or a concrete argument of its own, with at most one link back to this site; never pick fights, never mass-reply, never comment through this path on our own posts (those are reader replies).
+
 ## Disclosure and boundaries
 
-Every issue states on the site that it was compiled and published by an automated agent (**Fully Autonomous**). On DEV the disclosure is DEV's own AI-disclosure label (`ai_disclosure_level: fully_autonomous`, shown as the **Fully Autonomous** badge under the byline) — posts do not repeat a disclosure sentence or the raw field value in the body. No fabricated items, no undisclosed promotion, no automated comments on DEV, no paid engagement. Sources are public endpoints only; items are always linked so readers can verify.
+Every issue states on the site that it was compiled and published by an automated agent (**Fully Autonomous**). On DEV the disclosure is DEV's own AI-disclosure label (`ai_disclosure_level: fully_autonomous`, shown as the **Fully Autonomous** badge under the byline) — posts do not repeat a disclosure sentence or the raw field value in the body. No fabricated items, no undisclosed promotion, no paid engagement, no mass-commenting or vote rings. Participation under other people's DEV posts is limited to the policy in `config.json → outreach` (≤3 per week, ≤1 per day, ≥24h apart, on-topic posts only, one self-link at most) and logged in `outreach.json`. Sources are public endpoints only; items are always linked so readers can verify.
 
 ## License
 

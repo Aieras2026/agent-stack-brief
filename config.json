@@ -57,5 +57,21 @@
     "hn": 5,
     "osv": 6,
     "devto": 4
+  },
+  "outreach": {
+    "enabled": true,
+    "username": "Aieras2026",
+    "tags": ["mcp", "ai", "devtools", "agents"],
+    "maxPerWeek": 3,
+    "maxPerDay": 1,
+    "minGapHours": 24,
+    "minArticleAgeHours": 1,
+    "maxArticleAgeDays": 7,
+    "minReactions": 1,
+    "maxComments": 40,
+    "minChars": 180,
+    "maxChars": 1400,
+    "maxSelfLinks": 1,
+    "ledger": "outreach.json"
   }
 }

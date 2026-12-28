@@ -1,7 +1,7 @@
 # STATE
 
 - 阶段：**L1 自主运行中，首单计时中** —— 站点、结账、订单监测、站内归档与每日 15:30 自主巡检（`9c4d8776`，ACTIVE）继续；仅「新建独立业务」迁移暂停（方案见 `.workbuddy/plan-business-split.md`，未动后台与代码）
-- 最后更新：2026-12-28
+- 最后更新：2026-12-29
 - 当前项目：Agent Stack Brief（自动简报 + 数据档案，PWYW 最低 $1）
 - 仓库：https://github.com/Aieras2026/agent-stack-brief
 - 正式站点：https://aieras2026.github.io/agent-stack-brief/
@@ -85,7 +85,8 @@
 - **① IndexNow 已上线**（commit `bb9757a`，digest CI success）：`config.indexNowKey` 公开密钥（`1bc677f8212562f54ca49ed960661443`），`build.mjs` 写入 `out/<key>.txt` 并在站点根目录可访问（实测 200 text/plain）；`scripts/indexnow.mjs` 先确认密钥文件可达，再 POST 首页、`/archive/`、最近 3 期归档页到 `api.indexnow.org/indexnow`（200/202 接受，非 2xx 退出 1）；`digest.yml` 在 `deploy-pages` 后执行该步（`continue-on-error`，不阻断部署）。CI 实测步骤 success；本地执行返回 `200 submitted=3`。测试新增 `test/indexnow.test.mjs` 共 17 项通过。
 - **① JSON-LD + RSS autodiscovery 已上线**（commit `2255457`，CI success）：每期页内嵌 schema.org `Article` JSON-LD（canonical/日期/封面/发布者）、`<link rel=alternate type=application/rss+xml>`；归档索引页内嵌 `CollectionPage` JSON-LD（含各期条目）；JSON-LD 转义 `<` 防脚本逃逸；测试 20 项通过；线上已复核 `"@type":"Article"` / `"CollectionPage"`。
 - **② 第一个常青聚合页已上线**（commit `cf48807`，CI success）：`monthlyRollup()` 把当月各期条目按分区去重（新数据覆盖旧、记录 seen 日期），生成 `/monthly/2026-12.html`（标题 “Agent Stack Brief — December 2026 in review”，14 items across 1 issue）与 `/monthly/index.html`，带 `CollectionPage + ItemList` JSON-LD；导航加 Monthly；sitemap 收录；IndexNow 提交 `/monthly/` 与当月页；线上 5 个地址全 200，Ping IndexNow 步骤 success；测试 22 项通过。
-- 下一步：③ dev.to 参与需用户拍板——README 既定红线是「不自动评论 DEV」，在他人帖子下自动评论会越过该红线；回复自己文章下的读者评论（已做）不受影响。若用户授权「以 Aieras2026 账号在 mcp/ai/devtools 相关帖下发 1–2 条有数据含量的评论」，我可起草后执行；否则仅做已有读者维护。
+- **③ dev.to 参与已授权并上线**（2026-12-29 00:00 CST 用户拍板：授权参与他人帖子引流，但「控制数量和节奏，不能太多，最好找类型相同的」）：政策单一真相在 `config.json → outreach`（`maxPerWeek 3`、`maxPerDay 1`、`minGapHours 24`、文章 1h–7d、`maxComments 40`、字数 180–1400、自链 ≤1）；`scripts/outreach.mjs` 提供 `status`（配额）/ `candidates`（按标签拉帖、过滤、排序）/ `draft-check`（草稿校验）/ `record`（入台账，配额关着拒绝写入）；台账 `outreach.json` 入库；`test/outreach.test.mjs` 10 项锁死上限（含「周上限不得 >3」断言），全套 32 项通过。README / SPEC / OPERATING 红线同步改写（原文「不自动评论 DEV」→ 限额参与）。
+- 首条评论（2026-12-28T23:45Z，评论 id_code `42dkf`）：alexar76《Three hosts serve one in six live remote MCP servers in the registry》（id 5266576，发布约 16h、0 评论）——补 registry API 侧的计数陷阱：默认列表按「版本」出行（前 1000 行仅 427 个名字，单个名字 75 行），加 `?version=latest` 才是按名字；翻 500 页 ×100=50,000 行仍有游标：37,064 个命名空间（io.github.CloudCorpRecords 1,047 条、app.apick 651、dev.cotlet 491），85% 仅 remotes、约 1/7 声明 packages，7,274 条近 7 天发布、1,376 条近 24h；带 1 个归档页链接。配额：本周 1/3、今日 1/1，下次允许 2026-12-29T23:46Z（CST 12-30 07:46）。
 - 待用户：GSC/Bing Webmaster 验证（需 Google/Microsoft 账号登录）；站点访问统计（GoatCounter 免费无 Cookie 或 GA4，需开账号）；新渠道（HN/Reddit/X）授权。
 - 剩余可自主推进：④ GitHub（awesome list PR、README 首屏、Release）⑤ 月报（等 3 周数据）；① 的 IndexNow/JSON-LD 与 ② 的月度页已闭环。
 
@@ -153,3 +154,4 @@
 - 2026-12-28：用户问「那应该怎么做」→ 执行「取舍决定」三项：SEO 日归档 + sitemap/robots；dev.to 周更改手动；产品文案去独家化并重传 kit。
 - 2026-12-28 22:12 CST：用户指示「暂停」→ 自动化 `9c4d8776`（每日 15:30 自主巡检）置 PAUSED；业务拆分迁移停在方案阶段，未执行。
 - 2026-12-28 22:13 CST：用户澄清「暂停」仅指暂停新建业务，自主运营继续 → 自动化 `9c4d8776` 恢复 ACTIVE；业务拆分迁移暂停（方案保留）。
+- 2026-12-29 00:00 CST：用户授权「参与他人的帖子」引流，限定控制数量与节奏、优先同类帖 → 政策落 `config.outreach`（≤3/周、≤1/天、≥24h 间隔、1h–7d、评论 ≤40、自链 ≤1）+ 台账 `outreach.json` + `scripts/outreach.mjs`；首条评论发在 5266576（id_code `42dkf`）；巡检提示词加入 outreach 步骤。
