@@ -1,13 +1,29 @@
 {
   "brand": "Agent Stack Brief",
-  "generatedAt": "2026-12-28T22:55:24.243Z",
+  "generatedAt": "2026-12-28T23:29:02.338Z",
   "window": {
-    "since": "2026-12-27T22:55:24.243Z",
-    "until": "2026-12-28T22:55:24.243Z"
+    "since": "2026-12-27T23:29:02.338Z",
+    "until": "2026-12-28T23:29:02.338Z"
   },
   "sections": {
     "mcp": {
       "items": [
+        {
+          "name": "ac.newscience/clinical-evidence",
+          "title": "NewScience clinical trial results, PubMed papers and FDA dates",
+          "description": "Trial results, PubMed and NCT links, FDA dates, delays, company cash, deals and JPM 2027 talks.",
+          "version": "1.12.0",
+          "transport": "streamable-http",
+          "publishedAt": "2026-12-28T22:59:23.36217Z"
+        },
+        {
+          "name": "ac.newscience/nct-to-pubmed",
+          "title": "Clinical trials and PubMed papers",
+          "description": "Find papers by trial number or group PubMed IDs and DOIs by NCT number. Check results dates.",
+          "version": "1.1.0",
+          "transport": "streamable-http",
+          "publishedAt": "2026-12-28T22:59:23.162106Z"
+        },
         {
           "name": "ac.anticheat/ocean-anticheat",
           "title": "Ocean Anti-Cheat",
@@ -15,22 +31,6 @@
           "version": "1.0.0",
           "transport": "streamable-http",
           "publishedAt": "2026-12-28T20:48:16.858922Z"
-        },
-        {
-          "name": "ac.newscience/clinical-evidence",
-          "title": "NewScience clinical trial results, PubMed papers and FDA dates",
-          "description": "Trial results, PubMed papers, FDA dates, delays, company cash, deals and J.P. Morgan 2027 talks.",
-          "version": "1.11.0",
-          "transport": "streamable-http",
-          "publishedAt": "2026-12-28T11:45:05.574181Z"
-        },
-        {
-          "name": "ac.newscience/expected-trial-results",
-          "title": "Trial results expected in 2027",
-          "description": "2027 trial readouts by drug, ticker or NCT number, with sources and primary completion dates.",
-          "version": "1.1.0",
-          "transport": "streamable-http",
-          "publishedAt": "2026-12-28T11:45:05.391142Z"
         }
       ],
       "warnings": []
@@ -114,7 +114,7 @@
         {
           "title": "FastAPI now supports MCP (powered by FastMCP)",
           "url": "https://fastapi.tiangolo.com/tutorial/mcp/",
-          "points": 177,
+          "points": 185,
           "comments": 44,
           "hnUrl": "https://news.ycombinator.com/item?id=51086720",
           "createdAt": "2026-12-28T12:43:26Z"
@@ -133,7 +133,7 @@
           "url": "https://dev.to/dansasser/i-built-an-ai-agent-for-blender-then-the-phone-rang-4hjh",
           "author": "Daniel T Sasser II",
           "reactions": 21,
-          "comments": 1,
+          "comments": 2,
           "publishedAt": "2026-12-28T15:00:00Z"
         },
         {
