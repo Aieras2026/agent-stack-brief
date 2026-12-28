@@ -6,6 +6,7 @@ import { toMarkdown, toHtml, toRss, counts } from "../src/render.mjs";
 const root = new URL("../", import.meta.url);
 const cfg = JSON.parse(readFileSync(new URL("config.json", root), "utf8"));
 const cfgWithBuy = { ...cfg, buyUrl: "https://store.example/checkout?productId=demo" };
+const cfgNoBuy = { ...cfg, buyUrl: "" };
 const digest = JSON.parse(readFileSync(new URL("test/fixtures/digest.json", root), "utf8"));
 
 test("counts totals every section including devto", () => {
@@ -28,8 +29,8 @@ test("markdown has all six sections, primary links, disclosure and buy link", ()
 });
 
 test("no checkout link is rendered while buyUrl is empty, so a broken button never ships", () => {
-  const md = toMarkdown(digest, cfg);
-  const html = toHtml(digest, cfg);
+  const md = toMarkdown(digest, cfgNoBuy);
+  const html = toHtml(digest, cfgNoBuy);
   assert.ok(!md.includes("Support it —"));
   assert.ok(!html.includes('class="cta"'));
   assert.ok(md.includes("Fully Autonomous"));

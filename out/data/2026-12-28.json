@@ -1,28 +1,28 @@
 {
   "brand": "Agent Stack Brief",
-  "generatedAt": "2026-12-28T02:44:23.065Z",
+  "generatedAt": "2026-12-28T03:01:26.203Z",
   "window": {
-    "since": "2026-12-27T02:44:23.065Z",
-    "until": "2026-12-28T02:44:23.065Z"
+    "since": "2026-12-27T03:01:26.203Z",
+    "until": "2026-12-28T03:01:26.203Z"
   },
   "sections": {
     "mcp": {
       "items": [
         {
-          "name": "ac.newscience/biotech-stock-screener",
-          "title": "Biotech stock screener: FDA dates, trial results, cash",
-          "description": "Listed biotechs by next FDA date or trial result, how long the cash lasts, and Nasdaq warnings.",
+          "name": "ac.newscience/drugs-in-development",
+          "title": "Drugs in development by disease",
+          "description": "Every drug a company tests in people now, by disease: phase, company, trial numbers, what is next.",
           "version": "1.0.0",
           "transport": "streamable-http",
-          "publishedAt": "2026-12-27T21:50:43.962242Z"
+          "publishedAt": "2026-12-28T02:55:50.744907Z"
         },
         {
-          "name": "ac.newscience/clinical-trial-failures-2026",
-          "title": "Clinical trial failures of 2026",
-          "description": "Drug trials that missed their main goal in 2026, in the company's own words, and what comes next.",
-          "version": "1.0.0",
+          "name": "ac.newscience/clinical-evidence",
+          "title": "NewScience: biotech FDA dates, trial results, M&A, JPM 2027",
+          "description": "Any drug, biotech or trial: FDA dates, results, failures, delays, cash, M&A, J.P. Morgan 2027 talks.",
+          "version": "1.9.0",
           "transport": "streamable-http",
-          "publishedAt": "2026-12-27T21:50:43.827217Z"
+          "publishedAt": "2026-12-28T02:55:49.856555Z"
         }
       ],
       "warnings": []
@@ -81,25 +81,15 @@
       "warnings": []
     },
     "gh": {
-      "items": [
-        {
-          "repo": "openai/codex",
-          "tag": "rust-v0.181.0-alpha.32",
-          "name": "0.181.0-alpha.32",
-          "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.32",
-          "publishedAt": "2026-12-27T20:21:22Z",
-          "prerelease": true
-        },
-        {
-          "repo": "modelcontextprotocol/registry",
-          "tag": "v1.8.45",
-          "name": "v1.8.45",
-          "url": "https://github.com/modelcontextprotocol/registry/releases/tag/v1.8.45",
-          "publishedAt": "2026-12-27T09:48:08Z",
-          "prerelease": false
-        }
-      ],
-      "warnings": []
+      "items": [],
+      "warnings": [
+        "modelcontextprotocol/registry: HTTP 403 api.github.com",
+        "anthropics/claude-code: HTTP 403 api.github.com",
+        "modelcontextprotocol/servers: HTTP 403 api.github.com",
+        "openai/codex: HTTP 403 api.github.com",
+        "modelcontextprotocol/python-sdk: HTTP 403 api.github.com",
+        "modelcontextprotocol/typescript-sdk: HTTP 403 api.github.com"
+      ]
     },
     "hn": {
       "items": [],
