@@ -1,9 +1,9 @@
 {
   "brand": "Agent Stack Brief",
-  "generatedAt": "2026-12-28T06:58:58.974Z",
+  "generatedAt": "2026-12-28T07:27:27.998Z",
   "window": {
-    "since": "2026-12-27T06:58:58.974Z",
-    "until": "2026-12-28T06:58:58.974Z"
+    "since": "2026-12-27T07:27:27.998Z",
+    "until": "2026-12-28T07:27:27.998Z"
   },
   "sections": {
     "mcp": {
@@ -47,10 +47,10 @@
         },
         {
           "name": "agent-device",
-          "version": "0.22.17",
+          "version": "0.22.18",
           "description": "Open source device layer for AI coding agents: a CLI, MCP server, and typed Node.js API to control mobile, web, TV, and desktop apps on…",
-          "updated": "2026-12-27T14:48:48.551Z",
-          "weekly": 1691740,
+          "updated": "2026-12-28T07:19:51.241Z",
+          "weekly": 1733339,
           "url": "https://www.npmjs.com/package/agent-device"
         },
         {

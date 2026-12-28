@@ -12,17 +12,21 @@ A daily, source-linked changelog of the tools developers use to build and run AI
 node src/build.mjs        # collect sources and write out/  (run from the project root, Node 22+)
 npm test                  # offline tests against test/fixtures/digest.json
 node src/build.mjs --fixture=test/fixtures/digest.json   # render offline sample
+npm run pack              # rebuild dist/agent-stack-brief-kit.zip (buyer convenience bundle)
 ```
 
 Outputs under `out/`:
 
 | File | Purpose |
 |---|---|
-| `digest-YYYY-MM-DD.md` | Markdown issue (used for the DEV cross-post) |
-| `index.html` | Static issue page (GitHub Pages) |
+| `digest-YYYY-MM-DD.md` | Markdown issue |
+| `index.html` | Today's issue (canonical page on GitHub Pages) |
+| `archive/YYYY-MM-DD.html` | Permanent page per issue (own canonical URL, indexed) |
+| `archive/index.html` | List of every issue |
 | `data/latest.json` | Machine-readable issue |
 | `history.json` | All issues, newest first |
 | `rss.xml` | Feed |
+| `sitemap.xml`, `robots.txt` | Crawler discovery for the archive |
 
 ## Configuration
 
@@ -31,14 +35,17 @@ All knobs live in `config.json`: brand, tagline, `siteUrl`, `buyUrl`, `price`, `
 - `siteUrl` is `https://aieras2026.github.io/agent-stack-brief/`.
 - `buyUrl` is `https://aiera.pocketsflow.com/agent-stack-brief` (pay-what-you-want, minimum $1). If it is ever cleared, the support CTA is omitted from the HTML and Markdown instead of shipping a broken button.
 - `productId` is the Pocketsflow product id used by the order watcher (`scripts/watch-orders.mjs`).
-- WorkBuddy hosted preview (index only, requires the share code): `https://agent-stack-brief.app.workbuddy.host/?sharecode=WZCTJH6URT`
+
+## Support
+
+The daily issue, every archived issue, the JSON and the RSS feed are free. A pay-what-you-want product (minimum $1) keeps the automated pipeline running and hands you a convenience bundle: an archive/data snapshot plus a pre-assembled zip of this repository. The code is MIT and public — you are paying for convenience and to support the run, not for exclusive access.
 
 ## How it runs itself
 
 | Workflow | Trigger | What it does |
 |---|---|---|
 | `digest.yml` | daily 06:00 UTC | tests, builds the issue, commits `out/`, deploys GitHub Pages |
-| `publish-devto.yml` | weekly, Mon 07:00 UTC | builds a 7-day issue and posts it to DEV with the `api-key` header (skips if `DEVTO_API_KEY` is unset or this week's title already exists) |
+| `publish-devto.yml` | manual (`workflow_dispatch`) | posts a 7-day issue to DEV with the `api-key` header. The weekly schedule was retired on 2026-12-28 (low traction, duplicate content); dispatch by hand when a topic-specific article is ready |
 | `heartbeat.yml` | daily 06:30 UTC | checks `siteUrl` and `buyUrl`; opens an issue when an endpoint is down |
 | `orders.yml` | every 6 hours | reads paid orders for `productId`, updates `metrics.json` (aggregates only, no buyer data), opens an issue on the first paid order |
 

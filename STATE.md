@@ -76,7 +76,14 @@
 
 - [ ] Pocketsflow 实名 + 国内银行卡（提现前）
 - [ ] 第 14 / 30 / 60 天判据复盘（见 `SPEC.md` 第 5 节）
-- [ ] 按上面「取舍决定」执行：SEO 日归档 + sitemap/robots；dev.to 停自动全文周更改选题文；kit 文案去独家化
+- [x] 按上面「取舍决定」执行：SEO 日归档 + sitemap/robots；dev.to 停自动全文周更改选题文；kit 文案去独家化（2026-12-28 完成，见下）
+
+## 取舍执行结果（2026-12-28）
+
+- SEO：`src/render.mjs` 增加 `toArchiveIndex` / `toSitemap` / `toRobots`，`toHtml` 支持 canonical、OG 标签、日期化摘要标签、绝对导航链接；`src/build.mjs` 生成 `out/archive/YYYY-MM-DD.html`、`out/archive/index.html`、`out/sitemap.xml`、`out/robots.txt`；测试 8 项通过。
+- dev.to：`publish-devto.yml` 移除每周定时，仅保留手动 `workflow_dispatch`；不再自动全文搬运周报。
+- 文案：Pocketsflow 产品 subtitle / description / checkoutText / thankYouText 更新——写清「每日简报与全部归档免费，PWYW $1 起」，kit 明确为便利包（与公开 MIT 仓库同码，非独家）。
+- 交付包：新增 `scripts/pack-kit.mjs`（零依赖 zip 打包，`npm run pack`），重建 zip（30 个文件，含 archive/sitemap/robots）并上传，产品 file 已更新。
 
 ## 指标
 
@@ -93,3 +100,4 @@
 - 2026-12-28：用户交权并限定只统计本产品订单；新建每日 15:30 自主巡检。
 - 2026-12-28：定价复核结论——「$0」仅存在于 API/后台的 PWYW 基础价字段，买家可见面均为「From $1.00 / $1.00 / from $1」，且 <$1 的输入被前端拦截；文案不改。
 - 2026-12-28：确认瓶颈是流量而非页面，发布第二篇 dev.to 故事文（非周报）作为当日增量动作，并在 STATE.md 标注避免 15:30 巡检重复发帖。
+- 2026-12-28：用户问「那应该怎么做」→ 执行「取舍决定」三项：SEO 日归档 + sitemap/robots；dev.to 周更改手动；产品文案去独家化并重传 kit。

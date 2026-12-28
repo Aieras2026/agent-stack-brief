@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { toMarkdown, toHtml, toRss, counts } from "../src/render.mjs";
+import { toMarkdown, toHtml, toRss, counts, toArchiveIndex, toSitemap, toRobots } from "../src/render.mjs";
 
 const root = new URL("../", import.meta.url);
 const cfg = JSON.parse(readFileSync(new URL("config.json", root), "utf8"));
@@ -64,4 +64,37 @@ test("rss lists history entries newest first", () => {
   assert.ok(rss.startsWith("<?xml"));
   assert.ok(rss.indexOf("2026-12-28") < rss.indexOf("2026-12-27"));
   assert.ok(rss.includes("digest-2026-12-27.md"));
+});
+
+test("archive page carries its own canonical, dated summary and absolute nav links", () => {
+  const html = toHtml(digest, cfgWithBuy, {
+    canonical: "https://aieras2026.github.io/agent-stack-brief/archive/2026-12-28.html",
+    summaryLabel: "2026-12-28",
+  });
+  assert.ok(html.includes('<link rel="canonical" href="https://aieras2026.github.io/agent-stack-brief/archive/2026-12-28.html">'));
+  assert.ok(html.includes("<strong>2026-12-28:</strong>"));
+  assert.ok(html.includes('href="https://aieras2026.github.io/agent-stack-brief/data/latest.json"'));
+  assert.ok(html.includes('href="https://aieras2026.github.io/agent-stack-brief/archive/"'));
+  assert.ok(html.includes('<meta name="description" content="2026-12-28: '));
+});
+
+test("archive index, sitemap and robots list every issue", () => {
+  const history = [
+    { date: "2026-12-28", file: "digest-2026-12-28.md", total: 6, bySection: { mcp: 1, gh: 1, npm: 1, osv: 1, hn: 1, devto: 1 } },
+    { date: "2026-12-27", file: "digest-2026-12-27.md", total: 3, bySection: { mcp: 1, gh: 0, npm: 1, osv: 0, hn: 1, devto: 0 } },
+  ];
+  const idx = toArchiveIndex(history, cfg);
+  assert.ok(idx.includes('href="./2026-12-28.html"'));
+  assert.ok(idx.includes('href="./2026-12-27.html"'));
+  assert.ok(idx.indexOf("2026-12-28") < idx.indexOf("2026-12-27"));
+  assert.ok(idx.includes('rel="canonical" href="https://aieras2026.github.io/agent-stack-brief/archive/"'));
+
+  const sm = toSitemap(history, cfg);
+  assert.ok(sm.startsWith("<?xml"));
+  assert.ok(sm.includes("<loc>https://aieras2026.github.io/agent-stack-brief/</loc>"));
+  assert.ok(sm.includes("<loc>https://aieras2026.github.io/agent-stack-brief/archive/2026-12-28.html</loc>"));
+  assert.ok(sm.includes("<loc>https://aieras2026.github.io/agent-stack-brief/archive/2026-12-27.html</loc>"));
+
+  const rb = toRobots(cfg);
+  assert.ok(rb.includes("Sitemap: https://aieras2026.github.io/agent-stack-brief/sitemap.xml"));
 });

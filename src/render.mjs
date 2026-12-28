@@ -9,6 +9,8 @@ export const issueDate = (isoOrMs) => new Date(isoOrMs).toISOString().slice(0, 1
 
 export const hasBuyLink = (cfg) => Boolean(cfg.buyUrl) && !/YOUR-|REPLACE_ME/.test(cfg.buyUrl);
 
+export const siteBase = (cfg) => String(cfg.siteUrl || "").replace(/\/+$/, "");
+
 const SECTIONS = [
   { key: "mcp", md: "New in the MCP Registry", source: "official MCP Registry" },
   { key: "gh", md: "Core releases", source: "GitHub" },
@@ -99,15 +101,36 @@ export function toMarkdown(d, cfg, opts = {}) {
   return lines.join("\n") + "\n";
 }
 
+const STYLE = `
+:root{color-scheme:light dark;--bg:#ffffff;--fg:#16181d;--muted:#5b6470;--line:#e4e7ec;--card:#f7f8fa;--accent:#1a56db}
+@media (prefers-color-scheme:dark){:root{--bg:#111317;--fg:#e8eaee;--muted:#9aa3af;--line:#262a31;--card:#181b20;--accent:#7aa2ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:40px 20px 64px}
+h1{font-size:26px;line-height:1.25;margin:0 0 6px}h2{font-size:15px;letter-spacing:.02em;text-transform:uppercase;color:var(--muted);margin:34px 0 10px}
+p{margin:6px 0 0;color:var(--muted)}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.meta{color:var(--muted);font-size:13px}.summary{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:18px 0 4px;font-size:14px}
+.nav{display:flex;gap:16px;font-size:13px;margin:0 0 18px}
+ul{list-style:none;margin:0;padding:0}li{padding:12px 0;border-bottom:1px solid var(--line)}li:last-child{border-bottom:0}
+.row{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.tag{font-size:11px;padding:1px 6px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+code{font:12.5px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--card);padding:1px 5px;border-radius:4px}
+.cta{margin:40px 0 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.cta a.btn{display:inline-block;margin-top:10px;background:var(--accent);color:#fff;padding:9px 14px;border-radius:8px;font-weight:600}
+footer{margin-top:28px;color:var(--muted);font-size:12.5px}
+`;
+
 function htmlSection(title, items, render) {
   if (!items.length) return "";
   return `<section><h2>${esc(title)}</h2><ul>${items.map((i) => render(i)).join("")}</ul></section>`;
 }
 
-export function toHtml(d, cfg) {
+export function toHtml(d, cfg, opts = {}) {
   const date = issueDate(d.generatedAt);
+  const base = siteBase(cfg);
   const c = counts(d);
   const s = d.sections || {};
+  const canonical = opts.canonical || `${base}/`;
+  const summary = summaryLine(c);
+  const desc = `${date}: ${summary} — ${cfg.tagline}`;
   const body = [
     htmlSection("New in the MCP Registry", s.mcp?.items || [], (i) =>
       `<li><div class="row"><strong>${esc(i.title || i.name)}</strong>${i.version ? `<span class="tag">v${esc(i.version)}</span>` : ""}${i.transport ? `<span class="tag muted">${esc(i.transport)}</span>` : ""}</div><p>${esc(i.description || "")}</p><code>${esc(i.name)}</code></li>`),
@@ -122,39 +145,73 @@ export function toHtml(d, cfg) {
   ].join("");
 
   const cta = hasBuyLink(cfg)
-    ? `<div class="cta"><strong>Found this useful?</strong><p>This brief is compiled and published by an automated agent. Support it with any amount from $${esc(cfg.price.minUsd)} — pay what you want.</p><a class="btn" href="${esc(cfg.buyUrl)}">Support — from $${esc(cfg.price.minUsd)}</a></div>`
+    ? `<div class="cta"><strong>Found this useful?</strong><p>This brief is free and compiled by an automated agent. Support it with any amount from $${esc(cfg.price.minUsd)} — pay what you want.</p><a class="btn" href="${esc(cfg.buyUrl)}">Support — from $${esc(cfg.price.minUsd)}</a></div>`
     : "";
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(cfg.brand)} — ${esc(date)}</title>
-<meta name="description" content="${esc(cfg.tagline)}">
-<style>
-:root{color-scheme:light dark;--bg:#ffffff;--fg:#16181d;--muted:#5b6470;--line:#e4e7ec;--card:#f7f8fa;--accent:#1a56db}
-@media (prefers-color-scheme:dark){:root{--bg:#111317;--fg:#e8eaee;--muted:#9aa3af;--line:#262a31;--card:#181b20;--accent:#7aa2ff}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
-main{max-width:760px;margin:0 auto;padding:40px 20px 64px}
-h1{font-size:26px;line-height:1.25;margin:0 0 6px}h2{font-size:15px;letter-spacing:.02em;text-transform:uppercase;color:var(--muted);margin:34px 0 10px}
-p{margin:6px 0 0;color:var(--muted)}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
-.meta{color:var(--muted);font-size:13px}.summary{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:18px 0 4px;font-size:14px}
-ul{list-style:none;margin:0;padding:0}li{padding:12px 0;border-bottom:1px solid var(--line)}li:last-child{border-bottom:0}
-.row{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.tag{font-size:11px;padding:1px 6px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
-code{font:12.5px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--card);padding:1px 5px;border-radius:4px}
-.cta{margin:40px 0 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
-.cta a.btn{display:inline-block;margin-top:10px;background:var(--accent);color:#fff;padding:9px 14px;border-radius:8px;font-weight:600}
-footer{margin-top:28px;color:var(--muted);font-size:12.5px}
-</style></head><body><main>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${esc(canonical)}">
+<meta property="og:type" content="article">
+<meta property="og:title" content="${esc(`${cfg.brand} — ${date}`)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${esc(canonical)}">
+<meta property="og:site_name" content="${esc(cfg.brand)}">
+<style>${STYLE}</style></head><body><main>
+<nav class="nav"><a href="${esc(base)}/">Today</a><a href="${esc(base)}/archive/">Archive</a><a href="${esc(base)}/rss.xml">RSS</a></nav>
 <h1>${esc(cfg.brand)} — ${esc(date)}</h1>
 <div class="meta">${esc(cfg.tagline)}</div>
-<div class="summary"><strong>Today:</strong> ${esc(summaryLine(c))}</div>
+<div class="summary"><strong>${esc(opts.summaryLabel || "Today")}:</strong> ${esc(summary)}</div>
 ${body}
 ${cta}
-<footer>Sources: official MCP Registry, GitHub, npm, OSV, Hacker News, DEV. Machine-readable: <a href="data/latest.json">data/latest.json</a>. Disclosure: Fully Autonomous.</footer>
+<footer>Sources: official MCP Registry, GitHub, npm, OSV, Hacker News, DEV. Machine-readable: <a href="${esc(base)}/data/latest.json">data/latest.json</a> · <a href="${esc(base)}/archive/">Archive</a> · <a href="${esc(base)}/rss.xml">RSS</a>. Disclosure: Fully Autonomous.</footer>
 </main></body></html>
 `;
 }
 
+export function toArchiveIndex(history, cfg) {
+  const base = siteBase(cfg);
+  const rows = history
+    .map((h) => {
+      const b = h.bySection || {};
+      const bits = [b.mcp ? `${b.mcp} MCP` : "", b.gh ? `${b.gh} release${b.gh > 1 ? "s" : ""}` : "", b.npm ? `${b.npm} npm` : "", b.osv ? `${b.osv} advisor${b.osv > 1 ? "ies" : "y"}` : ""].filter(Boolean).join(" · ");
+      return `<li><div class="row"><a href="./${esc(h.date)}.html"><strong>${esc(h.date)}</strong></a>${bits ? `<span class="tag muted">${esc(bits)}</span>` : ""}<span class="tag muted">${esc(String(h.total ?? 0))} items</span></div></li>`;
+    })
+    .join("");
+  return `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(cfg.brand)} — Archive</title>
+<meta name="description" content="Every issue of ${esc(cfg.brand)}. ${esc(cfg.tagline)}">
+<link rel="canonical" href="${esc(base)}/archive/">
+<style>${STYLE}</style></head><body><main>
+<nav class="nav"><a href="${esc(base)}/">Today</a><a href="${esc(base)}/archive/">Archive</a><a href="${esc(base)}/rss.xml">RSS</a></nav>
+<h1>${esc(cfg.brand)} — Archive</h1>
+<div class="meta">${esc(cfg.tagline)}</div>
+<ul>${rows || `<li><p>No issues yet.</p></li>`}</ul>
+</main></body></html>
+`;
+}
+
+export function toSitemap(history, cfg) {
+  const base = siteBase(cfg);
+  const latest = history[0]?.date;
+  const urls = [
+    { loc: `${base}/`, lastmod: latest },
+    { loc: `${base}/archive/`, lastmod: latest },
+    ...history.map((h) => ({ loc: `${base}/archive/${h.date}.html`, lastmod: h.date })),
+  ];
+  const body = urls
+    .map((u) => `  <url><loc>${esc(u.loc)}</loc>${u.lastmod ? `<lastmod>${esc(u.lastmod)}</lastmod>` : ""}</url>`)
+    .join("\n");
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;
+}
+
+export function toRobots(cfg) {
+  return `User-agent: *\nAllow: /\n\nSitemap: ${siteBase(cfg)}/sitemap.xml\n`;
+}
+
 export function toRss(items, cfg) {
-  const base = cfg.siteUrl.replace(/\/$/, "");
+  const base = siteBase(cfg);
   const entries = items
     .map((it) => `<item><title>${esc(it.title)}</title><link>${esc(`${base}/${it.file}`)}</link><guid>${esc(`${base}/${it.file}`)}</guid><pubDate>${new Date(it.date).toUTCString()}</pubDate></item>`)
     .join("");

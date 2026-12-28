@@ -1,8 +1,9 @@
 name: publish-devto
 
+# Manual only since 2026-12-28: the weekly auto full-digest cross-post was retired
+# (low traction, duplicate content). Dispatch by hand when a topic-specific
+# article has been prepared; see STATE.md "取舍决定".
 on:
-  schedule:
-    - cron: "0 7 * * 1"
   workflow_dispatch:
 
 permissions:

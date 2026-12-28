@@ -4,7 +4,9 @@
   "description": "A daily, source-linked changelog of the tooling developers use to build and run AI agents.",
   "license": "MIT",
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "homepage": "https://aieras2026.github.io/agent-stack-brief/",
   "repository": {
     "type": "git",
@@ -26,6 +28,7 @@
   ],
   "scripts": {
     "build": "node src/build.mjs",
-    "test": "node --test test/render.test.mjs"
+    "test": "node --test test/render.test.mjs",
+    "pack": "node scripts/pack-kit.mjs"
   }
 }
