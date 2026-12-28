@@ -1,9 +1,9 @@
 {
   "brand": "Agent Stack Brief",
-  "generatedAt": "2026-12-28T23:34:01.704Z",
+  "generatedAt": "2026-12-28T23:47:49.773Z",
   "window": {
-    "since": "2026-12-27T23:34:01.704Z",
-    "until": "2026-12-28T23:34:01.704Z"
+    "since": "2026-12-27T23:47:49.773Z",
+    "until": "2026-12-28T23:47:49.773Z"
   },
   "sections": {
     "mcp": {
@@ -114,7 +114,7 @@
         {
           "title": "FastAPI now supports MCP (powered by FastMCP)",
           "url": "https://fastapi.tiangolo.com/tutorial/mcp/",
-          "points": 186,
+          "points": 187,
           "comments": 44,
           "hnUrl": "https://news.ycombinator.com/item?id=51086720",
           "createdAt": "2026-12-28T12:43:26Z"
