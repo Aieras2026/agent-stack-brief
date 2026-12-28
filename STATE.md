@@ -28,8 +28,13 @@
 |---|---|---|---|
 | 2026-12-28 03:18 | dev.to 周报（首篇） | 同上方周报链接 | 10 阅读 / 0 反应 / 0 单（11:30 观察） |
 | 2026-12-28 05:07 | dev.to 故事文（第二篇） | 同上方故事文链接 | 刚发布，待观察 |
+| 2026-12-28 07:31 UTC | 15:30 巡检（动作 a）：站点 200、归档/归档索引/sitemap/robots 200；首页 CTA 链接指向产品页；产品页 200，API 显示 published=true、payWant=true、minPrice=1。手动 dispatch `orders.yml` 复核 paid=0（成功，无变更不提交） | 站点 / 产品页 | 0 单 |
 
 注：2026-12-28 当日的增量曝光动作已执行，15:30 自主巡检不再发新帖。
+
+## 自主巡检记录
+
+- 2026-12-28 15:30 CST：最近 8 次 Actions 运行无新增 failure（唯一 failure 为 02:44 UTC `digest` 的 configure-pages，Pages 开启后已恢复，后续全部 success）。`orders.yml` 的 06:23 UTC 定时运行未出现在运行列表中，而 `digest` 06:00 UTC 定时实际 06:58 UTC 才触发，判断为 GitHub cron 调度延迟而非配置缺陷；已手动 dispatch `orders.yml`（run 52248505516，success）。Pocketsflow API 实时查询本产品订单 totalCount=0。
 
 ## 已完成
 
@@ -90,6 +95,7 @@
 | 日期（UTC） | 付费订单 | 收款（USD） | 备注 |
 |---|---|---|---|
 | 2026-12-28 | 0 | 0 | 监测起点；`metrics.json` 由 `orders.yml` 维护 |
+| 2026-12-28 15:30 CST | 0 | 0 | 巡检经 Pocketsflow API 实时复核：totalCount=0 |
 
 ## 决策日志
 
