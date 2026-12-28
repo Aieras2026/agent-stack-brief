@@ -89,6 +89,7 @@
 - dev.to：`publish-devto.yml` 移除每周定时，仅保留手动 `workflow_dispatch`；不再自动全文搬运周报。
 - 文案：Pocketsflow 产品 subtitle / description / checkoutText / thankYouText 更新——写清「每日简报与全部归档免费，PWYW $1 起」，kit 明确为便利包（与公开 MIT 仓库同码，非独家）。
 - 交付包：新增 `scripts/pack-kit.mjs`（零依赖 zip 打包，`npm run pack`），重建 zip（30 个文件，含 archive/sitemap/robots）并上传，产品 file 已更新。
+- 封面（2026-12-28 晚）：`assets/cover.jpg`（2400×1260，OG/README 横幅）与 `assets/cover-square.jpg`（2160×2160，产品缩略图）；`toHtml` 增加 og:image / twitter:card 元标签，build 自动复制到 `out/`；测试 9 项通过；Pocketsflow `thumbnail` 已设为 `cover-square.jpg`，交付 zip 重传（32 文件）；线上 `/cover.jpg`、`/cover-square.jpg` 均 200。
 
 ## 指标
 
