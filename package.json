@@ -1,0 +1,13 @@
+{
+  "name": "agent-stack-brief",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A daily, source-linked changelog of the tooling developers use to build and run AI agents.",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node src/build.mjs",
+    "test": "node --test test/render.test.mjs"
+  }
+}

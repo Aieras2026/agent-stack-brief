@@ -1,0 +1,126 @@
+{
+  "brand": "Agent Stack Brief",
+  "generatedAt": "2026-12-28T02:42:43.292Z",
+  "window": {
+    "since": "2026-12-27T02:42:43.292Z",
+    "until": "2026-12-28T02:42:43.292Z"
+  },
+  "sections": {
+    "mcp": {
+      "items": [
+        {
+          "name": "ac.newscience/biotech-stock-screener",
+          "title": "Biotech stock screener: FDA dates, trial results, cash",
+          "description": "Listed biotechs by next FDA date or trial result, how long the cash lasts, and Nasdaq warnings.",
+          "version": "1.0.0",
+          "transport": "streamable-http",
+          "publishedAt": "2026-12-27T21:50:43.962242Z"
+        },
+        {
+          "name": "ac.newscience/clinical-trial-failures-2026",
+          "title": "Clinical trial failures of 2026",
+          "description": "Drug trials that missed their main goal in 2026, in the company's own words, and what comes next.",
+          "version": "1.0.0",
+          "transport": "streamable-http",
+          "publishedAt": "2026-12-27T21:50:43.827217Z"
+        }
+      ],
+      "warnings": []
+    },
+    "npm": {
+      "items": [
+        {
+          "name": "fallow",
+          "version": "4.1.0",
+          "description": "Keep TypeScript and JavaScript codebases clean without reading every line. Catches dead code, duplication, architecture rule violations…",
+          "updated": "2026-12-27T15:28:48.532Z",
+          "weekly": 3168950,
+          "url": "https://www.npmjs.com/package/fallow"
+        },
+        {
+          "name": "eve",
+          "version": "1.29.0",
+          "description": "Filesystem-first framework for durable backend AI agents. Run `eve init <name> --non-interactive` first to create a new project (scaffolds…",
+          "updated": "2026-12-27T13:50:08.913Z",
+          "weekly": 1954031,
+          "url": "https://www.npmjs.com/package/eve"
+        },
+        {
+          "name": "agent-device",
+          "version": "0.22.17",
+          "description": "Open source device layer for AI coding agents: a CLI, MCP server, and typed Node.js API to control mobile, web, TV, and desktop apps on…",
+          "updated": "2026-12-27T14:48:48.551Z",
+          "weekly": 1691740,
+          "url": "https://www.npmjs.com/package/agent-device"
+        },
+        {
+          "name": "@bytebase/dbhub",
+          "version": "2.9.0",
+          "description": "Token-efficient database MCP server for PostgreSQL, MySQL, and other SQL databases",
+          "updated": "2026-12-27T17:00:34.131Z",
+          "weekly": 1024776,
+          "url": "https://www.npmjs.com/package/@bytebase/dbhub"
+        },
+        {
+          "name": "@oh-my-pi/pi-mnemopi",
+          "version": "19.8.15",
+          "description": "Local SQLite memory engine for omp agents",
+          "updated": "2026-12-27T16:29:50.314Z",
+          "weekly": 441781,
+          "url": "https://www.npmjs.com/package/@oh-my-pi/pi-mnemopi"
+        },
+        {
+          "name": "@hostinger/mcp",
+          "version": "13.2.0",
+          "description": "Manage Hostinger domains, hosting and VPS. Hosted server: mcp.hostinger.com (OAuth).",
+          "updated": "2026-12-27T11:21:48.235Z",
+          "weekly": 345509,
+          "url": "https://www.npmjs.com/package/@hostinger/mcp"
+        }
+      ],
+      "warnings": []
+    },
+    "gh": {
+      "items": [
+        {
+          "repo": "openai/codex",
+          "tag": "rust-v0.181.0-alpha.32",
+          "name": "0.181.0-alpha.32",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.32",
+          "publishedAt": "2026-12-27T20:21:22Z",
+          "prerelease": true
+        },
+        {
+          "repo": "modelcontextprotocol/registry",
+          "tag": "v1.8.45",
+          "name": "v1.8.45",
+          "url": "https://github.com/modelcontextprotocol/registry/releases/tag/v1.8.45",
+          "publishedAt": "2026-12-27T09:48:08Z",
+          "prerelease": false
+        }
+      ],
+      "warnings": []
+    },
+    "hn": {
+      "items": [],
+      "warnings": []
+    },
+    "osv": {
+      "items": [],
+      "warnings": []
+    },
+    "devto": {
+      "items": [
+        {
+          "title": "Day 49/90: Building a Read-Only MCP Server and Verifying Backend Security",
+          "url": "https://dev.to/rimsha_kanwal/day-4990-building-a-read-only-mcp-server-and-verifying-backend-security-311n",
+          "author": "Rimsha Kanwal",
+          "reactions": 8,
+          "comments": 0,
+          "publishedAt": "2026-12-27T16:29:18Z"
+        }
+      ],
+      "warnings": []
+    }
+  }
+}

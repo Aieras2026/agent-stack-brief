@@ -1,0 +1,29 @@
+{
+  "brand": "Agent Stack Brief",
+  "slug": "agent-stack-brief",
+  "tagline": "A daily, source-linked changelog of the tools developers use to build and run AI agents.",
+  "siteUrl": "https://aieras2026.github.io/agent-stack-brief/",
+  "buyUrl": "",
+  "price": { "model": "pwyw", "minUsd": 1, "suggestedUsd": 5 },
+  "windowHours": 24,
+  "npmSearchText": "keywords:mcp",
+  "hnQuery": "mcp",
+  "hnMinPoints": 5,
+  "devtoTags": ["mcp"],
+  "devtoPublishTags": ["mcp", "ai", "devtools"],
+  "watchRepos": [
+    "modelcontextprotocol/servers",
+    "modelcontextprotocol/typescript-sdk",
+    "modelcontextprotocol/python-sdk",
+    "modelcontextprotocol/registry",
+    "anthropics/claude-code",
+    "openai/codex"
+  ],
+  "osvTargets": [
+    { "name": "@modelcontextprotocol/sdk", "ecosystem": "npm" },
+    { "name": "@modelcontextprotocol/server-filesystem", "ecosystem": "npm" },
+    { "name": "fastmcp", "ecosystem": "PyPI" },
+    { "name": "mcp", "ecosystem": "PyPI" }
+  ],
+  "limits": { "mcp": 8, "mcpPerPublisher": 2, "npm": 6, "gh": 6, "hn": 5, "osv": 6, "devto": 4 }
+}

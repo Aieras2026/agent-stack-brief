@@ -1,0 +1,163 @@
+export const esc = (s = "") =>
+  String(s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+
+export const issueDate = (isoOrMs) => new Date(isoOrMs).toISOString().slice(0, 10);
+
+export const hasBuyLink = (cfg) => Boolean(cfg.buyUrl) && !/YOUR-|REPLACE_ME/.test(cfg.buyUrl);
+
+const SECTIONS = [
+  { key: "mcp", md: "New in the MCP Registry", source: "official MCP Registry" },
+  { key: "gh", md: "Core releases", source: "GitHub" },
+  { key: "npm", md: "npm packages updated", source: "npm registry" },
+  { key: "osv", md: "Security advisories", source: "OSV" },
+  { key: "hn", md: "Discussions", source: "Hacker News, DEV" },
+];
+
+export function counts(d) {
+  const s = d.sections || {};
+  const n = (k) => (s[k]?.items || []).length;
+  const bySection = { mcp: n("mcp"), gh: n("gh"), npm: n("npm"), osv: n("osv"), hn: n("hn"), devto: n("devto") };
+  const total = bySection.mcp + bySection.gh + bySection.npm + bySection.osv + bySection.hn + bySection.devto;
+  return { bySection, total };
+}
+
+function summaryLine(c) {
+  const b = c.bySection;
+  const parts = [];
+  if (b.mcp) parts.push(`${b.mcp} new MCP server${b.mcp > 1 ? "s" : ""}`);
+  if (b.gh) parts.push(`${b.gh} release${b.gh > 1 ? "s" : ""}`);
+  if (b.npm) parts.push(`${b.npm} npm update${b.npm > 1 ? "s" : ""}`);
+  if (b.osv) parts.push(`${b.osv} advisor${b.osv > 1 ? "ies" : "y"}`);
+  if (b.hn + b.devto) parts.push(`${b.hn + b.devto} discussion${b.hn + b.devto > 1 ? "s" : ""}`);
+  return parts.length ? parts.join(" · ") : "A quiet day across the agent stack.";
+}
+
+function mdSection(key, sec, cfg) {
+  const items = sec?.items || [];
+  if (!items.length) return "";
+  if (key === "mcp") {
+    const rows = items.map((i) => {
+      const bits = [`\`${i.name}\``, i.version ? `v${i.version}` : "", i.transport].filter(Boolean).join(" · ");
+      return `- **${i.title || i.name}** — ${i.description || "No description provided."}\n  ${bits}`;
+    });
+    return `## New in the MCP Registry\n\n${rows.join("\n")}\n`;
+  }
+  if (key === "gh") {
+    const rows = items.map((i) => `- **[${i.repo} ${i.tag}](${i.url})**${i.prerelease ? " _(pre-release)_" : ""} — ${i.name}`);
+    return `## Core releases\n\n${rows.join("\n")}\n`;
+  }
+  if (key === "npm") {
+    const rows = items.map((i) => `- **[\`${i.name}\`](${i.url})** v${i.version} — ${i.description} _(${i.weekly.toLocaleString("en-US")} weekly downloads)_`);
+    return `## npm packages updated\n\n${rows.join("\n")}\n`;
+  }
+  if (key === "osv") {
+    const rows = items.map((i) => `- **[${i.id}](${i.url})** — ${i.summary} _(${i.package}, ${i.ecosystem})_`);
+    return `## Security advisories\n\n${rows.join("\n")}\n`;
+  }
+  return "";
+}
+
+export function toMarkdown(d, cfg) {
+  const date = issueDate(d.generatedAt);
+  const c = counts(d);
+  const s = d.sections || {};
+  const lines = [];
+  lines.push(`# ${cfg.brand} — ${date}`, "");
+  lines.push(`_${cfg.tagline}_`, "");
+  lines.push(`**Today:** ${summaryLine(c)}`, "");
+
+  const parts = [];
+  for (const sec of SECTIONS) {
+    if (sec.key === "hn") continue;
+    const md = mdSection(sec.key, s[sec.key], cfg);
+    if (md) parts.push(md);
+  }
+  const hn = s.hn?.items || [];
+  const dv = s.devto?.items || [];
+  if (hn.length || dv.length) {
+    const rows = [
+      ...hn.map((i) => `- **[${i.title}](${i.url})** — ${i.points} points, ${i.comments} comments · [HN thread](${i.hnUrl})`),
+      ...dv.map((i) => `- **[${i.title}](${i.url})** — ${i.reactions} reactions · by ${i.author || "unknown"}`),
+    ];
+    parts.push(`## Discussions\n\n${rows.join("\n")}\n`);
+  }
+  lines.push(parts.join("\n").trim(), "");
+
+  lines.push("---", "");
+  const footer = [
+    `_Compiled and published by an automated agent (Fully Autonomous). Every item links to its primary source; nothing here is hand-written or sponsored._`,
+  ];
+  if (hasBuyLink(cfg)) {
+    footer.push(`_Found this useful? Support it — pay what you want, from $${cfg.price.minUsd}: ${cfg.buyUrl}_`);
+  }
+  footer.push(`_Free JSON, archive and RSS: ${cfg.siteUrl}_`);
+  lines.push(...footer);
+  return lines.join("\n") + "\n";
+}
+
+function htmlSection(title, items, render) {
+  if (!items.length) return "";
+  return `<section><h2>${esc(title)}</h2><ul>${items.map((i) => render(i)).join("")}</ul></section>`;
+}
+
+export function toHtml(d, cfg) {
+  const date = issueDate(d.generatedAt);
+  const c = counts(d);
+  const s = d.sections || {};
+  const body = [
+    htmlSection("New in the MCP Registry", s.mcp?.items || [], (i) =>
+      `<li><div class="row"><strong>${esc(i.title || i.name)}</strong>${i.version ? `<span class="tag">v${esc(i.version)}</span>` : ""}${i.transport ? `<span class="tag muted">${esc(i.transport)}</span>` : ""}</div><p>${esc(i.description || "")}</p><code>${esc(i.name)}</code></li>`),
+    htmlSection("Core releases", s.gh?.items || [], (i) =>
+      `<li><div class="row"><a href="${esc(i.url)}"><strong>${esc(i.repo)} ${esc(i.tag)}</strong></a>${i.prerelease ? `<span class="tag muted">pre-release</span>` : ""}</div><p>${esc(i.name)}</p></li>`),
+    htmlSection("npm packages updated", s.npm?.items || [], (i) =>
+      `<li><div class="row"><a href="${esc(i.url)}"><code>${esc(i.name)}</code></a><span class="tag muted">v${esc(i.version)}</span><span class="tag muted">${i.weekly.toLocaleString("en-US")}/wk</span></div><p>${esc(i.description)}</p></li>`),
+    htmlSection("Security advisories", s.osv?.items || [], (i) =>
+      `<li><div class="row"><a href="${esc(i.url)}"><strong>${esc(i.id)}</strong></a><span class="tag muted">${esc(i.package)} · ${esc(i.ecosystem)}</span></div><p>${esc(i.summary)}</p></li>`),
+    htmlSection("Discussions", [...(s.hn?.items || []), ...(s.devto?.items || [])], (i) =>
+      `<li><div class="row"><a href="${esc(i.url)}"><strong>${esc(i.title)}</strong></a></div><p>${i.points !== undefined ? `${i.points} points · ${i.comments} comments` : `${i.reactions} reactions · ${esc(i.author || "")}`}</p></li>`),
+  ].join("");
+
+  const cta = hasBuyLink(cfg)
+    ? `<div class="cta"><strong>Found this useful?</strong><p>This brief is compiled and published by an automated agent. Support it with any amount from $${esc(cfg.price.minUsd)} — pay what you want.</p><a class="btn" href="${esc(cfg.buyUrl)}">Support — from $${esc(cfg.price.minUsd)}</a></div>`
+    : "";
+  return `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(cfg.brand)} — ${esc(date)}</title>
+<meta name="description" content="${esc(cfg.tagline)}">
+<style>
+:root{color-scheme:light dark;--bg:#ffffff;--fg:#16181d;--muted:#5b6470;--line:#e4e7ec;--card:#f7f8fa;--accent:#1a56db}
+@media (prefers-color-scheme:dark){:root{--bg:#111317;--fg:#e8eaee;--muted:#9aa3af;--line:#262a31;--card:#181b20;--accent:#7aa2ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:40px 20px 64px}
+h1{font-size:26px;line-height:1.25;margin:0 0 6px}h2{font-size:15px;letter-spacing:.02em;text-transform:uppercase;color:var(--muted);margin:34px 0 10px}
+p{margin:6px 0 0;color:var(--muted)}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.meta{color:var(--muted);font-size:13px}.summary{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:18px 0 4px;font-size:14px}
+ul{list-style:none;margin:0;padding:0}li{padding:12px 0;border-bottom:1px solid var(--line)}li:last-child{border-bottom:0}
+.row{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.tag{font-size:11px;padding:1px 6px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+code{font:12.5px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--card);padding:1px 5px;border-radius:4px}
+.cta{margin:40px 0 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.cta a.btn{display:inline-block;margin-top:10px;background:var(--accent);color:#fff;padding:9px 14px;border-radius:8px;font-weight:600}
+footer{margin-top:28px;color:var(--muted);font-size:12.5px}
+</style></head><body><main>
+<h1>${esc(cfg.brand)} — ${esc(date)}</h1>
+<div class="meta">${esc(cfg.tagline)}</div>
+<div class="summary"><strong>Today:</strong> ${esc(summaryLine(c))}</div>
+${body}
+${body}
+${cta}
+<footer>Sources: official MCP Registry, GitHub, npm, OSV, Hacker News, DEV. Machine-readable: <a href="data/latest.json">data/latest.json</a>. Disclosure: Fully Autonomous.</footer>
+</main></body></html>
+`;
+}
+
+export function toRss(items, cfg) {
+  const base = cfg.siteUrl.replace(/\/$/, "");
+  const entries = items
+    .map((it) => `<item><title>${esc(it.title)}</title><link>${esc(`${base}/${it.file}`)}</link><guid>${esc(`${base}/${it.file}`)}</guid><pubDate>${new Date(it.date).toUTCString()}</pubDate></item>`)
+    .join("");
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>${esc(cfg.brand)}</title><link>${esc(base)}</link><description>${esc(cfg.tagline)}</description>${entries}</channel></rss>\n`;
+}
