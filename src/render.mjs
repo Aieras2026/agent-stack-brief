@@ -38,6 +38,37 @@ export function summaryLine(c) {
   return parts.length ? parts.join(" · ") : "A quiet day across the agent stack.";
 }
 
+// Every source is always reported as ok or failed, so a missing section is never mistaken
+// for a quiet day. Warnings come from src/sources.mjs (per-source or per-target failures).
+const COVERAGE = [
+  { key: "mcp", label: "MCP Registry" },
+  { key: "gh", label: "GitHub Releases" },
+  { key: "npm", label: "npm registry" },
+  { key: "osv", label: "OSV" },
+  { key: "hn", label: "Hacker News" },
+  { key: "devto", label: "DEV" },
+];
+
+export function coverage(d) {
+  const s = d.sections || {};
+  return COVERAGE.map(({ key, label }) => {
+    const warnings = (s[key]?.warnings || []).map((w) => String(w).replace(/\s+/g, " ").trim()).filter(Boolean);
+    return { key, label, ok: warnings.length === 0, warnings };
+  });
+}
+
+export function coverageLine(d) {
+  return coverage(d)
+    .map((c) => `${c.label} ${c.ok ? "✓" : "✗"}`)
+    .join(" · ");
+}
+
+function coverageFailures(d) {
+  return coverage(d)
+    .filter((c) => !c.ok)
+    .map((c) => ({ label: c.label, reason: c.warnings.join("; ").slice(0, 160) }));
+}
+
 function mdSection(key, sec, cfg) {
   const items = sec?.items || [];
   if (!items.length) return "";
@@ -71,6 +102,11 @@ export function toMarkdown(d, cfg, opts = {}) {
   if (opts.includeTitle !== false) lines.push(`# ${cfg.brand} — ${date}`, "");
   lines.push(`_${cfg.tagline}_`, "");
   lines.push(`**${opts.summaryLabel || "Today"}:** ${summaryLine(c)}`, "");
+  const failures = coverageFailures(d);
+  if (failures.length) {
+    const names = failures.map((f) => `**${f.label}** (${f.reason})`).join(", ");
+    lines.push(`> **Coverage note:** could not fully fetch ${names} — the affected section${failures.length > 1 ? "s" : ""} may be incomplete.`, "");
+  }
 
   const parts = [];
   for (const sec of SECTIONS) {
@@ -97,13 +133,14 @@ export function toMarkdown(d, cfg, opts = {}) {
     footer.push(`_Found this useful? Support it — pay what you want, from $${cfg.price.minUsd}: ${cfg.buyUrl}_`);
   }
   footer.push(`_Free JSON, archive and RSS: ${cfg.siteUrl}_`);
+  footer.push(`_Sources checked: ${coverageLine(d)}_`);
   lines.push(footer.join("\n\n"));
   return lines.join("\n") + "\n";
 }
 
 const STYLE = `
-:root{color-scheme:light dark;--bg:#ffffff;--fg:#16181d;--muted:#5b6470;--line:#e4e7ec;--card:#f7f8fa;--accent:#1a56db}
-@media (prefers-color-scheme:dark){:root{--bg:#111317;--fg:#e8eaee;--muted:#9aa3af;--line:#262a31;--card:#181b20;--accent:#7aa2ff}}
+:root{color-scheme:light dark;--bg:#ffffff;--fg:#16181d;--muted:#5b6470;--line:#e4e7ec;--card:#f7f8fa;--accent:#1a56db;--warn-bg:#fff8e6;--warn-line:#f0c36d;--warn-fg:#6b4e00}
+@media (prefers-color-scheme:dark){:root{--bg:#111317;--fg:#e8eaee;--muted:#9aa3af;--line:#262a31;--card:#181b20;--accent:#7aa2ff;--warn-bg:#2a2210;--warn-line:#6b5320;--warn-fg:#f2d38a}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 main{max-width:760px;margin:0 auto;padding:40px 20px 64px}
 h1{font-size:26px;line-height:1.25;margin:0 0 6px}h2{font-size:15px;letter-spacing:.02em;text-transform:uppercase;color:var(--muted);margin:34px 0 10px}
@@ -114,6 +151,8 @@ ul{list-style:none;margin:0;padding:0}li{padding:12px 0;border-bottom:1px solid 
 .row{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.tag{font-size:11px;padding:1px 6px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
 code{font:12.5px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--card);padding:1px 5px;border-radius:4px}
 .cta{margin:40px 0 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.cov{margin:14px 0 0;background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn-fg);border-radius:10px;padding:10px 14px;font-size:13.5px}
+.cov strong{font-weight:600}
 .cta a.btn{display:inline-block;margin-top:10px;background:var(--accent);color:#fff;padding:9px 14px;border-radius:8px;font-weight:600}
 footer{margin-top:28px;color:var(--muted);font-size:12.5px}
 `;
@@ -147,6 +186,10 @@ export function toHtml(d, cfg, opts = {}) {
   const cta = hasBuyLink(cfg)
     ? `<div class="cta"><strong>Found this useful?</strong><p>This brief is free and compiled by an automated agent. Support it with any amount from $${esc(cfg.price.minUsd)} — pay what you want.</p><a class="btn" href="${esc(cfg.buyUrl)}">Support — from $${esc(cfg.price.minUsd)}</a></div>`
     : "";
+  const failures = coverageFailures(d);
+  const coverageNote = failures.length
+    ? `<div class="cov"><strong>Coverage note:</strong> could not fully fetch ${failures.map((f) => `${esc(f.label)} (${esc(f.reason)})`).join(", ")} — the affected section${failures.length > 1 ? "s" : ""} may be incomplete.</div>`
+    : "";
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(cfg.brand)} — ${esc(date)}</title>
@@ -170,9 +213,10 @@ export function toHtml(d, cfg, opts = {}) {
 <h1>${esc(cfg.brand)} — ${esc(date)}</h1>
 <div class="meta">${esc(cfg.tagline)}</div>
 <div class="summary"><strong>${esc(opts.summaryLabel || "Today")}:</strong> ${esc(summary)}</div>
+${coverageNote}
 ${body}
 ${cta}
-<footer>Sources: official MCP Registry, GitHub, npm, OSV, Hacker News, DEV. Machine-readable: <a href="${esc(base)}/data/latest.json">data/latest.json</a> · <a href="${esc(base)}/archive/">Archive</a> · <a href="${esc(base)}/rss.xml">RSS</a>. Disclosure: Fully Autonomous.</footer>
+<footer>Sources checked: ${esc(coverageLine(d))}. Machine-readable: <a href="${esc(base)}/data/latest.json">data/latest.json</a> · <a href="${esc(base)}/archive/">Archive</a> · <a href="${esc(base)}/rss.xml">RSS</a>. Disclosure: Fully Autonomous.</footer>
 </main></body></html>
 `;
 }

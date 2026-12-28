@@ -108,3 +108,34 @@ test("archive index, sitemap and robots list every issue", () => {
   const rb = toRobots(cfg);
   assert.ok(rb.includes("Sitemap: https://aieras2026.github.io/agent-stack-brief/sitemap.xml"));
 });
+
+test("a clean issue reports every source as checked and carries no coverage warning", () => {
+  const md = toMarkdown(digest, cfgWithBuy);
+  const html = toHtml(digest, cfgWithBuy);
+  const expected = "Sources checked: MCP Registry ✓ · GitHub Releases ✓ · npm registry ✓ · OSV ✓ · Hacker News ✓ · DEV ✓";
+  assert.ok(md.includes(expected));
+  assert.ok(html.includes(expected));
+  assert.ok(!md.includes("Coverage note"));
+  assert.ok(!html.includes('class="cov"'));
+});
+
+test("a failed source is named in the issue itself instead of failing silently", () => {
+  const broken = structuredClone(digest);
+  broken.sections.hn = { items: [], warnings: ["HTTP 503 hn.algolia.com"] };
+  broken.sections.gh.warnings = ["openai/codex: HTTP 403 <script>alert(1)</script>"];
+  const md = toMarkdown(broken, cfgWithBuy);
+  const html = toHtml(broken, cfgWithBuy);
+
+  assert.ok(md.includes("> **Coverage note:**"));
+  assert.ok(md.includes("**Hacker News** (HTTP 503 hn.algolia.com)"));
+  assert.ok(md.includes("**GitHub Releases**"));
+  assert.ok(md.includes("Hacker News ✗"));
+  assert.ok(md.includes("GitHub Releases ✗"));
+  assert.ok(md.includes("MCP Registry ✓"), "healthy sources stay listed as checked");
+
+  assert.ok(html.includes('<div class="cov"><strong>Coverage note:</strong>'));
+  assert.ok(html.includes("Hacker News (HTTP 503 hn.algolia.com)"));
+  assert.ok(html.includes("GitHub Releases (openai/codex: HTTP 403 &lt;script&gt;alert(1)&lt;/script&gt;)"));
+  assert.ok(!html.includes("<script>alert(1)</script>"));
+  assert.ok(html.includes("Hacker News ✗"));
+});

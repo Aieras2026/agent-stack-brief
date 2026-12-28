@@ -6,7 +6,7 @@ A daily, source-linked changelog of the tools developers use to build and run AI
 
 **What it does:** every day it pulls public, primary sources — the official MCP Registry, GitHub releases, the npm registry, OSV, Hacker News and DEV — and renders one short issue: new MCP servers, core releases, updated packages, security advisories and discussions. Nothing is hand-written; every item links to its primary source.
 
-**Why it can run without a human:** the whole loop is deterministic scripts plus a scheduled GitHub Actions workflow. No server, no database, no paid API keys, no LLM calls at build time, no maintenance window. If a source fails, the issue is still built from the remaining sources and the warning is logged.
+**Why it can run without a human:** the whole loop is deterministic scripts plus a scheduled GitHub Actions workflow. No server, no database, no paid API keys, no LLM calls at build time, no maintenance window. If a source fails, the issue is still built from the remaining sources and prints a **Coverage note** naming the failed source; every issue also ends with a `Sources checked: … ✓/✗` line, so a missing section is never mistaken for a quiet day.
 
 ## Quickstart
 
