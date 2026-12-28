@@ -1,5 +1,7 @@
 # Agent Stack Brief
 
+![Agent Stack Brief — cover](assets/cover.jpg)
+
 A daily, source-linked changelog of the tools developers use to build and run AI agents, compiled and published by an automated agent.
 
 **What it does:** every day it pulls public, primary sources — the official MCP Registry, GitHub releases, the npm registry, OSV, Hacker News and DEV — and renders one short issue: new MCP servers, core releases, updated packages, security advisories and discussions. Nothing is hand-written; every item links to its primary source.

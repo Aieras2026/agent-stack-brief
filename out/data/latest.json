@@ -1,13 +1,21 @@
 {
   "brand": "Agent Stack Brief",
-  "generatedAt": "2026-12-28T07:28:19.662Z",
+  "generatedAt": "2026-12-28T11:31:38.355Z",
   "window": {
-    "since": "2026-12-27T07:28:19.662Z",
-    "until": "2026-12-28T07:28:19.662Z"
+    "since": "2026-12-27T11:31:38.355Z",
+    "until": "2026-12-28T11:31:38.355Z"
   },
   "sections": {
     "mcp": {
       "items": [
+        {
+          "name": "ac.newscience/biotech-licensing-deals-2026",
+          "title": "Drug licensing deals of 2026",
+          "description": "Who licensed which drug in 2026, the upfront payment, the phase and the source (from $50 million).",
+          "version": "1.0.0",
+          "transport": "streamable-http",
+          "publishedAt": "2026-12-28T09:08:02.270065Z"
+        },
         {
           "name": "ac.newscience/drugs-in-development",
           "title": "Drugs in development by disease",
@@ -15,14 +23,6 @@
           "version": "1.0.0",
           "transport": "streamable-http",
           "publishedAt": "2026-12-28T02:55:50.744907Z"
-        },
-        {
-          "name": "ac.newscience/clinical-evidence",
-          "title": "NewScience: biotech FDA dates, trial results, M&A, JPM 2027",
-          "description": "Any drug, biotech or trial: FDA dates, results, failures, delays, cash, M&A, J.P. Morgan 2027 talks.",
-          "version": "1.9.0",
-          "transport": "streamable-http",
-          "publishedAt": "2026-12-28T02:55:49.856555Z"
         }
       ],
       "warnings": []
@@ -30,12 +30,28 @@
     "npm": {
       "items": [
         {
+          "name": "@storybook/addon-mcp",
+          "version": "11.1.1",
+          "description": "Help agents automatically write and test stories for your UI components",
+          "updated": "2026-12-28T08:14:15.271Z",
+          "weekly": 3586065,
+          "url": "https://www.npmjs.com/package/@storybook/addon-mcp"
+        },
+        {
           "name": "fallow",
           "version": "4.1.0",
           "description": "Keep TypeScript and JavaScript codebases clean without reading every line. Catches dead code, duplication, architecture rule violations…",
           "updated": "2026-12-27T15:28:48.532Z",
           "weekly": 3168950,
           "url": "https://www.npmjs.com/package/fallow"
+        },
+        {
+          "name": "@storybook/mcp",
+          "version": "11.1.1",
+          "description": "MCP server that serves knowledge about your components based on your Storybook stories and documentation",
+          "updated": "2026-12-28T08:12:24.830Z",
+          "weekly": 2448577,
+          "url": "https://www.npmjs.com/package/@storybook/mcp"
         },
         {
           "name": "eve",
@@ -47,9 +63,9 @@
         },
         {
           "name": "agent-device",
-          "version": "0.22.18",
+          "version": "0.22.20",
           "description": "Open source device layer for AI coding agents: a CLI, MCP server, and typed Node.js API to control mobile, web, TV, and desktop apps on…",
-          "updated": "2026-12-28T07:19:51.241Z",
+          "updated": "2026-12-28T10:34:57.867Z",
           "weekly": 1733339,
           "url": "https://www.npmjs.com/package/agent-device"
         },
@@ -60,22 +76,6 @@
           "updated": "2026-12-27T17:00:34.131Z",
           "weekly": 1024776,
           "url": "https://www.npmjs.com/package/@bytebase/dbhub"
-        },
-        {
-          "name": "@oh-my-pi/pi-mnemopi",
-          "version": "19.8.15",
-          "description": "Local SQLite memory engine for omp agents",
-          "updated": "2026-12-27T16:29:50.314Z",
-          "weekly": 441781,
-          "url": "https://www.npmjs.com/package/@oh-my-pi/pi-mnemopi"
-        },
-        {
-          "name": "@hostinger/mcp",
-          "version": "13.2.0",
-          "description": "Manage Hostinger domains, hosting and VPS. Hosted server: mcp.hostinger.com (OAuth).",
-          "updated": "2026-12-27T11:21:48.235Z",
-          "weekly": 345509,
-          "url": "https://www.npmjs.com/package/@hostinger/mcp"
         }
       ],
       "warnings": []
@@ -83,20 +83,20 @@
     "gh": {
       "items": [
         {
+          "repo": "modelcontextprotocol/registry",
+          "tag": "v1.8.46",
+          "name": "v1.8.46",
+          "url": "https://github.com/modelcontextprotocol/registry/releases/tag/v1.8.46",
+          "publishedAt": "2026-12-28T10:40:41Z",
+          "prerelease": false
+        },
+        {
           "repo": "openai/codex",
           "tag": "rust-v0.181.0-alpha.33",
           "name": "0.181.0-alpha.33",
           "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.33",
           "publishedAt": "2026-12-28T06:53:21Z",
           "prerelease": true
-        },
-        {
-          "repo": "modelcontextprotocol/registry",
-          "tag": "v1.8.45",
-          "name": "v1.8.45",
-          "url": "https://github.com/modelcontextprotocol/registry/releases/tag/v1.8.45",
-          "publishedAt": "2026-12-27T09:48:08Z",
-          "prerelease": false
         }
       ],
       "warnings": []
@@ -124,9 +124,25 @@
           "title": "Day 49/90: Building a Read-Only MCP Server and Verifying Backend Security",
           "url": "https://dev.to/rimsha_kanwal/day-4990-building-a-read-only-mcp-server-and-verifying-backend-security-311n",
           "author": "Rimsha Kanwal",
-          "reactions": 8,
-          "comments": 0,
+          "reactions": 9,
+          "comments": 3,
           "publishedAt": "2026-12-27T16:29:18Z"
+        },
+        {
+          "title": "Keeping your MCP server's Agent Skill current",
+          "url": "https://dev.to/gunnargrosch/keeping-your-mcp-servers-agent-skill-current-2ec5",
+          "author": "Gunnar Grosch",
+          "reactions": 7,
+          "comments": 2,
+          "publishedAt": "2026-12-27T14:45:57Z"
+        },
+        {
+          "title": "Claude Haiku Paid My Test Refund Twice After One MCP Error",
+          "url": "https://dev.to/vladimir_beskorovainyi/claude-haiku-paid-my-test-refund-twice-after-one-mcp-error-4hi9",
+          "author": "Vladimir Beskorovainyi",
+          "reactions": 1,
+          "comments": 2,
+          "publishedAt": "2026-12-28T04:38:46Z"
         }
       ],
       "warnings": []

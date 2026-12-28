@@ -157,6 +157,14 @@ export function toHtml(d, cfg, opts = {}) {
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${esc(canonical)}">
 <meta property="og:site_name" content="${esc(cfg.brand)}">
+<meta property="og:image" content="${esc(`${base}/cover.jpg`)}">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="${esc(`${cfg.brand} — daily AI agent tooling changelog`)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(`${cfg.brand} — ${date}`)}">
+<meta name="twitter:description" content="${esc(desc)}">
+<meta name="twitter:image" content="${esc(`${base}/cover.jpg`)}">
 <style>${STYLE}</style></head><body><main>
 <nav class="nav"><a href="${esc(base)}/">Today</a><a href="${esc(base)}/archive/">Archive</a><a href="${esc(base)}/rss.xml">RSS</a></nav>
 <h1>${esc(cfg.brand)} — ${esc(date)}</h1>

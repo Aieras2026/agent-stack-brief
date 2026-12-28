@@ -53,6 +53,13 @@ test("weekly dev post options drop the duplicate H1 and switch the summary label
   assert.ok(md.split("\n\n_Compiled and published by an automated agent").length - 1 === 1);
 });
 
+test("html advertises the cover as og:image and twitter card", () => {
+  const html = toHtml(digest, cfgWithBuy);
+  assert.ok(html.includes('<meta property="og:image" content="https://aieras2026.github.io/agent-stack-brief/cover.jpg">'));
+  assert.ok(html.includes('<meta name="twitter:card" content="summary_large_image">'));
+  assert.ok(html.includes('<meta name="twitter:image" content="https://aieras2026.github.io/agent-stack-brief/cover.jpg">'));
+});
+
 test("rss lists history entries newest first", () => {
   const rss = toRss(
     [
