@@ -28,7 +28,7 @@
   ],
   "scripts": {
     "build": "node src/build.mjs",
-    "test": "node --test test/render.test.mjs",
+    "test": "node --test \"test/*.test.mjs\"",
     "pack": "node scripts/pack-kit.mjs"
   }
 }

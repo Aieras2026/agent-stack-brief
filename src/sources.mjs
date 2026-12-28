@@ -20,8 +20,21 @@ const clean = (s = "", max = 220) => {
   return `${base.replace(/[,.;:\s]+$/, "")}…`;
 };
 
+// Listing endpoints are asked for a fixed page size (MCP 100, npm 50, DEV 20). A 200 that
+// returns far fewer rows than that means the upstream API changed shape or is degraded, so
+// it is reported as a warning and shows up in the issue's Coverage note instead of passing as a quiet day.
+const MIN_ROWS = { mcp: 10, npm: 5, devto: 3 };
+
+export function thinRows(got, min) {
+  return got < min ? `only ${got} row${got === 1 ? "" : "s"} returned, expected at least ${min}` : "";
+}
+
 export async function mcpRegistry(cfg, since) {
   const j = await getJson("https://registry.modelcontextprotocol.io/v0.1/servers?limit=100");
+  const raw = (j.servers || []).length;
+  const warnings = [];
+  const thin = thinRows(raw, MIN_ROWS.mcp);
+  if (thin) warnings.push(thin);
   const items = (j.servers || [])
     .map((s) => {
       const meta = s._meta?.["io.modelcontextprotocol.registry/official"] || {};
@@ -49,12 +62,16 @@ export async function mcpRegistry(cfg, since) {
     perPrefix.set(prefix, used + 1);
     diverse.push(x);
   }
-  return { items: diverse.slice(0, cfg.limits.mcp), warnings: [] };
+  return { items: diverse.slice(0, cfg.limits.mcp), warnings };
 }
 
 export async function npmUpdates(cfg, since) {
   const url = `https://registry.npmjs.org/-/v1/search?text=${encodeURIComponent(cfg.npmSearchText)}&size=50`;
   const j = await getJson(url);
+  const raw = (j.objects || []).length;
+  const warnings = [];
+  const thin = thinRows(raw, MIN_ROWS.npm);
+  if (thin) warnings.push(thin);
   const items = (j.objects || [])
     .map((o) => ({
       name: o.package?.name || "",
@@ -66,7 +83,7 @@ export async function npmUpdates(cfg, since) {
     }))
     .filter((x) => x.name && Date.parse(x.updated) >= since)
     .sort((a, b) => b.weekly - a.weekly);
-  return { items: items.slice(0, cfg.limits.npm), warnings: [] };
+  return { items: items.slice(0, cfg.limits.npm), warnings };
 }
 
 export async function githubReleases(cfg, since) {
@@ -161,6 +178,10 @@ export async function osvAdvisories(cfg, since) {
 export async function devtoTop(cfg, since) {
   const tag = (cfg.devtoTags || [])[0] || "mcp";
   const j = await getJson(`https://dev.to/api/articles?tag=${encodeURIComponent(tag)}&top=7&per_page=20`);
+  const raw = (j || []).length;
+  const warnings = [];
+  const thin = thinRows(raw, MIN_ROWS.devto);
+  if (thin) warnings.push(thin);
   const items = (j || [])
     .map((a) => ({
       title: clean(a.title || "", 120),
@@ -172,7 +193,7 @@ export async function devtoTop(cfg, since) {
     }))
     .filter((a) => Date.parse(a.publishedAt) >= since)
     .sort((a, b) => b.reactions - a.reactions);
-  return { items: items.slice(0, cfg.limits.devto), warnings: [] };
+  return { items: items.slice(0, cfg.limits.devto), warnings };
 }
 
 export async function collectAll(cfg, since, now = Date.now()) {
