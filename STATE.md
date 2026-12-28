@@ -22,7 +22,9 @@
 - 种子包：`src/`（采集 + 渲染 + 构建，零依赖）、`test/`（5 项单测通过）、`out/`（首期真实数据已生成）
 - `config.json`：`siteUrl` 已填；`buyUrl` 为空时自动隐藏 CTA，不发布死按钮
 - GitHub 仓库已建并推送：https://github.com/Aieras2026/agent-stack-brief
+- 首次 `digest` 工作流（run 52211653009）：测试、构建、自动提交 `chore(digest): 2026-12-28` 全部成功，仅 `configure-pages` 因 Pages 未开启而失败（预期）
 - WorkBuddy 预览已上线（仅首页可看；数据子路径需要 Pages）：https://agent-stack-brief.app.workbuddy.host/?sharecode=WZCTJH6URT
+- npm 发布尝试：当前 granular token 返回 403，暂不走 npm 发版
 - 交付包：`dist/agent-stack-brief-kit.zip`（31 KB，Pocketsflow 上传用）
 - Pocketsflow 文案与步骤：`playbooks/POCKETSFLOW.md`
 
