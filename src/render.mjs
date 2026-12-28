@@ -238,7 +238,7 @@ export function toHtml(d, cfg, opts = {}) {
 <link rel="alternate" type="application/rss+xml" title="${esc(cfg.brand)} RSS" href="${esc(`${base}/rss.xml`)}">
 ${jsonLd(issueJsonLd(d, cfg, { canonical }))}
 <style>${STYLE}</style></head><body><main>
-<nav class="nav"><a href="${esc(base)}/">Today</a><a href="${esc(base)}/archive/">Archive</a><a href="${esc(base)}/rss.xml">RSS</a></nav>
+<nav class="nav"><a href="${esc(base)}/">Today</a><a href="${esc(base)}/archive/">Archive</a><a href="${esc(base)}/monthly/">Monthly</a><a href="${esc(base)}/rss.xml">RSS</a></nav>
 <h1>${esc(cfg.brand)} — ${esc(date)}</h1>
 <div class="meta">${esc(cfg.tagline)}</div>
 <div class="summary"><strong>${esc(opts.summaryLabel || "Today")}:</strong> ${esc(summary)}</div>
@@ -273,7 +273,7 @@ ${jsonLd({
   hasPart: history.slice(0, 50).map((h) => ({ "@type": "Article", headline: `${cfg.brand} — ${h.date}`, url: `${base}/archive/${h.date}.html`, datePublished: h.date })),
 })}
 <style>${STYLE}</style></head><body><main>
-<nav class="nav"><a href="${esc(base)}/">Today</a><a href="${esc(base)}/archive/">Archive</a><a href="${esc(base)}/rss.xml">RSS</a></nav>
+<nav class="nav"><a href="${esc(base)}/">Today</a><a href="${esc(base)}/archive/">Archive</a><a href="${esc(base)}/monthly/">Monthly</a><a href="${esc(base)}/rss.xml">RSS</a></nav>
 <h1>${esc(cfg.brand)} — Archive</h1>
 <div class="meta">${esc(cfg.tagline)}</div>
 <ul>${rows || `<li><p>No issues yet.</p></li>`}</ul>
@@ -281,13 +281,14 @@ ${jsonLd({
 `;
 }
 
-export function toSitemap(history, cfg) {
+export function toSitemap(history, cfg, extra = []) {
   const base = siteBase(cfg);
   const latest = history[0]?.date;
   const urls = [
     { loc: `${base}/`, lastmod: latest },
     { loc: `${base}/archive/`, lastmod: latest },
     ...history.map((h) => ({ loc: `${base}/archive/${h.date}.html`, lastmod: h.date })),
+    ...extra,
   ];
   const body = urls
     .map((u) => `  <url><loc>${esc(u.loc)}</loc>${u.lastmod ? `<lastmod>${esc(u.lastmod)}</lastmod>` : ""}</url>`)
@@ -297,6 +298,118 @@ export function toSitemap(history, cfg) {
 
 export function toRobots(cfg) {
   return `User-agent: *\nAllow: /\n\nSitemap: ${siteBase(cfg)}/sitemap.xml\n`;
+}
+
+// Evergreen monthly rollup: distinct items seen across every issue in a month, so search traffic
+// lands on a page that grows over time instead of a single dated issue.
+const MONTH_SECTIONS = [
+  { key: "mcp", title: "New MCP servers", id: (i) => i.name },
+  { key: "gh", title: "Core releases", id: (i) => `${i.repo}@${i.tag}` },
+  { key: "npm", title: "npm packages updated", id: (i) => i.name },
+  { key: "osv", title: "Security advisories", id: (i) => i.id },
+  { key: "hn", title: "Discussions", id: (i) => i.url },
+  { key: "devto", title: "DEV posts", id: (i) => i.url },
+];
+
+const monthLabel = (ym) => {
+  const [y, m] = ym.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, 1)).toLocaleString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
+};
+
+export function monthlyRollup(issues) {
+  const sorted = [...issues].sort((a, b) => Date.parse(a.generatedAt) - Date.parse(b.generatedAt));
+  const out = { days: sorted.length, total: 0, sections: {} };
+  for (const sec of MONTH_SECTIONS) {
+    const seen = new Map();
+    for (const d of sorted) {
+      const date = issueDate(d.generatedAt);
+      for (const item of d.sections?.[sec.key]?.items || []) {
+        const id = sec.id(item);
+        const hit = seen.get(id);
+        if (hit) {
+          hit.dates.push(date);
+          hit.item = item;
+        } else {
+          seen.set(id, { id, item, dates: [date] });
+        }
+      }
+    }
+    const rows = [...seen.values()].map((r) => ({ ...r, lastDate: r.dates[r.dates.length - 1] })).sort((a, b) => (a.lastDate < b.lastDate ? 1 : -1));
+    out.sections[sec.key] = rows;
+    out.total += rows.length;
+  }
+  return out;
+}
+
+function monthItemRow(key, i, r) {
+  const when = `<span class="tag muted">seen ${esc(r.lastDate)}</span>`;
+  if (key === "mcp") return `<li><div class="row"><strong>${esc(i.title || i.name)}</strong>${i.version ? `<span class="tag">v${esc(i.version)}</span>` : ""}${when}</div><p>${esc(i.description || "")}</p><code>${esc(i.name)}</code></li>`;
+  if (key === "gh") return `<li><div class="row"><a href="${esc(i.url)}"><strong>${esc(i.repo)} ${esc(i.tag)}</strong></a>${i.prerelease ? `<span class="tag muted">pre-release</span>` : ""}${when}</div><p>${esc(i.name)}</p></li>`;
+  if (key === "npm") return `<li><div class="row"><a href="${esc(i.url)}"><code>${esc(i.name)}</code></a><span class="tag muted">v${esc(i.version)}</span><span class="tag muted">${Number(i.weekly || 0).toLocaleString("en-US")}/wk</span>${when}</div><p>${esc(i.description)}</p></li>`;
+  if (key === "osv") return `<li><div class="row"><a href="${esc(i.url)}"><strong>${esc(i.id)}</strong></a><span class="tag muted">${esc(i.package)} · ${esc(i.ecosystem)}</span>${when}</div><p>${esc(i.summary)}</p></li>`;
+  return `<li><div class="row"><a href="${esc(i.url)}"><strong>${esc(i.title)}</strong></a>${when}</div><p>${i.points !== undefined ? `${i.points} points · ${i.comments} comments` : `${i.reactions} reactions · ${esc(i.author || "")}`}</p></li>`;
+}
+
+export function toMonthly(rollup, cfg, opts = {}) {
+  const base = siteBase(cfg);
+  const month = opts.month;
+  const label = monthLabel(month);
+  const canonical = `${base}/monthly/${month}.html`;
+  const title = `${cfg.brand} — ${label} in review`;
+  const desc = `Every MCP server, release, npm update, security advisory and discussion tracked by ${cfg.brand} in ${label}.`;
+  const parts = MONTH_SECTIONS.filter((s) => rollup.sections[s.key]?.length)
+    .map((s) => `<section><h2>${esc(s.title)}</h2><ul>${rollup.sections[s.key].map((r) => monthItemRow(s.key, r.item, r)).join("")}</ul></section>`)
+    .join("");
+  const ld = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: title,
+    description: desc,
+    url: canonical,
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: rollup.total,
+      itemListElement: MONTH_SECTIONS.flatMap((s) => rollup.sections[s.key] || [])
+        .slice(0, 100)
+        .map((r, n) => ({ "@type": "ListItem", position: n + 1, name: r.item.title || r.item.name || r.item.id || r.item.repo, url: r.item.url || `${base}/archive/${r.lastDate}.html` })),
+    },
+  };
+  return `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${esc(canonical)}">
+<link rel="alternate" type="application/rss+xml" title="${esc(cfg.brand)} RSS" href="${esc(base)}/rss.xml">
+${jsonLd(ld)}
+<style>${STYLE}</style></head><body><main>
+<nav class="nav"><a href="${esc(base)}/">Today</a><a href="${esc(base)}/archive/">Archive</a><a href="${esc(base)}/monthly/">Monthly</a><a href="${esc(base)}/rss.xml">RSS</a></nav>
+<h1>${esc(title)}</h1>
+<div class="meta">${esc(desc)}</div>
+<div class="summary"><strong>${esc(label)}:</strong> ${rollup.total} distinct items across ${rollup.days} issue${rollup.days === 1 ? "" : "s"}.</div>
+${parts}
+<footer>Built from ${rollup.days} daily issue${rollup.days === 1 ? "" : "s"} (<a href="${esc(base)}/archive/">archive</a>); each item links to its primary source. Compiled and published by an automated agent.</footer>
+</main></body></html>
+`;
+}
+
+export function toMonthlyIndex(months, cfg) {
+  const base = siteBase(cfg);
+  const rows = months
+    .map((m) => `<li><div class="row"><a href="./${esc(m.month)}.html"><strong>${esc(monthLabel(m.month))}</strong></a><span class="tag muted">${esc(String(m.total))} items</span><span class="tag muted">${esc(String(m.days))} issue${m.days === 1 ? "" : "s"}</span></div></li>`)
+    .join("");
+  return `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(cfg.brand)} — Monthly</title>
+<meta name="description" content="Monthly rollups of every MCP server, release, npm update, advisory and discussion tracked by ${esc(cfg.brand)}.">
+<link rel="canonical" href="${esc(base)}/monthly/">
+<link rel="alternate" type="application/rss+xml" title="${esc(cfg.brand)} RSS" href="${esc(base)}/rss.xml">
+<style>${STYLE}</style></head><body><main>
+<nav class="nav"><a href="${esc(base)}/">Today</a><a href="${esc(base)}/archive/">Archive</a><a href="${esc(base)}/monthly/">Monthly</a><a href="${esc(base)}/rss.xml">RSS</a></nav>
+<h1>${esc(cfg.brand)} — Monthly</h1>
+<div class="meta">Each month rolls up every distinct item seen in the daily issues, so it keeps growing as the archive does.</div>
+<ul>${rows || `<li><p>No months yet.</p></li>`}</ul>
+</main></body></html>
+`;
 }
 
 export function toRss(items, cfg) {

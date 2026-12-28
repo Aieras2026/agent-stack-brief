@@ -26,6 +26,8 @@ test("IndexNow payload names host, key location and the pages that change with e
     "https://aieras2026.github.io/agent-stack-brief/archive/2026-12-29.html",
     "https://aieras2026.github.io/agent-stack-brief/archive/2026-12-28.html",
     "https://aieras2026.github.io/agent-stack-brief/archive/2026-12-27.html",
+    "https://aieras2026.github.io/agent-stack-brief/monthly/",
+    "https://aieras2026.github.io/agent-stack-brief/monthly/2026-12.html",
   ]);
   const p = indexNowPayload(cfg, urls);
   assert.equal(p.host, "aieras2026.github.io");

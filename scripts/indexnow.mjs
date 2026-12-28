@@ -11,7 +11,13 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 export function indexNowUrls(cfg, history, recent = 3) {
   const base = String(cfg.siteUrl || "").replace(/\/+$/, "");
   const dates = (history || []).slice(0, recent).map((h) => h.date).filter(Boolean);
-  return [`${base}/`, `${base}/archive/`, ...dates.map((d) => `${base}/archive/${d}.html`)];
+  const month = dates[0] ? dates[0].slice(0, 7) : null;
+  return [
+    `${base}/`,
+    `${base}/archive/`,
+    ...dates.map((d) => `${base}/archive/${d}.html`),
+    ...(month ? [`${base}/monthly/`, `${base}/monthly/${month}.html`] : []),
+  ];
 }
 
 export function indexNowPayload(cfg, urls) {

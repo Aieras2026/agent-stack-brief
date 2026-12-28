@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { toMarkdown, toHtml, toRss, counts, toArchiveIndex, toSitemap, toRobots } from "../src/render.mjs";
+import { toMarkdown, toHtml, toRss, counts, toArchiveIndex, toSitemap, toRobots, monthlyRollup } from "../src/render.mjs";
 
 const root = new URL("../", import.meta.url);
 const cfg = JSON.parse(readFileSync(new URL("config.json", root), "utf8"));
@@ -186,4 +186,41 @@ test("archive index carries a CollectionPage JSON-LD listing its issues", () => 
   assert.equal(ld["@type"], "CollectionPage");
   assert.equal(ld.hasPart.length, 2);
   assert.equal(ld.hasPart[0].url, "https://aieras2026.github.io/agent-stack-brief/archive/2026-12-28.html");
+});
+
+test("monthly rollup dedupes repeat items across issues and keeps the newest copy", () => {
+  const d1 = structuredClone(digest);
+  d1.generatedAt = "2026-12-27T06:00:00.000Z";
+  d1.sections.npm.items[0].version = "1.0.0";
+  const d2 = structuredClone(digest);
+  d2.generatedAt = "2026-12-28T06:00:00.000Z";
+  d2.sections.npm.items[0].version = "1.0.1";
+  const roll = monthlyRollup([d2, d1]);
+  assert.equal(roll.days, 2);
+  const npm = roll.sections.npm;
+  assert.equal(npm.length, 1, "same package must appear once");
+  assert.equal(npm[0].item.version, "1.0.1", "newest data wins");
+  assert.deepEqual(npm[0].dates, ["2026-12-27", "2026-12-28"]);
+  assert.equal(roll.total, 6);
+});
+
+test("monthly page and index carry canonical, JSON-LD ItemList and month links, and sitemap lists them", async () => {
+  const { toMonthly, toMonthlyIndex } = await import("../src/render.mjs");
+  const d1 = structuredClone(digest);
+  d1.generatedAt = "2026-12-27T06:00:00.000Z";
+  const roll = monthlyRollup([digest, d1]);
+  const html = toMonthly(roll, cfg, { month: "2026-12" });
+  assert.ok(html.includes('<link rel="canonical" href="https://aieras2026.github.io/agent-stack-brief/monthly/2026-12.html">'));
+  assert.ok(html.includes("December 2026 in review"));
+  const m = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(m);
+  const ld = JSON.parse(m[1]);
+  assert.equal(ld["@type"], "CollectionPage");
+  assert.equal(ld.mainEntity["@type"], "ItemList");
+  assert.ok(ld.mainEntity.itemListElement.length > 0);
+  assert.ok(html.includes("seen 2026-12-28"));
+  const idx = toMonthlyIndex([{ month: "2026-12", days: 2, total: roll.total }], cfg);
+  assert.ok(idx.includes('href="./2026-12.html"'));
+  const sm = toSitemap([{ date: "2026-12-28" }], cfg, [{ loc: "https://aieras2026.github.io/agent-stack-brief/monthly/2026-12.html", lastmod: "2026-12-28" }]);
+  assert.ok(sm.includes("<loc>https://aieras2026.github.io/agent-stack-brief/monthly/2026-12.html</loc>"));
 });
