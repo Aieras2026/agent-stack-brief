@@ -207,6 +207,26 @@
 - **交付包**：kit 58 文件 / sample 3 / archive 13 文件重打包并上传 Pocketsflow（三产品 HTTP 200、published=true）。
 - **下一步流量动作**：outreach #2 配额 2026-12-29T23:46Z 开放（滚动周 1/3）；12 月月度聚合帖（12-31/01-01）；awesome-list PR（先读清单规则）。
 
+## 全量审计与全权接管（2026-12-29 12:30–12:40 CST）
+
+**用户指示**：「再审计一下，没问题就由你全权接管了」→ 完成交叉审计，修复 1 处缺陷，A 线运营（含免费/付费边界决策）自此由 AI 全权负责，不再逐项请示。
+
+- **审计范围与结果（实测）**：
+  - 仓库/凭据：工作树干净（仅未跟踪的 `.miora`、`generated-images/`，已加 `.gitignore`）；`git ls-files` 无任何密钥 / `.workbuddy` / profile；remote 为 `ssh://git@ssh.github.com:443/Airea2026/agent-stack-brief.git`，与 `origin/main` 同步。
+  - 测试：`npm test` **37 项全通过**（含新增 `test/site.test.mjs` 2 项）。
+  - CI：最近 8 次 digest / orders 运行全部 `success`；本次推送 `f02d1d5` 触发 run `52449501249` success，自动数据提交 `0b2c82d`。
+  - 线上端点：站点 18 个 URL（首页、归档、两期归档页、月度、月度 2026-12、signals、sitemap、robots、rss、data 最新/当日、history、4 张封面、IndexNow key）全部 **200**；Pocketsflow 店铺与 3 个产品页 200；GitHub 仓库与 Release 页 200（`curl` 对 github.com 需 `--ssl-no-revoke`，否则 schannel 报 35）。
+  - 店铺与定价（API + 无头浏览器实测）：店铺 3 张卡片在列——Archive $5.00 / Free Sample $0.00 / Support & Kit $1.00；`primary` price 1 + `payWant:true` + `minPrice:1`、`archive` price 5、`sample` price 0，三品 `published:true`，描述/缩略图/感谢语仅含新域名（旧域名 0 处）。
+  - 订单：实时 `watch-orders` 付费 SKU 合计 **0 单 / $0**，`firstOrderAt=null`。
+  - dev.to（A 线 2 篇）：`5390708` 4 评论 / 0 反应、`5400264` 0 评论 / **1 反应**；两篇正文与全部评论/回复旧域名 0 处。
+  - outreach 配额：滚动周 1/3、当日 1/1，下一条允许时间 **2026-12-29T23:46:04Z**。
+  - 自动化：`9c4d8776`（A 线每 6 小时巡检）**ACTIVE**；C 线自动化与 A 线无关，未触碰。
+- **发现的缺陷（已修）**：`/archive/2026-12-28.html` 与 `out/digest-2026-12-28.md` 仍是改名前的快照——canonical / og:url / 导航 / footer 全为 `aieras2026.github.io`，归档页缺 Signals 入口。根因：`src/build.mjs` 只重写「当天」的归档页与 Markdown，旧期文件从此不再刷新。
+  - 修复：`src/build.mjs` 每次构建从 `out/data/*.json` 重算**全部**已归档日期的 `digest-*.md`、`archive/*.html`、`history.json`（`out/` 中 12-28 两文件已重生成，旧域名 0 处）。
+  - 断言：`test/site.test.mjs` 禁止 `out/` 任何产物出现 `aieras2026|aiera-2026`，并校验每个归档页 canonical / og:url / Signals 导航 / Markdown footer 与 `config.siteUrl` 一致。
+  - 验证：CI `52449501249` 部署后线上 12-28 归档页 canonical 为新域名、含 Signals 链接；`out/` 全部旧引用归零。
+- **免费/付费边界决策（全权后第一项决定）**：维持现状 = **选项 A**（内容全部免费公开，付费 = 支持 + 离线/结构化便利包），不改公开承诺、不撤回公开数据。理由：① 免费 Pages 要求公开仓库，历史数据已在公开站与仓库且已被 `SPEC §2` 承诺免费，撤回会破坏承诺并削弱收录；② 任何「批量/CSV 独家」都能由公开 JSON 一键重生成，独家性名存实亡；③ 当前 0 流量，瓶颈是被发现而非被白嫖。**复核点**：2027-01-11 闸门或流量明显起来后若仍有阅读无付费，再评估是否增加真正不可替代的付费加工品（不撤回免费阅读）。
+
 ## 指标
 
 | 日期（UTC） | 付费订单 | 收款（USD） | 备注 |
@@ -227,3 +247,4 @@
 - 2026-12-28 22:12 CST：用户指示「暂停」→ 自动化 `9c4d8776`（每日 15:30 自主巡检）置 PAUSED；业务拆分迁移停在方案阶段，未执行。
 - 2026-12-28 22:13 CST：用户澄清「暂停」仅指暂停新建业务，自主运营继续 → 自动化 `9c4d8776` 恢复 ACTIVE；业务拆分迁移暂停（方案保留）。
 - 2026-12-29 00:00 CST：用户授权「参与他人的帖子」引流，限定控制数量与节奏、优先同类帖 → 政策落 `config.outreach`（≤3/周、≤1/天、≥24h 间隔、1h–7d、评论 ≤40、自链 ≤1）+ 台账 `outreach.json` + `scripts/outreach.mjs`；首条评论发在 5266576（id_code `42dkf`）；巡检提示词加入 outreach 步骤。
+- 2026-12-29 12:30 CST：用户「再审计一下，没问题就由你全权接管了」→ 审计通过（修 1 处旧期归档页冻结旧域名缺陷 + 回归断言），A 线运营全权归 AI；免费/付费边界定为选项 A（保持全免费公开 + 付费=支持/便利），2027-01-11 闸门复核。
