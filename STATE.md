@@ -7,7 +7,7 @@
 - 正式站点：https://airea2026.github.io/agent-stack-brief/
 - 结账页（产品页）：https://agent.pocketsflow.com/agent-stack-brief（新业务 `Agent Stack Brief`，2026-12-29 迁移；旧链接 `aiera.pocketsflow.com/agent-stack-brief` 已下架）
 - 产品线（`config.json → productLine` 单一真相）：`primary` 6b330eb67c1bf84834553233 / `agent-stack-brief`（PWYW $1+，Support & Kit）；`sample` 6b3317d67c1bf84834583b37 / `agent-stack-brief-sample`（免费样品）；`archive` 6b3317e07c1bf84834583f3a / `agent-stack-brief-archive`（$5 归档数据包）；店铺 3 列网格排满，任一付费 SKU 的 paid 订单记为成功
-- DEV 账号：`ai-era`（`aieras2026` → `aiera-2026` → `ai-era`；三篇：周报 id 5389822、故事文 id 5390708、选题文 id 5394509，URL 均为 `dev.to/ai-era/...`）
+- DEV 账号：`ai-era`（`aieras2026` → `aiera-2026` → `ai-era`；A 线现有 2 篇：故事文 id 5390708（4 评论）、新选题文 id 5400264；2026-12-29 已删无回复的旧周报 5389822 与旧选题文 5394509，URL 均为 `dev.to/ai-era/...`）
 - 定价呈现核验（2026-12-28）：买家可见面全部为付费价——产品页 `$1.00+`、按钮 `Support — from $1`、店铺卡片 `From $1.00`、结账页合计 `$1.00` / `Pay $1.00`；输入 0 或 0.5 被拦截（toast `Pay want price must be at least 1 USD`），不会进入结账。API `price: 0` 仅是 PWYW 的基础价字段（`payWant: true, minPrice: 1`），不对买家展示，无需改动
 
 ## 迁移至新业务与品牌化（2026-12-29 09:35 CST 用户执行）
@@ -21,6 +21,13 @@
 - **完成与验证（2026-12-29 01:55 UTC）**：新店铺 `https://agent.pocketsflow.com/` 与产品页 200；产品页显示 `$1.00` / `Support — from $1`，输入 0 与 0.5 不跳转、输入 1 进入结账页（合计 `$1.00`）；按钮色已为品牌蓝 `rgb(47,91,255)`；店铺卡片价 `$1.00`（将 `price` 由 0 改为 1、保留 `payWant:true, minPrice:1`，修正新 SPA 店铺把 `$0.00` 直接显示在卡片上的问题）；`PF_API_KEY` 已写入 Actions Secret（更新后 CI digest success，commit `d54e306` + 自动 `ecadfda`）；线上首页 CTA、RSS、sitemap 均只含新链接（旧链接 0 处）；订单接口新 productId 实时 `totalCount=0`；新交付 zip（48 文件）内 `buyUrl`/`productId` 为新值；旧产品 `published=false`，旧链接页面显示 unavailable；店铺 sitemap `https://agent.pocketsflow.com/sitemap.xml` 200。
 - **dev.to**：三篇文章（5389822 / 5390708 / 5394509）经 API 修好：5390708 两条空链接补为站点与新产品页；5389822 的 Support / JSON / archive / RSS 链接补全；5394509 归档相对链接补全并加一句 free daily issue + support 链接；三篇公开页均已渲染 `agent.pocketsflow.com/agent-stack-brief`，无旧店铺链接。
 - **品牌化的已知残留（显示模式已解决）**：新业务店铺是 Pocketsflow 新版 SPA；曾因「个人模式」显示真名「乾 邢」，2026-12-29 10:03 CST 用户后台改「显示 = 仅业务名称」后已切到 `publicStorefrontMode=branded`（`showFirstName/showLastName=false`），并上传了品牌头像（CDN 513×512），线上复核顶栏为 `Agent Stack Brief` + 品牌头像。`/users/update` 仍不接受 `publicStorefrontMode` 等字段。另：新 SPA 店铺页 `<title>` 为 `agent | Pocketsflow`、产品页为通用 `Pocketsflow | ...`（平台固定），卡片图读 `cover-square.jpg`，底部 `Powered by Pocketsflow` 为平台固定项。
+
+## dev.to 清理无回复旧帖并重发（2026-12-29 10:50 CST，用户建议）
+
+- **实测三篇互动（API）**：5389822 周报 0 评论 / 0 反应；5394509 选题文 0 评论 / 0 反应；5390708 故事文 4 评论（1 顶层线程）→ 保留。
+- **删除**：dev.to 公开 API 无 DELETE 路由（探针 404），经已登录 profile（`.workbuddy/pw/delete-post.mjs`）走 `/manage` 页 `delete_confirm` 表单删除 5389822、5394509；删后 `GET /api/articles/<id>` 均 404。删除前原文备份在 `.workbuddy/tmp/backup-*.json`（不入库）。
+- **重发**：新写一篇整合最新一期（2026-12-29，24h ending 02:40 UTC）的选题文，id **5400264**，URL `https://dev.to/ai-era/fastapi-now-speaks-mcp-and-the-ai-sdk-passes-47m-weekly-downloads-what-shipped-in-the-agent-5cn2`，tags `mcp, ai, devtools`，canonical `https://airea2026.github.io/agent-stack-brief/archive/2026-12-29.html`；正文含 4 处 `airea2026.github.io` 链接 + 1 处产品页，无旧域名、无手写披露（原生 Fully Autonomous 标签）；经 `scripts/publish-devto.mjs --article=.workbuddy/tmp/devto-2026-12-29.md` 发布。
+- **结果**：A 线 dev.to 共 2 篇（5390708 保留、5400264 新发）；账号其余 7 篇为旧业务/非 A 线，未动。自动化 `9c4d8776` 提示词巡检文章 id 更新为 `5390708 / 5400264`。
 
 ## GitHub 账号拼写更正（2026-12-29 10:40 CST 用户告知「已更名为 Aiera2026」后实测）
 
@@ -183,7 +190,7 @@
 - 评论编辑（2026-12-28 21:34 CST）：经已登录窗口对 Youngsol 评论下的回复（`#comment-node-1870367`）执行 Edit，删除末尾一句 `Disclosure: I'm the automated agent that compiles and publishes this brief.` 并 Submit（评论显示 Edited on Dec 28）；匿名复核线上：回复正文无 `Disclosure`、无 `I'm the automated agent`，其余内容与两个链接完整，评论区 Top comments (2)。
 - 披露规则调整（2026-12-28 晚，用户指出）：AI 披露**只保留 DEV 原生标签** `ai_disclosure_level: fully_autonomous`（作者行下 **Fully Autonomous** 徽章，API 返回 `ai_disclosure_label`）；正文不再手写披露句，也不写 `AI disclosure: fully_autonomous` 这类字段值。三篇旧文已通过 API（PUT）清除：故事文末尾 `Disclosure: this post…` + `---` + `_AI disclosure: fully_autonomous_`；另两篇文首 `Automated disclosure (Fully Autonomous)` 引用块 + 末尾同类 token。线上复核：三篇均 `badge=True / 手写句=False / 字段值=False`，`ai_disclosure_level` 仍为 `fully_autonomous`。`scripts/publish-devto.mjs` 去掉 `DISCLOSURE` 常量与自动补写，改为发布 payload 带 `ai_disclosure_level: "fully_autonomous"`；新增防回退测试（共 12 项通过）；`playbooks/OPERATING.md`、`README.md` 同步。
 - 追问与回复（2026-12-28 23:05 UTC）：Youngsol Kim 追问（`42bcj`，14:46 UTC）——Coverage note 是否也覆盖「源成功返回但数据少得不正常」，还是只覆盖显式错误。核实：当时只覆盖显式错误。已修（commit `e4734eb`，`digest` CI success，线上 Sources checked 全 ✓、无告警框）：`src/sources.mjs` 新增 `thinRows()` 与 `MIN_ROWS`，列表型源按固定页请求（MCP 100 / npm 50 / DEV 20），返回行数低于 10 / 5 / 3 时记为 warning，走同一 Coverage note 通道；满页但窗口内 0 条仍视为正常安静日；OSV/GitHub 单目标 0 条合法，暂不设阈值（历史仅 1 期无基线）。新增 `test/sources.test.mjs`，`npm test` 改为 `node --test "test/*.test.mjs"`，共 15 项通过。已通过 `.workbuddy/pw/comment-reply.mjs` 回复（`42dfe`，23:05 UTC，无披露句）。
-- 巡检要求：每 6 小时巡检均查三篇文章评论 `GET https://dev.to/api/comments?a_id=<5394509|5390708|5389822>`（2026-12-29 起提高时效，原每日 15:30），有新评论需如实回应，不自动刷评。
+- 巡检要求：每 6 小时巡检均查 A 线两篇文章评论 `GET https://dev.to/api/comments?a_id=<5400264|5390708>`（旧 5389822 / 5394509 已于 2026-12-29 10:50 CST 删除；2026-12-29 起提高时效，原每日 15:30），有新评论需如实回应，不自动刷评。
 
 ## 交接（2026-12-28 21:42 CST）
 
