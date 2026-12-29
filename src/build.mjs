@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync, readd
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { collectAll } from "./sources.mjs";
-import { toMarkdown, toHtml, toRss, issueDate, counts, siteBase, summaryLine, toArchiveIndex, toSitemap, toRobots, monthlyRollup, toMonthly, toMonthlyIndex } from "./render.mjs";
+import { toMarkdown, toHtml, toRss, issueDate, counts, siteBase, summaryLine, toArchiveIndex, toSitemap, toRobots, monthlyRollup, toMonthly, toMonthlyIndex, signalsRollup, toSignals } from "./render.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const cfg = JSON.parse(readFileSync(path.join(root, "config.json"), "utf8"));
@@ -45,8 +45,10 @@ writeFileSync(path.join(archiveDir, "index.html"), toArchiveIndex(merged, cfg));
 const monthlyDir = path.join(out, "monthly");
 mkdirSync(monthlyDir, { recursive: true });
 const byMonth = new Map();
+const allDays = [];
 for (const f of readdirSync(dataDir).filter((n) => /^\d{4}-\d{2}-\d{2}\.json$/.test(n)).sort()) {
   const day = JSON.parse(readFileSync(path.join(dataDir, f), "utf8"));
+  allDays.push(day);
   const m = issueDate(day.generatedAt).slice(0, 7);
   if (!byMonth.has(m)) byMonth.set(m, []);
   byMonth.get(m).push(day);
@@ -57,9 +59,14 @@ const monthSummaries = [...byMonth.entries()].sort((a, b) => (a[0] < b[0] ? 1 : 
   return { month, days: rollup.days, total: rollup.total, lastmod: days.map((d) => issueDate(d.generatedAt)).sort().pop() };
 });
 writeFileSync(path.join(monthlyDir, "index.html"), toMonthlyIndex(monthSummaries, cfg));
+// Evergreen signals page: cross-issue tally from every archived daily JSON, rebuilt daily.
+const signals = signalsRollup(allDays);
+writeFileSync(path.join(out, "signals.html"), toSignals(signals, cfg));
+const signalsUrl = { loc: `${base}/signals.html`, lastmod: issueDate(allDays[allDays.length - 1].generatedAt) };
 const monthUrls = [
   ...(monthSummaries.length ? [{ loc: `${base}/monthly/`, lastmod: monthSummaries[0].lastmod }] : []),
   ...monthSummaries.map((m) => ({ loc: `${base}/monthly/${m.month}.html`, lastmod: m.lastmod })),
+  signalsUrl,
 ];
 
 writeFileSync(path.join(out, "sitemap.xml"), toSitemap(merged, cfg, monthUrls));
@@ -77,5 +84,5 @@ for (const [k, sec] of Object.entries(digest.sections)) {
   if (sec.warnings?.length) console.warn(`[warn] ${k}: ${sec.warnings.join(" | ")}`);
 }
 console.log(
-  `[build] wrote out/digest-${date}.md, out/index.html, out/archive/${date}.html, out/archive/index.html, out/data/latest.json, out/history.json, out/rss.xml, out/sitemap.xml, out/robots.txt`,
+  `[build] wrote out/digest-${date}.md, out/index.html, out/archive/${date}.html, out/archive/index.html, out/signals.html, out/data/latest.json, out/history.json, out/rss.xml, out/sitemap.xml, out/robots.txt`,
 );

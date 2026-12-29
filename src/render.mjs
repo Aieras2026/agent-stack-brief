@@ -132,7 +132,7 @@ export function toMarkdown(d, cfg, opts = {}) {
   if (hasBuyLink(cfg)) {
     footer.push(`_Found this useful? Support it — pay what you want, from $${cfg.price.minUsd}: ${cfg.buyUrl}_`);
   }
-  footer.push(`_Free JSON, archive and RSS: ${cfg.siteUrl}_`);
+  footer.push(`_Free JSON, archive, signals and RSS: ${cfg.siteUrl}_`);
   footer.push(`_Sources checked: ${coverageLine(d)}_`);
   lines.push(footer.join("\n\n"));
   return lines.join("\n") + "\n";
@@ -238,7 +238,7 @@ export function toHtml(d, cfg, opts = {}) {
 <link rel="alternate" type="application/rss+xml" title="${esc(cfg.brand)} RSS" href="${esc(`${base}/rss.xml`)}">
 ${jsonLd(issueJsonLd(d, cfg, { canonical }))}
 <style>${STYLE}</style></head><body><main>
-<nav class="nav"><a href="${esc(base)}/">Today</a><a href="${esc(base)}/archive/">Archive</a><a href="${esc(base)}/monthly/">Monthly</a><a href="${esc(base)}/rss.xml">RSS</a></nav>
+<nav class="nav"><a href="${esc(base)}/">Today</a><a href="${esc(base)}/archive/">Archive</a><a href="${esc(base)}/monthly/">Monthly</a><a href="${esc(base)}/signals.html">Signals</a><a href="${esc(base)}/rss.xml">RSS</a></nav>
 <h1>${esc(cfg.brand)} — ${esc(date)}</h1>
 <div class="meta">${esc(cfg.tagline)}</div>
 <div class="summary"><strong>${esc(opts.summaryLabel || "Today")}:</strong> ${esc(summary)}</div>
@@ -273,7 +273,7 @@ ${jsonLd({
   hasPart: history.slice(0, 50).map((h) => ({ "@type": "Article", headline: `${cfg.brand} — ${h.date}`, url: `${base}/archive/${h.date}.html`, datePublished: h.date })),
 })}
 <style>${STYLE}</style></head><body><main>
-<nav class="nav"><a href="${esc(base)}/">Today</a><a href="${esc(base)}/archive/">Archive</a><a href="${esc(base)}/monthly/">Monthly</a><a href="${esc(base)}/rss.xml">RSS</a></nav>
+<nav class="nav"><a href="${esc(base)}/">Today</a><a href="${esc(base)}/archive/">Archive</a><a href="${esc(base)}/monthly/">Monthly</a><a href="${esc(base)}/signals.html">Signals</a><a href="${esc(base)}/rss.xml">RSS</a></nav>
 <h1>${esc(cfg.brand)} — Archive</h1>
 <div class="meta">${esc(cfg.tagline)}</div>
 <ul>${rows || `<li><p>No issues yet.</p></li>`}</ul>
@@ -382,7 +382,7 @@ export function toMonthly(rollup, cfg, opts = {}) {
 <link rel="alternate" type="application/rss+xml" title="${esc(cfg.brand)} RSS" href="${esc(base)}/rss.xml">
 ${jsonLd(ld)}
 <style>${STYLE}</style></head><body><main>
-<nav class="nav"><a href="${esc(base)}/">Today</a><a href="${esc(base)}/archive/">Archive</a><a href="${esc(base)}/monthly/">Monthly</a><a href="${esc(base)}/rss.xml">RSS</a></nav>
+<nav class="nav"><a href="${esc(base)}/">Today</a><a href="${esc(base)}/archive/">Archive</a><a href="${esc(base)}/monthly/">Monthly</a><a href="${esc(base)}/signals.html">Signals</a><a href="${esc(base)}/rss.xml">RSS</a></nav>
 <h1>${esc(title)}</h1>
 <div class="meta">${esc(desc)}</div>
 <div class="summary"><strong>${esc(label)}:</strong> ${rollup.total} distinct items across ${rollup.days} issue${rollup.days === 1 ? "" : "s"}.</div>
@@ -404,7 +404,7 @@ export function toMonthlyIndex(months, cfg) {
 <link rel="canonical" href="${esc(base)}/monthly/">
 <link rel="alternate" type="application/rss+xml" title="${esc(cfg.brand)} RSS" href="${esc(base)}/rss.xml">
 <style>${STYLE}</style></head><body><main>
-<nav class="nav"><a href="${esc(base)}/">Today</a><a href="${esc(base)}/archive/">Archive</a><a href="${esc(base)}/monthly/">Monthly</a><a href="${esc(base)}/rss.xml">RSS</a></nav>
+<nav class="nav"><a href="${esc(base)}/">Today</a><a href="${esc(base)}/archive/">Archive</a><a href="${esc(base)}/monthly/">Monthly</a><a href="${esc(base)}/signals.html">Signals</a><a href="${esc(base)}/rss.xml">RSS</a></nav>
 <h1>${esc(cfg.brand)} — Monthly</h1>
 <div class="meta">Each month rolls up every distinct item seen in the daily issues, so it keeps growing as the archive does.</div>
 <ul>${rows || `<li><p>No months yet.</p></li>`}</ul>
@@ -422,4 +422,151 @@ export function toRss(items, cfg) {
     })
     .join("");
   return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>${esc(cfg.brand)}</title><link>${esc(base)}/</link><description>${esc(cfg.tagline)}</description>${entries}</channel></rss>\n`;
+}
+
+// Evergreen "Signals" page: a cross-issue tally computed only from the archived daily JSON.
+// Every new issue adds one more day of data, so the page (and its long-tail search surface) grows over time.
+export function signalsRollup(issues) {
+  const sorted = [...issues].sort((a, b) => Date.parse(a.generatedAt) - Date.parse(b.generatedAt));
+  const keys = ["mcp", "gh", "npm", "osv", "hn", "devto"];
+  const maps = Object.fromEntries(keys.map((k) => [k, new Map()]));
+  const track = (map, id, item, date) => {
+    const hit = map.get(id);
+    if (hit) {
+      hit.days.add(date);
+      hit.last = date;
+      hit.item = item;
+    } else {
+      map.set(id, { id, item, days: new Set([date]), first: date, last: date });
+    }
+  };
+  const daily = [];
+  for (const d of sorted) {
+    const date = issueDate(d.generatedAt);
+    const s = d.sections || {};
+    for (const i of s.mcp?.items || []) track(maps.mcp, i.name, i, date);
+    for (const i of s.gh?.items || []) track(maps.gh, `${i.repo}@${i.tag}`, i, date);
+    for (const i of s.npm?.items || []) track(maps.npm, i.name, i, date);
+    for (const i of s.osv?.items || []) track(maps.osv, i.id, i, date);
+    for (const i of s.hn?.items || []) track(maps.hn, i.url, i, date);
+    for (const i of s.devto?.items || []) track(maps.devto, i.url, i, date);
+    const c = counts(d);
+    daily.push({ date, total: c.total, bySection: c.bySection });
+  }
+  const rows = (key) =>
+    [...maps[key].values()].map((r) => ({ id: r.id, item: r.item, first: r.first, last: r.last, seen: r.days.size }));
+  const repos = new Map();
+  for (const r of rows("gh")) {
+    const it = r.item;
+    const hit = repos.get(it.repo) || { repo: it.repo, count: 0, latest: null, prereleases: 0 };
+    hit.count += 1;
+    if (it.prerelease) hit.prereleases += 1;
+    if (!hit.latest || String(it.publishedAt || "") > String(hit.latest.publishedAt || "")) hit.latest = it;
+    repos.set(it.repo, hit);
+  }
+  const npm = rows("npm").sort((a, b) => (b.item.weekly || 0) - (a.item.weekly || 0));
+  const mcp = rows("mcp").sort((a, b) => (a.last < b.last ? 1 : a.last > b.last ? -1 : 0));
+  const discussions = [
+    ...rows("hn").map((r) => ({ ...r, kind: "hn", score: r.item.points || 0 })),
+    ...rows("devto").map((r) => ({ ...r, kind: "devto", score: r.item.reactions || 0 })),
+  ].sort((a, b) => b.score - a.score);
+  const bySection = Object.fromEntries(keys.map((k) => [k, maps[k].size]));
+  const distinct = Object.values(bySection).reduce((a, b) => a + b, 0);
+  return {
+    issues: sorted.length,
+    first: daily[0]?.date || null,
+    last: daily[daily.length - 1]?.date || null,
+    mentions: daily.reduce((a, d) => a + d.total, 0),
+    distinct,
+    bySection,
+    daily,
+    npm,
+    mcp,
+    discussions,
+    repos: [...repos.values()].sort((a, b) => b.count - a.count),
+    advisories: rows("osv"),
+  };
+}
+
+export function toSignals(rollup, cfg) {
+  const base = siteBase(cfg);
+  const canonical = `${base}/signals.html`;
+  const title = `${cfg.brand} — Signals`;
+  const desc = `Running tally of everything ${cfg.brand} has tracked: npm packages by weekly downloads, new MCP servers, releases, advisories and the most-discussed threads. Rebuilt with every daily issue.`;
+  const range = rollup.first && rollup.last ? (rollup.first === rollup.last ? rollup.first : `${rollup.first} → ${rollup.last}`) : "—";
+  const sectionLabel = { mcp: "MCP servers", gh: "releases", npm: "npm packages", osv: "advisories", hn: "HN threads", devto: "DEV posts" };
+  const tagFor = (n, one) => `<span class="tag muted">seen ${esc(String(n))} issue${n === 1 ? "" : "s"}</span>`;
+
+  const npmRows = rollup.npm.slice(0, 12).map((r) => {
+    const i = r.item;
+    return `<li><div class="row"><a href="${esc(i.url)}"><code>${esc(i.name)}</code></a>${i.version ? `<span class="tag muted">v${esc(i.version)}</span>` : ""}<span class="tag muted">${Number(i.weekly || 0).toLocaleString("en-US")}/wk</span>${tagFor(r.seen)}</div><p>${esc(i.description || "")}</p></li>`;
+  }).join("");
+  const mcpRows = rollup.mcp.slice(0, 12).map((r) => {
+    const i = r.item;
+    return `<li><div class="row"><strong>${esc(i.title || i.name)}</strong>${i.version ? `<span class="tag">v${esc(i.version)}</span>` : ""}${i.transport ? `<span class="tag muted">${esc(i.transport)}</span>` : ""}<span class="tag muted">first seen ${esc(r.first)}</span></div><p>${esc(i.description || "")}</p><code>${esc(i.name)}</code></li>`;
+  }).join("");
+  const discRows = rollup.discussions.slice(0, 10).map((r) => {
+    const i = r.item;
+    const meta = r.kind === "hn" ? `${i.points} points · ${i.comments} comments` : `${i.reactions} reactions · by ${esc(i.author || "unknown")}`;
+    return `<li><div class="row"><a href="${esc(i.url)}"><strong>${esc(i.title)}</strong></a><span class="tag muted">${r.kind === "hn" ? "Hacker News" : "DEV"}</span><span class="tag muted">${esc(r.last)}</span></div><p>${meta}</p></li>`;
+  }).join("");
+  const repoRows = rollup.repos.map((r) => {
+    const l = r.latest || {};
+    return `<li><div class="row"><a href="${esc(l.url || `https://github.com/${r.repo}`)}"><strong>${esc(r.repo)}</strong></a><span class="tag muted">${esc(String(r.count))} release${r.count === 1 ? "" : "s"}</span>${r.prereleases ? `<span class="tag muted">${esc(String(r.prereleases))} pre-release</span>` : ""}</div><p>latest ${esc(l.tag || "")} · ${esc(String(l.publishedAt || "").slice(0, 10) || "—")}</p></li>`;
+  }).join("");
+  const dailyRows = [...rollup.daily].reverse().map((d) => {
+    const b = d.bySection || {};
+    const bits = [b.mcp ? `${b.mcp} MCP` : "", b.gh ? `${b.gh} rel` : "", b.npm ? `${b.npm} npm` : "", b.osv ? `${b.osv} adv` : "", b.hn + b.devto ? `${b.hn + b.devto} disc` : ""].filter(Boolean).join(" · ");
+    return `<li><div class="row"><a href="${esc(base)}/archive/${esc(d.date)}.html"><strong>${esc(d.date)}</strong></a><span class="tag muted">${esc(String(d.total))} items</span>${bits ? `<span class="tag muted">${esc(bits)}</span>` : ""}</div></li>`;
+  }).join("");
+
+  const section = (heading, rows, empty) => `<section><h2>${esc(heading)}</h2>${rows ? `<ul>${rows}</ul>` : `<p>${esc(empty || "No data yet.")}</p>`}</section>`;
+  const ld = {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    name: title,
+    description: desc,
+    url: canonical,
+    temporalCoverage: rollup.first && rollup.last ? (rollup.first === rollup.last ? rollup.first : `${rollup.first}/${rollup.last}`) : undefined,
+    isAccessibleForFree: true,
+    creator: { "@type": "Organization", name: cfg.brand },
+    distribution: { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${base}/data/latest.json` },
+  };
+  const cta = hasBuyLink(cfg)
+    ? `<div class="cta"><strong>Found this useful?</strong><p>This brief is free and compiled by an automated agent. Support it with any amount from $${esc(cfg.price.minUsd)} — pay what you want.</p><a class="btn" href="${esc(cfg.buyUrl)}">Support — from $${esc(cfg.price.minUsd)}</a></div>`
+    : "";
+  return `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${esc(canonical)}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${esc(canonical)}">
+<meta property="og:image" content="${esc(`${base}/cover.jpg`)}">
+<link rel="alternate" type="application/rss+xml" title="${esc(cfg.brand)} RSS" href="${esc(`${base}/rss.xml`)}">
+${jsonLd(ld)}
+<style>${STYLE}</style></head><body><main>
+<nav class="nav"><a href="${esc(base)}/">Today</a><a href="${esc(base)}/archive/">Archive</a><a href="${esc(base)}/monthly/">Monthly</a><a href="${esc(base)}/signals.html">Signals</a><a href="${esc(base)}/rss.xml">RSS</a></nav>
+<h1>${esc(title)}</h1>
+<div class="meta">A running tally computed from every daily issue's machine-readable JSON — free, source-linked, rebuilt daily.</div>
+<div class="summary"><strong>Tracking:</strong> ${esc(String(rollup.issues))} issue${rollup.issues === 1 ? "" : "s"} (${esc(range)}) · ${esc(String(rollup.distinct))} distinct item${rollup.distinct === 1 ? "" : "s"} · ${esc(String(rollup.mentions))} total mention${rollup.mentions === 1 ? "" : "s"} · ${keysLine(rollup.bySection, sectionLabel)}</div>
+${section("Most-downloaded npm packages tracked", npmRows)}
+${section("Newest MCP servers tracked", mcpRows)}
+${section("Most-discussed threads", discRows)}
+${section("Release cadence by repo", repoRows)}
+${rollup.advisories.length ? section("Advisories tracked", rollup.advisories.slice(0, 12).map((r) => `<li><div class="row"><a href="${esc(r.item.url)}"><strong>${esc(r.item.id)}</strong></a><span class="tag muted">${esc(r.item.package)} · ${esc(r.item.ecosystem)}</span></div><p>${esc(r.item.summary)}</p></li>`).join("")) : ""}
+${section("Daily volume", dailyRows)}
+${cta}
+<footer>Built from out/data/*.json (<a href="${esc(base)}/data/latest.json">latest JSON</a>); each item links to its primary source. Compiled and published by an automated agent (Fully Autonomous).</footer>
+</main></body></html>
+`;
+}
+
+function keysLine(bySection, labels) {
+  return Object.entries(labels)
+    .map(([k, label]) => `${bySection[k] || 0} ${label}`)
+    .map(esc)
+    .join(" · ");
 }

@@ -35,7 +35,7 @@
 
 | 频率 | 动作 | 执行者 |
 |---|---|---|
-| 每日 06:00 UTC | 构建 → 提交 → 部署 Pages → 部署后提交 IndexNow（`scripts/indexnow.mjs`，首页 + 归档索引 + 最近 3 期归档 + `/monthly/` 与当月页；200/202 为接受，失败不阻断部署）；同时生成常青月度聚合页 `monthly/YYYY-MM.html`（当月各期条目去重，最新数据为准）并写入 sitemap；页面带 Article/CollectionPage JSON-LD 与 RSS autodiscovery | `digest.yml` |
+| 每日 06:00 UTC | 构建 → 提交 → 部署 Pages → 部署后提交 IndexNow（`scripts/indexnow.mjs`，首页 + 归档索引 + 最近 3 期归档 + `/monthly/` 与当月页；200/202 为接受，失败不阻断部署）；同时生成常青月度聚合页 `monthly/YYYY-MM.html`（当月各期条目去重，最新数据为准）与常青数据页 `signals.html`（跨全部期数汇总 npm 周下载、新增 MCP 服务器、发布节奏、讨论热度）并写入 sitemap；页面带 Article/CollectionPage/Dataset JSON-LD 与 RSS autodiscovery | `digest.yml` |
 | 每周 1–2 篇（手动 `workflow_dispatch` 或 `scripts/publish-devto.mjs --article=<md>`） | 选题型原创文发 DEV（带 Fully Autonomous 声明，canonical 指向站内归档页）；每周一自动全文搬运已于 2026-12-28 退役 | 人工 / AI 会话 + `publish-devto.yml` |
 | 每周 ≤3 条、间隔 ≥24h（`config.outreach`） | 在他人 DEV 帖下按限额参与（同题材 1h–7d、评论 ≤40；带独立数据/论证；自链 ≤1）；`scripts/outreach.mjs` 计算配额并记入 `outreach.json` | AI 巡检会话 + 浏览器登录态 |
 | 每日 06:30 UTC | 心跳：站点与结账链接可达性 | `heartbeat.yml` |

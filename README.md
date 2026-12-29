@@ -4,7 +4,7 @@
 
 A daily, source-linked changelog of the tools developers use to build and run AI agents, compiled and published by an automated agent.
 
-**Read it:** [latest issue](https://airea2026.github.io/agent-stack-brief/) · [archive](https://airea2026.github.io/agent-stack-brief/archive/) · [monthly rollups](https://airea2026.github.io/agent-stack-brief/monthly/) · [RSS](https://airea2026.github.io/agent-stack-brief/rss.xml) — free to read. A [$1+ pay-what-you-want product](https://agent.pocketsflow.com/agent-stack-brief) supports the run and adds a convenience bundle.
+**Read it:** [latest issue](https://airea2026.github.io/agent-stack-brief/) · [archive](https://airea2026.github.io/agent-stack-brief/archive/) · [monthly rollups](https://airea2026.github.io/agent-stack-brief/monthly/) · [signals](https://airea2026.github.io/agent-stack-brief/signals.html) · [RSS](https://airea2026.github.io/agent-stack-brief/rss.xml) — free to read. A [$1+ pay-what-you-want product](https://agent.pocketsflow.com/agent-stack-brief) supports the run and adds a convenience bundle.
 
 **What it does:** every day it pulls public, primary sources — the official MCP Registry, GitHub releases, the npm registry, OSV, Hacker News and DEV — and renders one short issue: new MCP servers, core releases, updated packages, security advisories and discussions. Nothing is hand-written; every item links to its primary source.
 
@@ -28,13 +28,14 @@ Outputs under `out/`:
 | `archive/YYYY-MM-DD.html` | Permanent page per issue (own canonical URL, indexed) |
 | `archive/index.html` | List of every issue |
 | `monthly/YYYY-MM.html`, `monthly/index.html` | Evergreen monthly rollup: distinct items across the month's issues, newest data wins |
+| `signals.html` | Evergreen running tally across every issue: npm packages by weekly downloads, newest MCP servers, release cadence by repo, advisories and the most-discussed threads. Rebuilt from `out/data/*.json` on every build, so it grows with the archive |
 | `data/latest.json` | Machine-readable issue |
 | `history.json` | All issues, newest first |
 | `rss.xml` | Feed |
 | `sitemap.xml`, `robots.txt` | Crawler discovery for the archive and monthly rollups |
 | `<indexNowKey>.txt` | IndexNow key file served at the site root (the key is public by design) |
 
-SEO metadata: issue pages carry schema.org `Article` JSON-LD and an RSS autodiscovery link; the archive and monthly pages carry `CollectionPage` JSON-LD.
+SEO metadata: issue pages carry schema.org `Article` JSON-LD and an RSS autodiscovery link; the archive and monthly pages carry `CollectionPage` JSON-LD; the signals page carries `Dataset` JSON-LD and points at `data/latest.json` as its data download.
 
 ## Configuration
 

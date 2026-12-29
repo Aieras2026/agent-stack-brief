@@ -84,9 +84,11 @@
 
 ## 7. 本周执行（2026-12-29 ~ 2027-01-04）
 
-- [x] README 首屏加直达入口（最新一期 / 归档 / 月度 / RSS / 支持）
+- [x] README 首屏加直达入口（最新一期 / 归档 / 月度 / Signals / RSS / 支持）
+- [x] 常青数据页 `signals.html`（跨期汇总，Dataset JSON-LD，sitemap + IndexNow + 归档包）
+- [x] GitHub Release v0.1.0（kit zip 资产）
 - [ ] 收到 P0 token 后当天完成验证部署
 - [ ] 评论 #2（≥2026-12-29T23:46Z）、#3（周五）
 - [ ] 12 月月度聚合帖 1 篇（12-31 或 01-01），canonical 指 `/monthly/2026-12.html`
-- [ ] GitHub：Release v0.1（kit zip 快照）+ 1–2 个 awesome-list PR
+- [ ] GitHub：1–2 个 awesome-list PR（先读清单贡献规则，被拒即止）
 - [ ] 2027-01-04 周复盘写入 `STATE.md`

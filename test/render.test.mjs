@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { toMarkdown, toHtml, toRss, counts, toArchiveIndex, toSitemap, toRobots, monthlyRollup } from "../src/render.mjs";
+import { toMarkdown, toHtml, toRss, counts, toArchiveIndex, toSitemap, toRobots, monthlyRollup, signalsRollup, toSignals } from "../src/render.mjs";
 
 const root = new URL("../", import.meta.url);
 const cfg = JSON.parse(readFileSync(new URL("config.json", root), "utf8"));
@@ -223,4 +223,49 @@ test("monthly page and index carry canonical, JSON-LD ItemList and month links, 
   assert.ok(idx.includes('href="./2026-12.html"'));
   const sm = toSitemap([{ date: "2026-12-28" }], cfg, [{ loc: "https://airea2026.github.io/agent-stack-brief/monthly/2026-12.html", lastmod: "2026-12-28" }]);
   assert.ok(sm.includes("<loc>https://airea2026.github.io/agent-stack-brief/monthly/2026-12.html</loc>"));
+});
+
+test("signals rollup tallies distinct items across issues and toSignals renders a Dataset page", () => {
+  const d1 = structuredClone(digest);
+  d1.generatedAt = "2026-12-27T06:00:00.000Z";
+  d1.sections.npm.items[0].version = "1.0.0";
+  d1.sections.npm.items[0].weekly = 100;
+  const d2 = structuredClone(digest);
+  d2.generatedAt = "2026-12-28T06:00:00.000Z";
+  d2.sections.npm.items[0].version = "1.0.1";
+  d2.sections.npm.items[0].weekly = 250;
+  const roll = signalsRollup([d2, d1]);
+  assert.equal(roll.issues, 2);
+  assert.equal(roll.first, "2026-12-27");
+  assert.equal(roll.last, "2026-12-28");
+  assert.equal(roll.mentions, 12, "6 items per issue across two issues");
+  assert.equal(roll.distinct, 6, "identical items are counted once");
+  const pkg = roll.npm.find((r) => r.id === d2.sections.npm.items[0].name);
+  assert.equal(pkg.seen, 2);
+  assert.equal(pkg.item.version, "1.0.1", "the newest copy wins");
+  assert.equal(pkg.item.weekly, 250);
+  assert.equal(roll.repos[0].repo, "modelcontextprotocol/servers");
+  assert.equal(roll.repos[0].count, 1, "same repo@tag seen twice is one release");
+
+  const html = toSignals(roll, cfgWithBuy);
+  assert.ok(html.includes('<link rel="canonical" href="https://airea2026.github.io/agent-stack-brief/signals.html">'));
+  assert.ok(html.includes('href="https://airea2026.github.io/agent-stack-brief/signals.html">Signals</a>'), "nav links to signals");
+  assert.ok(html.includes("Most-downloaded npm packages tracked"));
+  assert.ok(html.includes("Newest MCP servers tracked"));
+  assert.ok(html.includes("Most-discussed threads"));
+  assert.ok(html.includes('href="https://airea2026.github.io/agent-stack-brief/archive/2026-12-28.html"'));
+  assert.ok(html.includes('href="' + cfgWithBuy.buyUrl + '"'));
+  assert.ok(!html.includes("<script>alert(1)</script>"), "hostile titles stay escaped on the signals page");
+  const m = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(m, "signals page carries JSON-LD");
+  const ld = JSON.parse(m[1]);
+  assert.equal(ld["@type"], "Dataset");
+  assert.equal(ld.temporalCoverage, "2026-12-27/2026-12-28");
+  assert.equal(ld.url, "https://airea2026.github.io/agent-stack-brief/signals.html");
+});
+
+test("issue pages, archive index and monthly pages link to signals in the nav", () => {
+  const link = 'href="https://airea2026.github.io/agent-stack-brief/signals.html">Signals</a>';
+  assert.ok(toHtml(digest, cfgWithBuy).includes(link));
+  assert.ok(toArchiveIndex([{ date: "2026-12-28", total: 6, bySection: { mcp: 1 } }], cfg).includes(link));
 });

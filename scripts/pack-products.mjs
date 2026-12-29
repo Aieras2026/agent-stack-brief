@@ -94,6 +94,7 @@ Snapshot built from every published issue up to ${latest} (${issueDates.length} 
 - issues.csv       — one row per item across all issues (flattened, spreadsheet-ready)
 - archive/*.html   — the web archive pages as published
 - monthly/*.html   — monthly rollups by month
+- signals.html     — running tally across every issue (npm downloads, new MCP servers, discussions)
 
 Everything here is also free to browse online: ${site}
 This pack is the offline, structured convenience copy. New issues are free daily at the site;
@@ -118,6 +119,9 @@ for (const sub of ["archive", "monthly"]) {
   }
 }
 
+for (const f of ["signals.html"]) {
+  if (existsSync(path.join(out, f))) archiveEntries.push(entry(`agent-stack-brief-archive/${f}`, read(`out/${f}`)));
+}
 const archiveZip = path.join(dist, "agent-stack-brief-archive.zip");
 const nArchive = writeZip(archiveEntries, archiveZip);
 console.log(`[packs] archive: ${nArchive} files -> dist/agent-stack-brief-archive.zip (${statSync(archiveZip).size} bytes)`);
