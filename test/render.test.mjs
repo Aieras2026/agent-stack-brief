@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { toMarkdown, toHtml, toRss, counts, toArchiveIndex, toSitemap, toRobots, monthlyRollup, signalsRollup, toSignals } from "../src/render.mjs";
+import { toMarkdown, toHtml, toRss, counts, toArchiveIndex, toSitemap, toRobots, monthlyRollup, signalsRollup, toSignals, toMonthly, toMonthlyIndex } from "../src/render.mjs";
 
 const root = new URL("../", import.meta.url);
 const cfg = JSON.parse(readFileSync(new URL("config.json", root), "utf8"));
@@ -268,4 +268,18 @@ test("issue pages, archive index and monthly pages link to signals in the nav", 
   const link = 'href="https://airea2026.github.io/agent-stack-brief/signals.html">Signals</a>';
   assert.ok(toHtml(digest, cfgWithBuy).includes(link));
   assert.ok(toArchiveIndex([{ date: "2026-12-28", total: 6, bySection: { mcp: 1 } }], cfg).includes(link));
+});
+
+test("analytics tag ships on every page type only when a valid GoatCounter code is configured", () => {
+  const withGc = { ...cfgWithBuy, analytics: { goatcounter: "demo-code" } };
+  const tag = '<script data-goatcounter="https://demo-code.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>';
+  assert.ok(toHtml(digest, withGc).includes(tag), "issue page");
+  assert.ok(toArchiveIndex([{ date: "2026-12-28", total: 6, bySection: { mcp: 1 } }], withGc).includes(tag), "archive index");
+  assert.ok(toSignals(signalsRollup([digest]), withGc).includes(tag), "signals page");
+  assert.ok(toMonthly(monthlyRollup([digest]), withGc, { month: "2026-12" }).includes(tag), "monthly page");
+  assert.ok(toMonthlyIndex([{ month: "2026-12", days: 1, total: 6, lastmod: "2026-12-28" }], withGc).includes(tag), "monthly index");
+  const hostile = { ...cfgWithBuy, analytics: { goatcounter: 'x"><script>alert(1)</script>' } };
+  assert.ok(!toHtml(digest, hostile).includes("goatcounter"), "invalid code emits nothing");
+  const none = { ...cfgWithBuy, analytics: undefined };
+  assert.ok(!toHtml(digest, none).includes("goatcounter"), "unconfigured emits nothing");
 });

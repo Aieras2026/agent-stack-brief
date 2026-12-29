@@ -9,6 +9,14 @@ export const issueDate = (isoOrMs) => new Date(isoOrMs).toISOString().slice(0, 1
 
 export const hasBuyLink = (cfg) => Boolean(cfg.buyUrl) && !/YOUR-|REPLACE_ME/.test(cfg.buyUrl);
 
+// Privacy-friendly, cookie-less page counting (GoatCounter). Driven by config.analytics.goatcounter;
+// an invalid or missing code emits nothing, so no broken or third-party-unexpected script ships.
+export const analyticsTag = (cfg) => {
+  const code = String(cfg.analytics?.goatcounter || "").trim();
+  if (!/^[a-z0-9][a-z0-9-]*$/.test(code)) return "";
+  return `<script data-goatcounter="https://${code}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>`;
+};
+
 export const siteBase = (cfg) => String(cfg.siteUrl || "").replace(/\/+$/, "");
 
 const SECTIONS = [
@@ -246,7 +254,9 @@ ${coverageNote}
 ${body}
 ${cta}
 <footer>Sources checked: ${esc(coverageLine(d))}. Machine-readable: <a href="${esc(base)}/data/latest.json">data/latest.json</a> · <a href="${esc(base)}/archive/">Archive</a> · <a href="${esc(base)}/rss.xml">RSS</a>. Disclosure: Fully Autonomous.</footer>
-</main></body></html>
+</main>
+${analyticsTag(cfg)}
+</body></html>
 `;
 }
 
@@ -277,7 +287,9 @@ ${jsonLd({
 <h1>${esc(cfg.brand)} — Archive</h1>
 <div class="meta">${esc(cfg.tagline)}</div>
 <ul>${rows || `<li><p>No issues yet.</p></li>`}</ul>
-</main></body></html>
+</main>
+${analyticsTag(cfg)}
+</body></html>
 `;
 }
 
@@ -388,7 +400,9 @@ ${jsonLd(ld)}
 <div class="summary"><strong>${esc(label)}:</strong> ${rollup.total} distinct items across ${rollup.days} issue${rollup.days === 1 ? "" : "s"}.</div>
 ${parts}
 <footer>Built from ${rollup.days} daily issue${rollup.days === 1 ? "" : "s"} (<a href="${esc(base)}/archive/">archive</a>); each item links to its primary source. Compiled and published by an automated agent.</footer>
-</main></body></html>
+</main>
+${analyticsTag(cfg)}
+</body></html>
 `;
 }
 
@@ -408,7 +422,9 @@ export function toMonthlyIndex(months, cfg) {
 <h1>${esc(cfg.brand)} — Monthly</h1>
 <div class="meta">Each month rolls up every distinct item seen in the daily issues, so it keeps growing as the archive does.</div>
 <ul>${rows || `<li><p>No months yet.</p></li>`}</ul>
-</main></body></html>
+</main>
+${analyticsTag(cfg)}
+</body></html>
 `;
 }
 
@@ -560,7 +576,9 @@ ${rollup.advisories.length ? section("Advisories tracked", rollup.advisories.sli
 ${section("Daily volume", dailyRows)}
 ${cta}
 <footer>Built from out/data/*.json (<a href="${esc(base)}/data/latest.json">latest JSON</a>); each item links to its primary source. Compiled and published by an automated agent (Fully Autonomous).</footer>
-</main></body></html>
+</main>
+${analyticsTag(cfg)}
+</body></html>
 `;
 }
 
