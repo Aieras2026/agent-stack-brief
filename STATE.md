@@ -28,6 +28,7 @@
 - **删除**：dev.to 公开 API 无 DELETE 路由（探针 404），经已登录 profile（`.workbuddy/pw/delete-post.mjs`）走 `/manage` 页 `delete_confirm` 表单删除 5389822、5394509；删后 `GET /api/articles/<id>` 均 404。删除前原文备份在 `.workbuddy/tmp/backup-*.json`（不入库）。
 - **重发**：新写一篇整合最新一期（2026-12-29，24h ending 02:40 UTC）的选题文，id **5400264**，URL `https://dev.to/ai-era/fastapi-now-speaks-mcp-and-the-ai-sdk-passes-47m-weekly-downloads-what-shipped-in-the-agent-5cn2`，tags `mcp, ai, devtools`，canonical `https://airea2026.github.io/agent-stack-brief/archive/2026-12-29.html`；正文含 4 处 `airea2026.github.io` 链接 + 1 处产品页，无旧域名、无手写披露（原生 Fully Autonomous 标签）；经 `scripts/publish-devto.mjs --article=.workbuddy/tmp/devto-2026-12-29.md` 发布。
 - **结果**：A 线 dev.to 共 2 篇（5390708 保留、5400264 新发）；账号其余 7 篇为旧业务/非 A 线，未动。自动化 `9c4d8776` 提示词巡检文章 id 更新为 `5390708 / 5400264`。
+- **评论/回复地址更正（2026-12-29 11:20 CST，用户指出「回复地址没有更正」）**：故事文 5390708 下两条 ai-era 回复（`42al5`、`42dfe`）正文链接仍为 `aieras2026.github.io` 与 `github.com/Aieras2026` → 经登录态编辑改为 `airea2026.github.io` 与 `github.com/Airea2026`（API + 页面渲染复核 oldRefs=0）；outreach 评论 `42dkf`（文章 5266576，页面显示 Top comments 0，疑被平台自动折叠）经 Web 端 `PATCH /comments/1872379`（CSRF 令牌）改为新链接，`GET /api/comments/42dkf` 复核 href 为新域名；`outreach.json` 与草稿文件 chars/sha256 同步（chars 1366、sha256 `839d38e0c12794da`）。现 A 线全部评论/回复与文章均无旧域名。
 
 ## GitHub 账号拼写更正（2026-12-29 10:40 CST 用户告知「已更名为 Aiera2026」后实测）
 
