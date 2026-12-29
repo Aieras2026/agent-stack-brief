@@ -52,7 +52,7 @@
 | P0 | Google Search Console | 添加 URL 前缀资源 → HTML 标记（约 5 分钟） | `google-site-verification` 的 content 值 | 写入 `config.json` + 模板 + 测试并部署；你回点验证、提交 `sitemap.xml`、请求编入索引 |
 | P0 | 站点统计 GoatCounter | 注册并建站点（约 5 分钟） | 站点代码（如 `aieras2026`）；若要我自行读数，再给只读 API token（或把统计设为公开） | 模板加统计脚本并部署；此后来源数据我自己读，不再要截图 |
 | P1 | Bing Webmaster Tools | 用 Google 账号登录 → Import from Google Search Console（约 2 分钟） | 告知已导入 | 记录状态并检查抓取错误 |
-| P1 | Pocketsflow 店铺名 / 门面 | 后台改店铺名（中性名，如 `Stillflow Studio`）——A 线产品页当前 `<title>` 与 og 标题显示 `Cross-Border Rulebook \| Pocketsflow`，影响买家信任 | 你的决定 | 改完复核 A 线产品页标题与门面（不碰 C 线产品） |
+| ✓ | Pocketsflow 店铺与门面 | **已完成（2026-12-29）**：A 线迁到新业务 `agent.pocketsflow.com`（账户名/品牌 `Agent Stack Brief`、品牌蓝配色、独立产品页）；旧业务 aiera 的旧 A 产品已下架。残留：新 SPA 店铺顶栏按个人模式显示真名，需你在后台切到品牌模式（branded）/关闭显示姓名 | —— | 已复核产品页、结账页、线上 CTA 与交付 zip |
 | P1 | Pocketsflow 收款 | 实名认证 + 绑定国内银行卡（提现前必做，不阻塞运营） | —— | 首单后给提现路径建议 |
 | P2 | Hacker News / Reddit | 有号才做：先参与 1–2 周；出现强数据期时你写你发（各 10–15 分钟） | 账号名、是否已有号 | 供数据、链接与回复素材，公开接口监控 |
 | P3 | API key 轮换 | 运营稳定后轮换 DEV / Pocketsflow key | 新 key 存 GitHub Actions Secret | 复测发布与订单监测 |
