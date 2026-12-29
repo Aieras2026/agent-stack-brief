@@ -21,18 +21,18 @@ test("config carries a valid IndexNow key and build publishes it at the site roo
 test("IndexNow payload names host, key location and the pages that change with each issue", () => {
   const urls = indexNowUrls(cfg, history);
   assert.deepEqual(urls, [
-    "https://aieras2026.github.io/agent-stack-brief/",
-    "https://aieras2026.github.io/agent-stack-brief/archive/",
-    "https://aieras2026.github.io/agent-stack-brief/archive/2026-12-29.html",
-    "https://aieras2026.github.io/agent-stack-brief/archive/2026-12-28.html",
-    "https://aieras2026.github.io/agent-stack-brief/archive/2026-12-27.html",
-    "https://aieras2026.github.io/agent-stack-brief/monthly/",
-    "https://aieras2026.github.io/agent-stack-brief/monthly/2026-12.html",
+    "https://aiera-2026.github.io/agent-stack-brief/",
+    "https://aiera-2026.github.io/agent-stack-brief/archive/",
+    "https://aiera-2026.github.io/agent-stack-brief/archive/2026-12-29.html",
+    "https://aiera-2026.github.io/agent-stack-brief/archive/2026-12-28.html",
+    "https://aiera-2026.github.io/agent-stack-brief/archive/2026-12-27.html",
+    "https://aiera-2026.github.io/agent-stack-brief/monthly/",
+    "https://aiera-2026.github.io/agent-stack-brief/monthly/2026-12.html",
   ]);
   const p = indexNowPayload(cfg, urls);
-  assert.equal(p.host, "aieras2026.github.io");
+  assert.equal(p.host, "aiera-2026.github.io");
   assert.equal(p.key, cfg.indexNowKey);
-  assert.equal(p.keyLocation, `https://aieras2026.github.io/agent-stack-brief/${cfg.indexNowKey}.txt`);
+  assert.equal(p.keyLocation, `https://aiera-2026.github.io/agent-stack-brief/${cfg.indexNowKey}.txt`);
   assert.deepEqual(p.urlList, urls);
   assert.ok(!p.urlList.some((u) => /\.md$|\.xml$/.test(u)), "only HTML pages are submitted");
 });

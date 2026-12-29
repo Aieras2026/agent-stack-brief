@@ -7,13 +7,13 @@
   "engines": {
     "node": ">=22"
   },
-  "homepage": "https://aieras2026.github.io/agent-stack-brief/",
+  "homepage": "https://aiera-2026.github.io/agent-stack-brief/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Aieras2026/agent-stack-brief.git"
+    "url": "git+https://github.com/Aiera-2026/agent-stack-brief.git"
   },
   "bugs": {
-    "url": "https://github.com/Aieras2026/agent-stack-brief/issues"
+    "url": "https://github.com/Aiera-2026/agent-stack-brief/issues"
   },
   "files": [
     "out",

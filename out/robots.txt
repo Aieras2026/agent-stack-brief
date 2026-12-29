@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://aieras2026.github.io/agent-stack-brief/sitemap.xml
+Sitemap: https://aiera-2026.github.io/agent-stack-brief/sitemap.xml

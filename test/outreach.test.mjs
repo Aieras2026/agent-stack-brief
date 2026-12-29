@@ -16,7 +16,7 @@ import {
 } from "../scripts/outreach.mjs";
 
 const cfg = {
-  siteUrl: "https://aieras2026.github.io/agent-stack-brief/",
+  siteUrl: "https://aiera-2026.github.io/agent-stack-brief/",
   outreach: {
     enabled: true,
     username: "Aieras2026",
@@ -52,7 +52,7 @@ function article(over = {}) {
   };
 }
 
-const longDraft = `${"The registry listing returns one row per version, not per server. ".repeat(4)}Details: https://aieras2026.github.io/agent-stack-brief/archive/2026-12-28.html`;
+const longDraft = `${"The registry listing returns one row per version, not per server. ".repeat(4)}Details: https://aiera-2026.github.io/agent-stack-brief/archive/2026-12-28.html`;
 
 test("normalizeArticle parses the comma-separated tag_list and lowercases tags", () => {
   const a = normalizeArticle(article({ tag_list: "MCP, AI , devtools" }));
@@ -136,7 +136,7 @@ test("candidates keeps only eligible articles and ranks fresher, on-topic ones f
 });
 
 test("selfLinks counts only links to the project's own host", () => {
-  const md = "see https://aieras2026.github.io/agent-stack-brief/archive/2026-12-28.html and https://modelmarket.dev/blog/x and http://aieras2026.github.io/agent-stack-brief/";
+  const md = "see https://aiera-2026.github.io/agent-stack-brief/archive/2026-12-28.html and https://modelmarket.dev/blog/x and http://aiera-2026.github.io/agent-stack-brief/";
   assert.equal(selfLinks(md, cfg), 2);
   assert.equal(selfLinks("no links here https://dev.to/alexar76/x", cfg), 0);
 });
@@ -149,7 +149,7 @@ test("checkDraft enforces length bounds, placeholder guard and the self-link cap
   assert.ok(checkDraft("too short", cfg).reasons.some((r) => /too short/.test(r)));
   assert.ok(checkDraft(`${longDraft} ${"x".repeat(1500)}`, cfg).reasons.some((r) => /too long/.test(r)));
   assert.ok(
-    checkDraft(`${longDraft} https://aieras2026.github.io/agent-stack-brief/`, cfg).reasons.some((r) => /self-links 2 > 1/.test(r))
+    checkDraft(`${longDraft} https://aiera-2026.github.io/agent-stack-brief/`, cfg).reasons.some((r) => /self-links 2 > 1/.test(r))
   );
   assert.ok(checkDraft(`${longDraft} TODO add numbers`, cfg).reasons.includes("unfinished placeholder text"));
 });
