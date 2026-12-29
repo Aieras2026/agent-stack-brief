@@ -28,7 +28,7 @@ DEV 规则：AI 披露只用 DEV 原生标签（`ai_disclosure_level: fully_auto
 
 ### 3.1 在他人帖下参与（outreach，2026-12-29 用户授权，限额）
 
-用户授权以 `aiera-2026`（DEV 账号）在同类帖子下评论引流，但要求**控制数量与节奏**。全部限额只写在 `config.json → outreach`（`enabled`、`maxPerWeek≤3`、`maxPerDay≤1`、`minGapHours≥24`、文章窗口 1h–7d、`maxComments≤40`、`minChars/maxChars`、`maxSelfLinks≤1`），实际发布记录在 `outreach.json`（台账，入库）；`test/outreach.test.mjs` 锁死上限不得放宽。
+用户授权以 `ai-era`（DEV 账号）在同类帖子下评论引流，但要求**控制数量与节奏**。全部限额只写在 `config.json → outreach`（`enabled`、`maxPerWeek≤3`、`maxPerDay≤1`、`minGapHours≥24`、文章窗口 1h–7d、`maxComments≤40`、`minChars/maxChars`、`maxSelfLinks≤1`），实际发布记录在 `outreach.json`（台账，入库）；`test/outreach.test.mjs` 锁死上限不得放宽。
 
 ```bash
 node scripts/outreach.mjs status                      # 配额：是否允许、本周/今日已用、下次允许时间
