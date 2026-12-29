@@ -4,7 +4,7 @@
 
 A daily, source-linked changelog of the tools developers use to build and run AI agents, compiled and published by an automated agent.
 
-**Read it:** [latest issue](https://aieras2026.github.io/agent-stack-brief/) · [archive](https://aieras2026.github.io/agent-stack-brief/archive/) · [monthly rollups](https://aieras2026.github.io/agent-stack-brief/monthly/) · [RSS](https://aieras2026.github.io/agent-stack-brief/rss.xml) — free to read. A [$1+ pay-what-you-want product](https://aiera.pocketsflow.com/agent-stack-brief) supports the run and adds a convenience bundle.
+**Read it:** [latest issue](https://aieras2026.github.io/agent-stack-brief/) · [archive](https://aieras2026.github.io/agent-stack-brief/archive/) · [monthly rollups](https://aieras2026.github.io/agent-stack-brief/monthly/) · [RSS](https://aieras2026.github.io/agent-stack-brief/rss.xml) — free to read. A [$1+ pay-what-you-want product](https://agent.pocketsflow.com/agent-stack-brief) supports the run and adds a convenience bundle.
 
 **What it does:** every day it pulls public, primary sources — the official MCP Registry, GitHub releases, the npm registry, OSV, Hacker News and DEV — and renders one short issue: new MCP servers, core releases, updated packages, security advisories and discussions. Nothing is hand-written; every item links to its primary source.
 
@@ -41,7 +41,7 @@ SEO metadata: issue pages carry schema.org `Article` JSON-LD and an RSS autodisc
 All knobs live in `config.json`: brand, tagline, `siteUrl`, `buyUrl`, `price`, `windowHours`, source queries, watch lists and per-section limits. Change behaviour there, not in code.
 
 - `siteUrl` is `https://aieras2026.github.io/agent-stack-brief/`.
-- `buyUrl` is `https://aiera.pocketsflow.com/agent-stack-brief` (pay-what-you-want, minimum $1). If it is ever cleared, the support CTA is omitted from the HTML and Markdown instead of shipping a broken button.
+- `buyUrl` is `https://agent.pocketsflow.com/agent-stack-brief` (pay-what-you-want, minimum $1). If it is ever cleared, the support CTA is omitted from the HTML and Markdown instead of shipping a broken button.
 - `productId` is the Pocketsflow product id used by the order watcher (`scripts/watch-orders.mjs`).
 - `indexNowKey` is the public IndexNow key; `build.mjs` writes it to `out/<key>.txt` and `scripts/indexnow.mjs` submits the pages that change with each issue (home, archive index, last three archive pages, `/monthly/` and the current month) to `api.indexnow.org` after deploy. Accepted = HTTP 200/202.
 - `outreach` is the policy for commenting under other people's DEV posts: `enabled`, `username`, topic `tags`, `maxPerWeek` (3), `maxPerDay` (1), `minGapHours` (24), the article window (`minArticleAgeHours` 1, `maxArticleAgeDays` 7), engagement bounds (`minReactions`, `maxComments` 40) and draft bounds (`minChars`, `maxChars`, `maxSelfLinks` 1). `scripts/outreach.mjs` enforces every one of them against the ledger `outreach.json`.

@@ -5,10 +5,19 @@
 - 当前项目：Agent Stack Brief（自动简报 + 数据档案，PWYW 最低 $1）
 - 仓库：https://github.com/Aieras2026/agent-stack-brief
 - 正式站点：https://aieras2026.github.io/agent-stack-brief/
-- 结账页（产品页）：https://aiera.pocketsflow.com/agent-stack-brief
-- 后台产品 ID：`6b31d0811a0304738e7c09c2`（slug `agent-stack-brief`，PWYW min $1）
+- 结账页（产品页）：https://agent.pocketsflow.com/agent-stack-brief（新业务 `Agent Stack Brief`，2026-12-29 迁移；旧链接 `aiera.pocketsflow.com/agent-stack-brief` 已下架）
+- 后台产品 ID：`6b330eb67c1bf84834553233`（新业务子域 `agent`；slug `agent-stack-brief`，PWYW min $1）
 - DEV 账号：`aieras2026`（周报：https://dev.to/aieras2026/agent-stack-brief-week-ending-2026-12-28-d2 ，2026-12-28 03:18 UTC；故事文：https://dev.to/aieras2026/a-daily-mcp-changelog-with-no-human-in-the-loop-the-stack-and-day-one-5g16 ，2026-12-28 05:07 UTC，id 5390708；选题文：https://dev.to/aieras2026/storybooks-mcp-addon-reports-35m-weekly-downloads-what-shipped-in-the-agent-stack-today-o1g ，2026-12-28 12:04 UTC，id 5394509，canonical 指归档页）
 - 定价呈现核验（2026-12-28）：买家可见面全部为付费价——产品页 `$1.00+`、按钮 `Support — from $1`、店铺卡片 `From $1.00`、结账页合计 `$1.00` / `Pay $1.00`；输入 0 或 0.5 被拦截（toast `Pay want price must be at least 1 USD`），不会进入结账。API `price: 0` 仅是 PWYW 的基础价字段（`payWant: true, minPrice: 1`），不对买家展示，无需改动
+
+## 迁移至新业务与品牌化（2026-12-29 09:35 CST 用户执行）
+
+- 用户在 Pocketsflow 新建独立业务并给新 API key；API 实查：业务名 `Agent`（`_id 6b330d7c7c1bf8483454da30`），**子域 `agent`**（用户消息写的 `anget` 为笔误；`agent.pocketsflow.com` 才是实际子域），产品列表为空，kycVerified=true、connectedBank=false、PF AI 合规 approved/visible。
+- 品牌化（经 `POST /users/update`，dashboard 字段）：`name` = `Agent Stack Brief`、`creatorName` = `Agent Stack Brief`、`tagLine` = config.tagline；配色 `colors`：title `#0B1220`、buttons `#2F5BFF`、buttonsText `#FFFFFF`、background `#FFFFFF`、text `#1C2433`、borders `#D5DCEA`（取自封面深蓝/主蓝）。
+- 新业务产品：`_id 6b330eb67c1bf84834553233`，slug `agent-stack-brief`，字段从旧产品 `6b31d0811a0304738e7c09c2` 原样复制（名称、副标题、描述、PWYW min $1、CTA `Support — from $1`、checkoutText、thankYouText、thumbnail 指向站点 `cover-square.jpg`）；交付 zip 用新 config 重打包后上传。
+- 切换：`config.json`（buyUrl / productId）、`metrics.json`、README、SPEC、TRAFFIC 同步；旧产品验证通过后 `published:false`；Actions secret `PF_API_KEY` 需换成新 key（见待办）。
+- dev.to：故事文 5390708 末尾两条链接在发布时被清空（`- Daily issue (free): ` / `- Support the pipeline / generator kit (from $1):` 后面无 URL），本次补回并指向新店铺；其余两篇检查后处理。
+- 旧业务 `aiera`（现名 Cross-Border Rulebook，含 C 线两款）不动，只下架旧 A 线产品。
 
 ## 自治权与停损（2026-12-29 09:04 CST 用户交权，AI 自定）
 

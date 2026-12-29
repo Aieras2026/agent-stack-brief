@@ -1,0 +1,151 @@
+{
+  "brand": "Agent Stack Brief",
+  "generatedAt": "2026-12-29T01:37:49.154Z",
+  "window": {
+    "since": "2026-12-28T01:37:49.154Z",
+    "until": "2026-12-29T01:37:49.154Z"
+  },
+  "sections": {
+    "mcp": {
+      "items": [
+        {
+          "name": "ac.newscience/clinical-evidence",
+          "title": "NewScience clinical trial results, PubMed papers and FDA dates",
+          "description": "Trial results, PubMed and NCT links, FDA dates, delays, company cash, deals and JPM 2027 talks.",
+          "version": "1.12.0",
+          "transport": "streamable-http",
+          "publishedAt": "2026-12-28T22:59:23.36217Z"
+        },
+        {
+          "name": "ac.newscience/nct-to-pubmed",
+          "title": "Clinical trials and PubMed papers",
+          "description": "Find papers by trial number or group PubMed IDs and DOIs by NCT number. Check results dates.",
+          "version": "1.1.0",
+          "transport": "streamable-http",
+          "publishedAt": "2026-12-28T22:59:23.162106Z"
+        },
+        {
+          "name": "ac.anticheat/ocean-anticheat",
+          "title": "Ocean Anti-Cheat",
+          "description": "Look up scanned players, read risk scores, create and read Ocean PC scan pins, manage webhooks.",
+          "version": "1.0.0",
+          "transport": "streamable-http",
+          "publishedAt": "2026-12-28T20:48:16.858922Z"
+        }
+      ],
+      "warnings": []
+    },
+    "npm": {
+      "items": [
+        {
+          "name": "@storybook/addon-mcp",
+          "version": "11.1.2",
+          "description": "Help agents automatically write and test stories for your UI components",
+          "updated": "2026-12-28T14:09:54.150Z",
+          "weekly": 3586065,
+          "url": "https://www.npmjs.com/package/@storybook/addon-mcp"
+        },
+        {
+          "name": "@storybook/mcp",
+          "version": "11.1.2",
+          "description": "MCP server that serves knowledge about your components based on your Storybook stories and documentation",
+          "updated": "2026-12-28T14:07:24.900Z",
+          "weekly": 2448577,
+          "url": "https://www.npmjs.com/package/@storybook/mcp"
+        },
+        {
+          "name": "eve",
+          "version": "1.30.0",
+          "description": "Filesystem-first framework for durable backend AI agents. Run `eve init <name> --non-interactive` first to create a new project (scaffolds…",
+          "updated": "2026-12-28T16:02:07.418Z",
+          "weekly": 1979783,
+          "url": "https://www.npmjs.com/package/eve"
+        },
+        {
+          "name": "agent-device",
+          "version": "0.22.21",
+          "description": "Open source device layer for AI coding agents: a CLI, MCP server, and typed Node.js API to control mobile, web, TV, and desktop apps on…",
+          "updated": "2026-12-28T12:38:57.158Z",
+          "weekly": 1733339,
+          "url": "https://www.npmjs.com/package/agent-device"
+        },
+        {
+          "name": "@posthog/mcp",
+          "version": "1.17.0",
+          "description": "PostHog SDK for Model Context Protocol (MCP) servers — tracks tool usage, intent, and identity",
+          "updated": "2026-12-28T20:20:36.449Z",
+          "weekly": 1147698,
+          "url": "https://www.npmjs.com/package/@posthog/mcp"
+        },
+        {
+          "name": "@lovable.dev/mcp-js",
+          "version": "3.8.0",
+          "description": "Author MCP servers for Lovable apps. Declare tools with defineTool, register them in defineMcp, and a framework adapter (TanStack or…",
+          "updated": "2026-12-28T10:57:57.242Z",
+          "weekly": 881312,
+          "url": "https://www.npmjs.com/package/@lovable.dev/mcp-js"
+        }
+      ],
+      "warnings": []
+    },
+    "gh": {
+      "items": [
+        {
+          "repo": "modelcontextprotocol/registry",
+          "tag": "v1.8.48",
+          "name": "v1.8.48",
+          "url": "https://github.com/modelcontextprotocol/registry/releases/tag/v1.8.48",
+          "publishedAt": "2026-12-29T00:52:28Z",
+          "prerelease": false
+        },
+        {
+          "repo": "openai/codex",
+          "tag": "rust-v0.181.0-alpha.34",
+          "name": "0.181.0-alpha.34",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.34",
+          "publishedAt": "2026-12-28T17:39:14Z",
+          "prerelease": true
+        }
+      ],
+      "warnings": []
+    },
+    "hn": {
+      "items": [
+        {
+          "title": "FastAPI now supports MCP (powered by FastMCP)",
+          "url": "https://fastapi.tiangolo.com/tutorial/mcp/",
+          "points": 197,
+          "comments": 45,
+          "hnUrl": "https://news.ycombinator.com/item?id=51086720",
+          "createdAt": "2026-12-28T12:43:26Z"
+        }
+      ],
+      "warnings": []
+    },
+    "osv": {
+      "items": [],
+      "warnings": []
+    },
+    "devto": {
+      "items": [
+        {
+          "title": "I Built an AI Agent for Blender. Then the Phone Rang.",
+          "url": "https://dev.to/dansasser/i-built-an-ai-agent-for-blender-then-the-phone-rang-4hjh",
+          "author": "Daniel T Sasser II",
+          "reactions": 21,
+          "comments": 3,
+          "publishedAt": "2026-12-28T15:00:00Z"
+        },
+        {
+          "title": "Claude Haiku Paid My Test Refund Twice After One MCP Error",
+          "url": "https://dev.to/vladimir_beskorovainyi/claude-haiku-paid-my-test-refund-twice-after-one-mcp-error-4hi9",
+          "author": "Vladimir Beskorovainyi",
+          "reactions": 2,
+          "comments": 5,
+          "publishedAt": "2026-12-28T04:38:46Z"
+        }
+      ],
+      "warnings": []
+    }
+  }
+}
