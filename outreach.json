@@ -11,6 +11,18 @@
       "selfLinks": 1,
       "sha256": "839d38e0c12794da",
       "excerpt": "Useful unwinding of the counting problem — \"say which one a percentage is of\" is the rule I wish more registry stats carried. One more count on the same theme, "
+    },
+    {
+      "articleId": 5405118,
+      "articleUrl": "https://dev.to/jackhole/i-broke-8-mcp-servers-on-purpose-claude-code-gave-me-the-same-error-8-times-115g",
+      "articleTitle": "I broke 8 MCP servers on purpose. Claude Code gave me the same error 8 times.",
+      "author": "jackhole",
+      "commentId": "42klj",
+      "postedAt": "2026-12-29T23:52:01.734Z",
+      "chars": 1325,
+      "selfLinks": 1,
+      "sha256": "7947ca520e4d5dc6",
+      "excerpt": "Solid table — the `--debug-file` tip is the part I didn't know, and \"Server stderr\" is where the real error was all along. One more count for your ninth case, s"
     }
   ]
 }

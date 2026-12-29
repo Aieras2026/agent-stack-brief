@@ -236,6 +236,18 @@
 - **实测**：部署 `886ce4e`（首次接入，CI `52450324244`）与 `40d2293`（改第一方脚本，CI `52450854021`）均 success；线上 `out/goatcounter.js` 200（9213 字节）、首页脚本标签正确；以真实 Chrome UA 无头访问首页 + Signals，两次 `/count` 均 200，仪表盘出现 `/agent-stack-brief` 1 visit（**headless/curl UA 被 GoatCounter 判 bot 不计**，属正常防刷）；`node scripts/analytics.mjs` 读出 `today=1 last7d=1`。该 1 次为验证命中，后续真实数据从 0 起算。
 - **代码/测试**：`npm test` **39 项全通过**（新增 analytics 渲染测试 + `test/site.test.mjs` 校验每页加载第一方脚本且不含 `gc.zgo.at`）；README/SPEC/待办/docs/authorizations.md/TRAFFIC.md 同步（GSC 段标注取消留档，统计段改为已完成）。
 
+## 引流加码（2026-12-30 07:48–07:56 CST，用户指示「现在重点是进行引流」）
+
+实测背景：付费订单 0；GoatCounter 12-29 累计 **7 次访问**（4 次 `/archive/2026-12-29.html` + 3 次首页，其中 1 次为接入验证 → 6 次自然访问）；dev.to A 线两篇 26 / 11 阅读。瓶颈仍在被发现，按「demo 数据钩子 + 同类帖参与」加码：
+
+- **outreach #2（配额内）**：评论 `42klj` 发在 jackhole《I broke 8 MCP servers on purpose. Claude Code gave me the same error 8 times.》（文章 5405118，mcp/claudecode/ai/debugging，发帖 12h、0 评论）——用官方 MCP Registry 实测数据（6,904 latest / 6,293 remote-only / 631 packages / 203 需用户填值）补充其「空白配置导致 CONNECTION_CLOSED」结论，1 个回站链接（站点根）。台账 `outreach.json` 记 2 条；滚动周 2/3、当日 1/1，下次允许 **2026-12-30T23:52Z（12-31 07:52 CST）**。
+- **新原创数据帖 5409505**（2026-12-29T23:54Z 发布，即 12-30 07:54 CST）：《I counted the official MCP registry: 6,813 servers, 91% remote, and a third of local packages need input》tags `mcp, ai, devtools, opensource`，作为 DEV 原创（`canonical=none`，自指 dev.to），内容 = 官方 registry v0.1 全量分页快照（2026-12-29 UTC）：6,813 active（另 91 deprecated）；remote-only 6,217 / package-only 309 / both 265；远程端点 6,573 streamable-http vs 54 sse；包 616（npm 417 / mcpb 89 / pypi 72 / oci 21 / cargo 17，分布于 574 servers）；197 包（32%）需用户必填值（30 需 CLI 参数、178 需无默认 env、11 两者），419 包无需；840 active servers 近 7 天发过新版本。文内引用 jackhole 帖（互链），站点链接 3 处 + 产品页 1 处；无旧域名、无手写披露（原生 Fully Autonomous 标签）。页面 200。
+- **脚本**：`scripts/publish-devto.mjs` 增 `--canonical=none`（原帖不带 canonical_url；默认仍指 config.siteUrl）；`npm test` 39 项通过。
+- **5400264 补第 4 个标签 `python`**（PUT `/api/articles/5400264`，原 mcp/ai/devtools；FastAPI 属 Python 受众）；标题/正文/canonical/反应数未变。
+- **GitHub awesome-list 核查结论**：`zudochkin/awesome-newsletters` 等只收「有邮件订阅的 newsletter」，本项目是站点+RSS 无邮件订阅，不符；`appcypher/awesome-mcp-servers`、`wong2/awesome-mcp-servers` 只收 server/client/framework，无 changelog/newsletter 栏目。按「只投明确接受该栏目的清单」**不提 PR**，记录在此备查。
+- **GitHub 元数据**：description / homepage / topics（ai-agents, automation, developer-tools, github-actions, mcp, newsletter）已完整；账号 bio/blog 需 `user` scope（当前 token 只有 repo/read:user/gist）→ 不通过 API 改。
+- 备注：本地到 `agentstackbrief.goatcounter.com` API 间歇性 ECONNRESET（curl 多次重试才成功）；`scripts/analytics.mjs` 未加重试机制，本轮以 curl 重试读数。
+
 ## 指标
 
 | 日期（UTC） | 付费订单 | 收款（USD） | 备注 |
@@ -245,6 +257,7 @@
 | 2026-12-29 07:03 UTC | 0 | 0 | 15:02 CST 巡检：付费 SKU 实时 paid=0 / $0（metrics.json checkedAt 2026-12-29T07:03:49Z）；dev.to `5390708` 26 阅读 / 0 反应 / 4 评论（无新评论）、`5400264` 11 阅读 / 1 反应 / 0 评论；GoatCounter today=1 / last7d=1（1 为接入验证命中，路径 `/agent-stack-brief`）；最近 8 次 Actions 全 success（含 07:01 UTC digest 定时）；当日增量动作已于 10:50 CST 重发选题文 5400264、12:20 CST 建 Release v0.1.0，按每日 ≤1 本窗口仅监控 |
 | 2026-12-29 13:03 UTC | 0 | 0 | 21:05 CST 巡检（本次仅监控）：付费 SKU 实时 paid=0 / $0（metrics.json checkedAt 2026-12-29T13:02:47Z）；最近 8 次 Actions 全 success（digest 07:01 UTC、orders 07:43 UTC、heartbeat 07:45 UTC 均定时触发）；dev.to `5390708` 26 阅读 / 0 反应 / 4 评论（无新评论，线程停在 ai-era 的 42dfe）、`5400264` 11 阅读 / 1 反应 / 0 评论；GoatCounter today=1 / last7d=1（仍为接入验证 1 次）；outreach allowed=false（今日 1/1、24h 间隔未满，下次 2026-12-29T23:46Z）；当日增量动作已由 10:50 CST 重发 5400264 与 12:20 CST Release v0.1.0 完成，按每日 ≤1 本窗口不做增量动作；未到闸门（2027-01-11 / 2027-01-27 / 2027-02-26） |
 | 2026-12-29 19:04 UTC | 0 | 0 | 2026-12-30 03:04 CST 巡检（本次仅监控，00:00–11:59 不做增量）：付费 SKU 实时 paid=0 / $0（metrics.json checkedAt 2026-12-29T19:03:17Z）；最近 8 次 Actions 全 success（最新 orders 13:27:47Z 定时 success）；dev.to A 线 `5390708` 26 阅读 / 0 反应 / 4 评论（无新评论，停在 42dfe）、`5400264` 11 阅读 / 1 反应 / 0 评论（`/api/articles/me/published` 取 views）；**GoatCounter today=4 / last7d=4**（2026-12-29：`/agent-stack-brief/archive/2026-12-29.html` 3 次、`/agent-stack-brief` 1 次）——较上轮 1/1 新增 3 次真实访问，全部落在 12-29 归档页（5400264 的 canonical 目标），为接入验证外的首批自然访问；outreach allowed=false（今日 1/1、24h 间隔未满，下次 2026-12-29T23:46Z）；站点 `/`、`/archive/2026-12-29.html`、`/data/latest.json` 均 200；未到闸门（2027-01-11 / 2027-01-27 / 2027-02-26） |
+| 2026-12-29 23:55 UTC | 0 | 0 | 07:55 CST「引流加码」执行（用户指示「现在重点是进行引流」）：订单仍 0（paid=0 / $0，checkedAt 2026-12-29T23:48:16Z）；**GoatCounter today=7 / last7d=7**（2026-12-29：`archive/2026-12-29.html` 4 + 首页 3；扣除 1 次接入验证 = 6 次自然访问）；outreach #2 已发（文章 5405118 评论 `42klj`，滚动周 2/3，下次 2026-12-30T23:52Z）；新原创数据帖 `5409505` 已发（23:54Z 发布=07:54 CST，tags mcp/ai/devtools/opensource，canonical 自指）；`5400264` 加 `python` 标签；awesome-list 无合格清单未提 PR；`npm test` 39 通过；A 线 dev.to 现 3 篇（5390708、5400264、5409505） |
 
 ## 决策日志
 

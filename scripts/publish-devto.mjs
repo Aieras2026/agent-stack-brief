@@ -8,6 +8,7 @@ import { toMarkdown, issueDate } from "../src/render.mjs";
 //   node scripts/publish-devto.mjs                      -> 7-day full issue (manual fallback)
 //   node scripts/publish-devto.mjs --article=<file.md>  -> topic-specific article
 //     optional: --title= --description= --canonical= --tags=a,b,c
+//     --canonical=none publishes as an original DEV post (no canonical_url); default points at cfg.siteUrl
 // Disclosure is carried by DEV's native AI-disclosure label (ai_disclosure_level: fully_autonomous,
 // rendered as the "Fully Autonomous" badge under the byline). Do NOT add a manual disclosure
 // sentence or an "AI disclosure: fully_autonomous" token to the body - the platform already says it.
@@ -83,7 +84,10 @@ if (articleFile) {
     console.log(`[devto] already published: ${title}`);
     process.exit(0);
   }
-  await post({ title, body_markdown: body, description, canonical_url: arg("canonical") || cfg.siteUrl, tags });
+  const canonical = arg("canonical");
+  const payload = { title, body_markdown: body, description, tags };
+  if (canonical !== "none") payload.canonical_url = canonical || cfg.siteUrl;
+  await post(payload);
 } else {
   const now = Date.now();
   const since = now - 7 * 24 * 3600 * 1000;

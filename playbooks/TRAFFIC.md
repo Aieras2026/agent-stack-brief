@@ -25,7 +25,7 @@
 ## 3. 引擎（按预期投产比排序）
 
 1. **搜索复利（慢，2–6 周起效）**：每期页 `Article` JSON-LD、归档/月度 `CollectionPage`、sitemap、RSS、IndexNow 已上线（每次部署自动向 IndexNow 提交，Bing/Yandex/Seznam 消费）；Google 系不可达，不做 GSC 验证与 ping。第 3 周起用 GoatCounter 的来源/落地页 + Bing 收录情况判断哪些主题值得补常青页，不做无需求猜测的页面。
-2. **dev.to 参与（快，量小；目前唯一有互动的渠道）**：评论严格走 `config.json → outreach`（滚动 7 天 ≤3、每日 ≤1、间隔 ≥24h、1h–7d 的同类帖、评论数 ≤40、180–1400 字、自链 ≤1），每条必须带独有数据或具体反驳；读者评论 6 小时内回应。原创帖每周 ≤1，只在有真实数据钩子时发（月末聚合、安全公告汇总等），canonical 指站内对应页。台账 `outreach.json`，不手改、不绕配额。
+2. **dev.to 参与（快，量小；目前唯一有互动的渠道）**：评论严格走 `config.json → outreach`（滚动 7 天 ≤3、每日 ≤1、间隔 ≥24h、1h–7d 的同类帖、评论数 ≤40、180–1400 字、自链 ≤1），每条必须带独有数据或具体反驳；读者评论 6 小时内回应。原创帖默认每周 ≤1 且须有真实数据钩子（月末聚合、安全公告汇总等），canonical 指站内对应页；**2026-12-30 起（用户指示「现在重点是进行引流」）**：有独立实测数据、且非重复题材的原创数据帖可加发，硬上限每周 2 篇；纯转载/无新数据不在此列。台账 `outreach.json`，不手改、不绕配额。
 3. **GitHub 分发（慢，可信）**：README 首屏直达「最新一期 / 归档 / 月度 / RSS / 支持」；每日自动提交保持仓库活跃；Release 提供 kit 快照；只向明确接受 changelog/newsletter 栏目的 awesome 清单提 1–2 个 PR（先读清单贡献规则，被拒即止）。
 4. **需用户账号的渠道（HN / Reddit）**：不代写、不代发。用户本人写、本人发；AI 供可核对的数据、链接与回复素材，并用公开接口监控（步骤见 `docs/authorizations.md` §3–4）。
 
@@ -88,7 +88,8 @@
 - [x] 常青数据页 `signals.html`（跨期汇总，Dataset JSON-LD，sitemap + IndexNow + 归档包）
 - [x] GitHub Release v0.1.0（kit zip 资产）
 - [ ] 收到 P0 token 后当天完成验证部署
-- [ ] 评论 #2（≥2026-12-29T23:46Z）、#3（周五）
+- [x] 评论 #2（2026-12-29T23:52Z，文章 5405118 / id_code `42klj`，带官方 Registry 实测数据）→ #3 允许时间 2026-12-30T23:52Z（12-31 07:52 CST）
+- [x] 原创数据帖 5409505（2026-12-29T23:54Z / 12-30 07:54 CST）：官方 MCP Registry 全量统计（6,813 active / 91% remote / 32% 本地包需必填值），tags mcp/ai/devtools/opensource，DEV 原创、canonical 自指
 - [ ] 12 月月度聚合帖 1 篇（12-31 或 01-01），canonical 指 `/monthly/2026-12.html`
-- [ ] GitHub：1–2 个 awesome-list PR（先读清单贡献规则，被拒即止）
+- [ ] GitHub：awesome-list 已核查——awesome-newsletters 只收有邮件订阅的 newsletter、两大 MCP awesome 清单只收 server/client/framework，均不符「明确接受 changelog/newsletter 栏目」的原则 → 本周不提 PR，不硬凑
 - [ ] 2027-01-04 周复盘写入 `STATE.md`
