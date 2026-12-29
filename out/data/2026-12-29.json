@@ -1,9 +1,9 @@
 {
   "brand": "Agent Stack Brief",
-  "generatedAt": "2026-12-29T02:40:24.877Z",
+  "generatedAt": "2026-12-29T04:18:11.717Z",
   "window": {
-    "since": "2026-12-28T02:40:24.877Z",
-    "until": "2026-12-29T02:40:24.877Z"
+    "since": "2026-12-28T04:18:11.717Z",
+    "until": "2026-12-29T04:18:11.717Z"
   },
   "sections": {
     "mcp": {
@@ -114,10 +114,18 @@
         {
           "title": "FastAPI now supports MCP (powered by FastMCP)",
           "url": "https://fastapi.tiangolo.com/tutorial/mcp/",
-          "points": 200,
+          "points": 201,
           "comments": 45,
           "hnUrl": "https://news.ycombinator.com/item?id=51086720",
           "createdAt": "2026-12-28T12:43:26Z"
+        },
+        {
+          "title": "Flowentra – Better than more mean tweets about Claude",
+          "url": "https://flowentra-virid.vercel.app/",
+          "points": 6,
+          "comments": 2,
+          "hnUrl": "https://news.ycombinator.com/item?id=51097847",
+          "createdAt": "2026-12-29T02:08:09Z"
         }
       ],
       "warnings": []
