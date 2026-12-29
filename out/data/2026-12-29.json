@@ -1,9 +1,9 @@
 {
   "brand": "Agent Stack Brief",
-  "generatedAt": "2026-12-29T04:18:11.717Z",
+  "generatedAt": "2026-12-29T04:32:57.114Z",
   "window": {
-    "since": "2026-12-28T04:18:11.717Z",
-    "until": "2026-12-29T04:18:11.717Z"
+    "since": "2026-12-28T04:32:57.114Z",
+    "until": "2026-12-29T04:32:57.114Z"
   },
   "sections": {
     "mcp": {
@@ -114,7 +114,7 @@
         {
           "title": "FastAPI now supports MCP (powered by FastMCP)",
           "url": "https://fastapi.tiangolo.com/tutorial/mcp/",
-          "points": 201,
+          "points": 202,
           "comments": 45,
           "hnUrl": "https://news.ycombinator.com/item?id=51086720",
           "createdAt": "2026-12-28T12:43:26Z"
@@ -122,7 +122,7 @@
         {
           "title": "Flowentra – Better than more mean tweets about Claude",
           "url": "https://flowentra-virid.vercel.app/",
-          "points": 6,
+          "points": 7,
           "comments": 2,
           "hnUrl": "https://news.ycombinator.com/item?id=51097847",
           "createdAt": "2026-12-29T02:08:09Z"
@@ -149,7 +149,7 @@
           "url": "https://dev.to/vladimir_beskorovainyi/claude-haiku-paid-my-test-refund-twice-after-one-mcp-error-4hi9",
           "author": "Vladimir Beskorovainyi",
           "reactions": 2,
-          "comments": 5,
+          "comments": 6,
           "publishedAt": "2026-12-28T04:38:46Z"
         }
       ],
