@@ -20,7 +20,7 @@
 - 旧业务 `aiera`（现名 Cross-Border Rulebook，含 C 线两款）不动，只下架旧 A 线产品。
 - **完成与验证（2026-12-29 01:55 UTC）**：新店铺 `https://agent.pocketsflow.com/` 与产品页 200；产品页显示 `$1.00` / `Support — from $1`，输入 0 与 0.5 不跳转、输入 1 进入结账页（合计 `$1.00`）；按钮色已为品牌蓝 `rgb(47,91,255)`；店铺卡片价 `$1.00`（将 `price` 由 0 改为 1、保留 `payWant:true, minPrice:1`，修正新 SPA 店铺把 `$0.00` 直接显示在卡片上的问题）；`PF_API_KEY` 已写入 Actions Secret（更新后 CI digest success，commit `d54e306` + 自动 `ecadfda`）；线上首页 CTA、RSS、sitemap 均只含新链接（旧链接 0 处）；订单接口新 productId 实时 `totalCount=0`；新交付 zip（48 文件）内 `buyUrl`/`productId` 为新值；旧产品 `published=false`，旧链接页面显示 unavailable；店铺 sitemap `https://agent.pocketsflow.com/sitemap.xml` 200。
 - **dev.to**：三篇文章（5389822 / 5390708 / 5394509）经 API 修好：5390708 两条空链接补为站点与新产品页；5389822 的 Support / JSON / archive / RSS 链接补全；5394509 归档相对链接补全并加一句 free daily issue + support 链接；三篇公开页均已渲染 `agent.pocketsflow.com/agent-stack-brief`，无旧店铺链接。
-- **品牌化的已知残留**：新业务店铺是 Pocketsflow 新版 SPA，前台顶栏按「个人模式」显示账号真名「乾 邢」；`/users/update` 接受 name/creatorName/tagLine/colors，但不接受 `publicStorefrontMode`/`publicDisplayName`/`showFirstName`（试过均 200 但未生效），本地浏览器 profile 无 Pocketsflow 登录态。需用户在 Pocketsflow 后台把店铺展示切到品牌模式（branded）或关闭显示姓名，前台即显示 `Agent Stack Brief`。另：新 SPA 页面 `<title>` 为通用 `Pocketsflow | ...`（旧 SSR 店铺才有品牌标题），属平台渲染差异。
+- **品牌化的已知残留（显示模式已解决）**：新业务店铺是 Pocketsflow 新版 SPA；曾因「个人模式」显示真名「乾 邢」，2026-12-29 10:03 CST 用户后台改「显示 = 仅业务名称」后已切到 `publicStorefrontMode=branded`（`showFirstName/showLastName=false`），并上传了品牌头像（CDN 513×512），线上复核顶栏为 `Agent Stack Brief` + 品牌头像。`/users/update` 仍不接受 `publicStorefrontMode` 等字段。另：新 SPA 店铺页 `<title>` 为 `agent | Pocketsflow`、产品页为通用 `Pocketsflow | ...`（平台固定），卡片图读 `cover-square.jpg`，底部 `Powered by Pocketsflow` 为平台固定项。
 
 ## 自治权与停损（2026-12-29 09:04 CST 用户交权，AI 自定）
 
@@ -132,7 +132,7 @@
 
 - [ ] [P0 用户] GSC 验证 token（5 分钟）→ AI 写入 `config.verification.google` 并部署
 - [ ] [P0 用户] GoatCounter 站点代码（5 分钟）→ AI 加统计脚本并自行读数
-- [ ] [P1 用户] Bing 从 GSC 导入；Pocketsflow 实名 + 国内银行卡（提现前）；**店铺前台去真名**：后台「公开创作者主页 → 显示」下拉，从「我的姓名和业务名称」改为只显示业务名称（对应 API 字段 `publicStorefrontMode` 由 `personal` 改为 `branded`；`/users/update` 已实测不接受该字段，只能在后台点），保存后前台顶栏与 CreatorChip 即显示 `Agent Stack Brief`。可选：客服邮箱现为 `soall@163.com`（买家可见），换成中性邮箱更利于海外信任
+- [ ] [P1 用户] Bing 从 GSC 导入；Pocketsflow 实名 + 国内银行卡（提现前）；可选：客服邮箱现为 `soall@163.com`（买家可见），换成中性邮箱更利于海外信任
 - [ ] 闸门与停损（AI 自行执行，见上「自治权与停损」/ SPEC §5）：第 14 天 2027-01-11 02:30 UTC、第 30 天 2027-01-27 02:30 UTC（收缩期）、硬截止 2027-02-26 02:30 UTC（零首单即废止）
 - [x] 按上面「取舍决定」执行：SEO 日归档 + sitemap/robots；dev.to 停自动全文周更改选题文；kit 文案去独家化（2026-12-28 完成，见下）
 

@@ -55,6 +55,14 @@
   3. 自然流量稳定 ≥50 访问/周且已有 ≥1 单。
 - 候选（仅记录）：`Archive & Data Pack`（往期聚合 JSON/CSV 一次性包）、`Pro`（每周摘要 + 原始数据）。实际创建前先回到讨论。
 
+### 5.2 店铺装修决策（2026-12-29，用户问「店铺 UI 是否要优化 / 按品类装修」）
+
+- 现状（2026-12-29 10:03 CST 实测）：`agent.pocketsflow.com` 是 Pocketsflow 固定 SPA 模板——顶栏（品牌名 + 头像）、搜索框、商品数、网格/列表切换、单张商品卡（封面图 `cover-square.jpg`）、页脚 `Powered by Pocketsflow`；**没有品类、分区、自定义 CSS 或自定义文案区块**。产品页可配置项（name / subtitle / description / CTA / 配色 / thumbnail / 交付文件）均已设置并经浏览器复核。
+- 决策：**不按品类装修**（只有 1 个 SKU，没有品类可装；平台也不提供分区能力），**首单前不再改店铺 UI**。原因同 §5.1：0 单、约 36 阅读，瓶颈是分发与转化，不是货架装修；已解决的高价值项是品牌名 + 头像 + 配色 + 卡片价 $1.00。
+- 平台固定、零成本改不了的项：店铺页 `<title>` = `agent | Pocketsflow`、产品页 `<title>` 为通用平台标题、页脚 Powered by。不为此付费或买域名。
+- 备选（仅记录，触发后才评估）：Pocketsflow 的 Link-in-Bio 创作者页 API（`creatorBio` / `coverImage` / `regularLinks` / `themeV2` 模板与 `hero|storefront` 布局）可做更品牌的聚合页；当前账户 `GET /creator-pages` 返回 404（未开通），且 `username` 与子域相关，擅自创建有风险，不动。
+- 可改的售后动作（首单前不做）：产品页描述顺序与 CTA 文案，仅在「点击率 ≥10% 仍 0 单」触发后改。
+
 ## 6. 需用户配合（按优先级）
 
 | 级别 | 事项 | 用户动作（耗时） | 交给我 | 之后我做什么 |
@@ -62,7 +70,7 @@
 | P0 | Google Search Console | 添加 URL 前缀资源 → HTML 标记（约 5 分钟） | `google-site-verification` 的 content 值 | 写入 `config.json` + 模板 + 测试并部署；你回点验证、提交 `sitemap.xml`、请求编入索引 |
 | P0 | 站点统计 GoatCounter | 注册并建站点（约 5 分钟） | 站点代码（如 `aieras2026`）；若要我自行读数，再给只读 API token（或把统计设为公开） | 模板加统计脚本并部署；此后来源数据我自己读，不再要截图 |
 | P1 | Bing Webmaster Tools | 用 Google 账号登录 → Import from Google Search Console（约 2 分钟） | 告知已导入 | 记录状态并检查抓取错误 |
-| ✓ | Pocketsflow 店铺与门面 | **已完成（2026-12-29）**：A 线迁到新业务 `agent.pocketsflow.com`（账户名/品牌 `Agent Stack Brief`、品牌蓝配色、独立产品页）；旧业务 aiera 的旧 A 产品已下架。残留：新 SPA 店铺顶栏按个人模式显示真名，需你在后台切到品牌模式（branded）/关闭显示姓名 | —— | 已复核产品页、结账页、线上 CTA 与交付 zip |
+| ✓ | Pocketsflow 店铺与门面 | **已完成（2026-12-29）**：A 线迁到新业务 `agent.pocketsflow.com`（账户名/品牌 `Agent Stack Brief`、品牌蓝配色、独立产品页、品牌头像已上传、显示模式已切 `branded` 去真名）；旧业务 aiera 的旧 A 产品已下架 | —— | 已复核产品页、结账页、线上 CTA、交付 zip 与前台顶栏 |
 | P1 | Pocketsflow 收款 | 实名认证 + 绑定国内银行卡（提现前必做，不阻塞运营） | —— | 首单后给提现路径建议 |
 | P2 | Hacker News / Reddit | 有号才做：先参与 1–2 周；出现强数据期时你写你发（各 10–15 分钟） | 账号名、是否已有号 | 供数据、链接与回复素材，公开接口监控 |
 | P3 | API key 轮换 | 运营稳定后轮换 DEV / Pocketsflow key | 新 key 存 GitHub Actions Secret | 复测发布与订单监测 |
