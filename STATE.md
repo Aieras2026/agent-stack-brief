@@ -3,11 +3,11 @@
 - 阶段：**L1 自主运行中，首单计时中** —— 站点、结账、订单监测、站内归档与每 6 小时自主巡检（`9c4d8776`，ACTIVE，2026-12-29 起；原每日 15:30）继续；仅「新建独立业务」迁移暂停（方案见 `.workbuddy/plan-business-split.md`，未动后台与代码）
 - 最后更新：2026-12-29
 - 当前项目：Agent Stack Brief（自动简报 + 数据档案，PWYW 最低 $1）
-- 仓库：https://github.com/Aiera-2026/agent-stack-brief
-- 正式站点：https://aiera-2026.github.io/agent-stack-brief/
+- 仓库：https://github.com/Airea2026/agent-stack-brief
+- 正式站点：https://airea2026.github.io/agent-stack-brief/
 - 结账页（产品页）：https://agent.pocketsflow.com/agent-stack-brief（新业务 `Agent Stack Brief`，2026-12-29 迁移；旧链接 `aiera.pocketsflow.com/agent-stack-brief` 已下架）
 - 产品线（`config.json → productLine` 单一真相）：`primary` 6b330eb67c1bf84834553233 / `agent-stack-brief`（PWYW $1+，Support & Kit）；`sample` 6b3317d67c1bf84834583b37 / `agent-stack-brief-sample`（免费样品）；`archive` 6b3317e07c1bf84834583f3a / `agent-stack-brief-archive`（$5 归档数据包）；店铺 3 列网格排满，任一付费 SKU 的 paid 订单记为成功
-- DEV 账号：`aiera-2026`（由 `aieras2026` 改名，旧 URL 301；三篇：周报 id 5389822、故事文 id 5390708、选题文 id 5394509）
+- DEV 账号：`ai-era`（`aieras2026` → `aiera-2026` → `ai-era`；三篇：周报 id 5389822、故事文 id 5390708、选题文 id 5394509，URL 均为 `dev.to/ai-era/...`）
 - 定价呈现核验（2026-12-28）：买家可见面全部为付费价——产品页 `$1.00+`、按钮 `Support — from $1`、店铺卡片 `From $1.00`、结账页合计 `$1.00` / `Pay $1.00`；输入 0 或 0.5 被拦截（toast `Pay want price must be at least 1 USD`），不会进入结账。API `price: 0` 仅是 PWYW 的基础价字段（`payWant: true, minPrice: 1`），不对买家展示，无需改动
 
 ## 迁移至新业务与品牌化（2026-12-29 09:35 CST 用户执行）
@@ -22,9 +22,16 @@
 - **dev.to**：三篇文章（5389822 / 5390708 / 5394509）经 API 修好：5390708 两条空链接补为站点与新产品页；5389822 的 Support / JSON / archive / RSS 链接补全；5394509 归档相对链接补全并加一句 free daily issue + support 链接；三篇公开页均已渲染 `agent.pocketsflow.com/agent-stack-brief`，无旧店铺链接。
 - **品牌化的已知残留（显示模式已解决）**：新业务店铺是 Pocketsflow 新版 SPA；曾因「个人模式」显示真名「乾 邢」，2026-12-29 10:03 CST 用户后台改「显示 = 仅业务名称」后已切到 `publicStorefrontMode=branded`（`showFirstName/showLastName=false`），并上传了品牌头像（CDN 513×512），线上复核顶栏为 `Agent Stack Brief` + 品牌头像。`/users/update` 仍不接受 `publicStorefrontMode` 等字段。另：新 SPA 店铺页 `<title>` 为 `agent | Pocketsflow`、产品页为通用 `Pocketsflow | ...`（平台固定），卡片图读 `cover-square.jpg`，底部 `Powered by Pocketsflow` 为平台固定项。
 
+## GitHub 账号拼写更正（2026-12-29 10:40 CST 用户告知「已更名为 Aiera2026」后实测）
+
+- 实测 `https://api.github.com/users/Airea2026` → login **Airea2026**（name "Ai Era"）；`Aiera2026` 是另一个空账号（同名误认），`Aiera-2026` 404。旧仓库地址 `github.com/Aieras2026/agent-stack-brief` 301 → `github.com/Airea2026/agent-stack-brief`。因此正确站点为 `https://airea2026.github.io/agent-stack-brief/`（200），此前用的 `aiera-2026.github.io` 404。
+- 更正范围：`config.json → siteUrl`、package.json（homepage/repository/bugs）、README、docs/authorizations.md、playbooks/POCKETSFLOW.md、LICENSE、STATE，及全部测试夹具（`aiera-2026.github.io` → `airea2026.github.io`，`github.com/Aiera-2026` → `github.com/Airea2026`）；`out/` 由构建重新生成；git remote 改新地址；GitHub 仓库 homepage 字段改新域名。
+- **dev.to handle 实测已变为 `ai-era`**（`aiera-2026` 查询 not found；三篇作者均为 `ai-era`）：`config.json → outreach.username` 与 `test/outreach.test.mjs` 夹具同步为 `ai-era`，用于识别本人帖；三篇文章正文与 canonical 的站点域名改为 `airea2026.github.io`（oldRefs=0）。
+- 三份交付 zip（kit / sample / archive）重打包并上传 Pocketsflow（README 内链接更新），IndexNow 重新提交新 URL。
+
 ## 域名迁移与三 SKU 产品线（2026-12-29 10:05–10:25 CST）
 
-- **GitHub 仓库 / 账号改名**：仓库从 `Aieras2026/agent-stack-brief` 变为 `Aiera-2026/agent-stack-brief`（推送返回仓库已移动），旧 Pages `https://aieras2026.github.io/agent-stack-brief/` **404**，新站点 `https://aiera-2026.github.io/agent-stack-brief/` 200。
+- **GitHub 账号 / 仓库改名**：账号由 `Aieras2026` 改为 **`Airea2026`**（拼写 A-i-r-e-a，非 Aiera；`github.com/Aiera2026/agent-stack-brief` 404，`github.com/Airea2026/agent-stack-brief` 200，旧链接 301 到新名）；旧 Pages `https://aieras2026.github.io/agent-stack-brief/` 404，新站点 `https://airea2026.github.io/agent-stack-brief/` 200。10:05 记录曾误写为 `Aiera-2026`，已于 10:40 全量更正。
 - 全量迁移：`config.json → siteUrl`、README/STATE/SPEC/TRAFFIC/docs/package.json/测试、`out/` 产物（canonical / RSS / sitemap / robots）、`docs/authorizations.md` 全部改为新域名；Kit zip 与三份交付包重打包上传；Pocketsflow 主产品 description/checkoutText/thankYouText/thumbnail 换新域名；GitHub 仓库 homepage 改新域名；IndexNow 密钥文件随构建仍在线。
 - dev.to：账号 handle 从 `aieras2026` 改为 `aiera-2026`（旧 URL 301）；`config.outreach.username` 与测试同步；三篇文章（5389822 / 5390708 / 5394509）正文与 canonical 的旧域名全部改为新域名（`oldRefs=0`）。
 - **三 SKU 产品线（用户 10:05 CST「太单一」反馈后推翻原单 SKU 决策）**：新建 `sample`（免费样品，zip：最新一期 md+json+guide）与 `archive`（$5 一口价，zip：全部期数 JSON+CSV+Markdown+HTML，12 文件）；三张封面统一为深蓝品牌视觉（`assets/cover.jpg` 2400×1260、`cover-square.jpg` 2160×2160、`cover-sample.jpg`、`cover-archive.jpg`；由 HTML 渲染，无外部依赖）；`src/build.mjs` 自动复制 `assets/cover*` 到 `out/`。
@@ -76,7 +83,7 @@
 - 调研与评分：`docs/feasibility-and-plan.md`
 - 竞品核查（2026-12-28）：MCP 就绪度评分/榜单赛道已被 Glimind、mcpwatch、Clarvia、MCP Server Checker 占据 → 放弃该方向
 - 种子包：`src/`（采集 + 渲染 + 构建，零依赖）、`test/`（6 项单测通过）、`out/`（真实数据已生成）
-- GitHub 仓库：https://github.com/Aiera-2026/agent-stack-brief
+- GitHub 仓库：https://github.com/Airea2026/agent-stack-brief
 - GitHub Pages 已开启；`digest.yml` 每日 06:00 UTC 构建 + 自动提交 + 部署
 - Pocketsflow 产品已创建并发布（官方 API）：`Agent Stack Brief — Support & Kit`，PWYW 最低 $1，交付文件 `agent-stack-brief-kit.zip`（含生成器与当前档案）
 - 端到端实测：站点首页 → 产品页 → 结账页（`/checkout/clientSecret/...`，Pay $1.00）

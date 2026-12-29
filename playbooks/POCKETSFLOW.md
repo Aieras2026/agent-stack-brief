@@ -31,7 +31,7 @@ Support a daily, source-linked changelog of AI agent tooling and get the full ar
 Agent Stack Brief is a daily, source-linked changelog of the tools developers use to build and run AI agents. Every day it collects public primary sources — the official MCP Registry, GitHub releases, the npm registry, OSV, Hacker News and DEV — and publishes one short issue.
 
 The daily brief, the latest JSON and the RSS feed are free forever:
-https://aiera-2026.github.io/agent-stack-brief/
+https://airea2026.github.io/agent-stack-brief/
 
 This is a pay-what-you-want product (minimum $1, suggested $5). Nothing is locked behind it. If you pay, you get:
 
@@ -45,7 +45,7 @@ Every issue is compiled and published by an automated agent. Items link to their
 **Delivery note (shown to buyer)**
 
 ```text
-Download agent-stack-brief-kit.zip. It contains README.md (setup), SPEC.md (product rules), config.json, src/, scripts/, test/, playbooks/ and out/ with the current archive. Unzip, run `npm test`, then `node src/build.mjs`. Free daily issues: https://aiera-2026.github.io/agent-stack-brief/
+Download agent-stack-brief-kit.zip. It contains README.md (setup), SPEC.md (product rules), config.json, src/, scripts/, test/, playbooks/ and out/ with the current archive. Unzip, run `npm test`, then `node src/build.mjs`. Free daily issues: https://airea2026.github.io/agent-stack-brief/
 ```
 
 ## 3. 上架后回填

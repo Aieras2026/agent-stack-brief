@@ -55,9 +55,9 @@ test("weekly dev post options drop the duplicate H1 and switch the summary label
 
 test("html advertises the cover as og:image and twitter card", () => {
   const html = toHtml(digest, cfgWithBuy);
-  assert.ok(html.includes('<meta property="og:image" content="https://aiera-2026.github.io/agent-stack-brief/cover.jpg">'));
+  assert.ok(html.includes('<meta property="og:image" content="https://airea2026.github.io/agent-stack-brief/cover.jpg">'));
   assert.ok(html.includes('<meta name="twitter:card" content="summary_large_image">'));
-  assert.ok(html.includes('<meta name="twitter:image" content="https://aiera-2026.github.io/agent-stack-brief/cover.jpg">'));
+  assert.ok(html.includes('<meta name="twitter:image" content="https://airea2026.github.io/agent-stack-brief/cover.jpg">'));
 });
 
 test("rss lists history entries newest first and links to the HTML archive, not raw markdown", () => {
@@ -70,7 +70,7 @@ test("rss lists history entries newest first and links to the HTML archive, not 
   );
   assert.ok(rss.startsWith("<?xml"));
   assert.ok(rss.indexOf("2026-12-28") < rss.indexOf("2026-12-27"));
-  assert.ok(rss.includes("<link>https://aiera-2026.github.io/agent-stack-brief/archive/2026-12-27.html</link>"));
+  assert.ok(rss.includes("<link>https://airea2026.github.io/agent-stack-brief/archive/2026-12-27.html</link>"));
   assert.ok(!rss.includes(".md</link>"), "feed must not point readers at raw markdown");
   assert.ok(rss.includes("<description>2 new MCP servers · 2 releases</description>"));
   assert.ok(rss.includes(`<description>${cfg.tagline}</description>`), "entries without a summary fall back to the tagline");
@@ -78,13 +78,13 @@ test("rss lists history entries newest first and links to the HTML archive, not 
 
 test("archive page carries its own canonical, dated summary and absolute nav links", () => {
   const html = toHtml(digest, cfgWithBuy, {
-    canonical: "https://aiera-2026.github.io/agent-stack-brief/archive/2026-12-28.html",
+    canonical: "https://airea2026.github.io/agent-stack-brief/archive/2026-12-28.html",
     summaryLabel: "2026-12-28",
   });
-  assert.ok(html.includes('<link rel="canonical" href="https://aiera-2026.github.io/agent-stack-brief/archive/2026-12-28.html">'));
+  assert.ok(html.includes('<link rel="canonical" href="https://airea2026.github.io/agent-stack-brief/archive/2026-12-28.html">'));
   assert.ok(html.includes("<strong>2026-12-28:</strong>"));
-  assert.ok(html.includes('href="https://aiera-2026.github.io/agent-stack-brief/data/latest.json"'));
-  assert.ok(html.includes('href="https://aiera-2026.github.io/agent-stack-brief/archive/"'));
+  assert.ok(html.includes('href="https://airea2026.github.io/agent-stack-brief/data/latest.json"'));
+  assert.ok(html.includes('href="https://airea2026.github.io/agent-stack-brief/archive/"'));
   assert.ok(html.includes('<meta name="description" content="2026-12-28: '));
 });
 
@@ -97,16 +97,16 @@ test("archive index, sitemap and robots list every issue", () => {
   assert.ok(idx.includes('href="./2026-12-28.html"'));
   assert.ok(idx.includes('href="./2026-12-27.html"'));
   assert.ok(idx.indexOf("2026-12-28") < idx.indexOf("2026-12-27"));
-  assert.ok(idx.includes('rel="canonical" href="https://aiera-2026.github.io/agent-stack-brief/archive/"'));
+  assert.ok(idx.includes('rel="canonical" href="https://airea2026.github.io/agent-stack-brief/archive/"'));
 
   const sm = toSitemap(history, cfg);
   assert.ok(sm.startsWith("<?xml"));
-  assert.ok(sm.includes("<loc>https://aiera-2026.github.io/agent-stack-brief/</loc>"));
-  assert.ok(sm.includes("<loc>https://aiera-2026.github.io/agent-stack-brief/archive/2026-12-28.html</loc>"));
-  assert.ok(sm.includes("<loc>https://aiera-2026.github.io/agent-stack-brief/archive/2026-12-27.html</loc>"));
+  assert.ok(sm.includes("<loc>https://airea2026.github.io/agent-stack-brief/</loc>"));
+  assert.ok(sm.includes("<loc>https://airea2026.github.io/agent-stack-brief/archive/2026-12-28.html</loc>"));
+  assert.ok(sm.includes("<loc>https://airea2026.github.io/agent-stack-brief/archive/2026-12-27.html</loc>"));
 
   const rb = toRobots(cfg);
-  assert.ok(rb.includes("Sitemap: https://aiera-2026.github.io/agent-stack-brief/sitemap.xml"));
+  assert.ok(rb.includes("Sitemap: https://airea2026.github.io/agent-stack-brief/sitemap.xml"));
 });
 
 test("a clean issue reports every source as checked and carries no coverage warning", () => {
@@ -149,7 +149,7 @@ test("DEV publishing relies on the native AI-disclosure label, never a hand-writ
 });
 
 test("issue HTML carries Article JSON-LD and an RSS autodiscovery link", () => {
-  const canonical = "https://aiera-2026.github.io/agent-stack-brief/archive/2026-12-28.html";
+  const canonical = "https://airea2026.github.io/agent-stack-brief/archive/2026-12-28.html";
   const html = toHtml(digest, cfgWithBuy, { canonical });
   assert.ok(html.includes('<link rel="alternate" type="application/rss+xml"'));
   const m = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
@@ -185,7 +185,7 @@ test("archive index carries a CollectionPage JSON-LD listing its issues", () => 
   const ld = JSON.parse(m[1]);
   assert.equal(ld["@type"], "CollectionPage");
   assert.equal(ld.hasPart.length, 2);
-  assert.equal(ld.hasPart[0].url, "https://aiera-2026.github.io/agent-stack-brief/archive/2026-12-28.html");
+  assert.equal(ld.hasPart[0].url, "https://airea2026.github.io/agent-stack-brief/archive/2026-12-28.html");
 });
 
 test("monthly rollup dedupes repeat items across issues and keeps the newest copy", () => {
@@ -210,7 +210,7 @@ test("monthly page and index carry canonical, JSON-LD ItemList and month links, 
   d1.generatedAt = "2026-12-27T06:00:00.000Z";
   const roll = monthlyRollup([digest, d1]);
   const html = toMonthly(roll, cfg, { month: "2026-12" });
-  assert.ok(html.includes('<link rel="canonical" href="https://aiera-2026.github.io/agent-stack-brief/monthly/2026-12.html">'));
+  assert.ok(html.includes('<link rel="canonical" href="https://airea2026.github.io/agent-stack-brief/monthly/2026-12.html">'));
   assert.ok(html.includes("December 2026 in review"));
   const m = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
   assert.ok(m);
@@ -221,6 +221,6 @@ test("monthly page and index carry canonical, JSON-LD ItemList and month links, 
   assert.ok(html.includes("seen 2026-12-28"));
   const idx = toMonthlyIndex([{ month: "2026-12", days: 2, total: roll.total }], cfg);
   assert.ok(idx.includes('href="./2026-12.html"'));
-  const sm = toSitemap([{ date: "2026-12-28" }], cfg, [{ loc: "https://aiera-2026.github.io/agent-stack-brief/monthly/2026-12.html", lastmod: "2026-12-28" }]);
-  assert.ok(sm.includes("<loc>https://aiera-2026.github.io/agent-stack-brief/monthly/2026-12.html</loc>"));
+  const sm = toSitemap([{ date: "2026-12-28" }], cfg, [{ loc: "https://airea2026.github.io/agent-stack-brief/monthly/2026-12.html", lastmod: "2026-12-28" }]);
+  assert.ok(sm.includes("<loc>https://airea2026.github.io/agent-stack-brief/monthly/2026-12.html</loc>"));
 });

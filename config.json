@@ -2,7 +2,7 @@
   "brand": "Agent Stack Brief",
   "slug": "agent-stack-brief",
   "tagline": "A daily, source-linked changelog of the tools developers use to build and run AI agents.",
-  "siteUrl": "https://aiera-2026.github.io/agent-stack-brief/",
+  "siteUrl": "https://airea2026.github.io/agent-stack-brief/",
   "indexNowKey": "1bc677f8212562f54ca49ed960661443",
   "buyUrl": "https://agent.pocketsflow.com/agent-stack-brief",
   "productId": "6b330eb67c1bf84834553233",
@@ -92,7 +92,7 @@
   },
   "outreach": {
     "enabled": true,
-    "username": "aiera-2026",
+    "username": "ai-era",
     "tags": ["mcp", "ai", "devtools", "agents"],
     "maxPerWeek": 3,
     "maxPerDay": 1,

@@ -22,7 +22,7 @@
 
 1. 打开 https://search.google.com/search-console ，用 Google 账号登录，点「添加资源 / Add property」。
 2. 选左侧 **URL 前缀（URL prefix）**，填：
-   `https://aiera-2026.github.io/agent-stack-brief/`（带末尾斜杠），点继续。
+   `https://airea2026.github.io/agent-stack-brief/`（带末尾斜杠），点继续。
    - 不要选「网域（Domain）」：那需要改 `github.io` 的 DNS，GitHub Pages 用户没有该 DNS 的控制权。
    - 填子路径即可，不必、也不能验证整个 `github.io`。
 3. 验证方式选 **HTML 标记（HTML tag）**，页面会给出一行：
@@ -31,7 +31,7 @@
 4. 我拿到后：`config.json` 增加 `"verification": { "google": "<token>" }`，`src/render.mjs` 在所有页面 `<head>` 输出该 meta（仅当非空才输出，空值不产生空标签），加防回退测试，`npm test` → 提交 → 等 CI 部署（约 1–2 分钟）→ 通知你。
 5. 部署完成后回到 GSC 对话框点 **验证（Verify）**。首次失败等 1 分钟再点一次（Pages 缓存）。
 6. 验证成功后的两个动作（你在 GSC 里点）：
-   - 左侧 **站点地图（Sitemaps）** → 「添加新的站点地图」→ 填 `sitemap.xml` → 提交。完整地址为 `https://aiera-2026.github.io/agent-stack-brief/sitemap.xml`。
+   - 左侧 **站点地图（Sitemaps）** → 「添加新的站点地图」→ 填 `sitemap.xml` → 提交。完整地址为 `https://airea2026.github.io/agent-stack-brief/sitemap.xml`。
    - 左侧 **网址检查（URL inspection）** → 贴首页 URL → 「请求编入索引（Request indexing）」。归档页与月度页交给自然抓取即可。
 7. 看数据：左侧 **效果（Performance）** → 过去 7 天，可看「查询 / 页面 / 点击 / 展示」。我没有 Google 账号，无法自己登录看；请你隔几天截图或复制给我，我据此判断哪些查询词值得做常青页。
 
@@ -41,7 +41,7 @@
 
 **首选：从 GSC 一键导入**
 1. 打开 https://www.bing.com/webmasters ，用 Microsoft 或 Google 账号登录。
-2. 选 **Import from Google Search Console** → 授权 Google 账号 → 选中 `https://aiera-2026.github.io/agent-stack-brief/` → 确认导入。
+2. 选 **Import from Google Search Console** → 授权 Google 账号 → 选中 `https://airea2026.github.io/agent-stack-brief/` → 确认导入。
 3. 站点验证与 sitemap 会自动同步（几分钟内）。完成后告诉我，我在 Bing 侧记录状态。
 
 **备选：手动添加（仅当你不想用 GSC 导入）**
