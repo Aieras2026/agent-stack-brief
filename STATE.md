@@ -202,8 +202,8 @@
 ## 深度与流量加固（2026-12-29 12:20 CST，用户建议「加强深度和流量引入」后）
 
 - **现状判断（实测）**：唯一起色 = 新发的 dev.to 文章 5400264 发布约 1.5h 内拿到第 1 个 reaction（A 线首个 reaction）；故事文 5390708 的 4 条评论已全部回复；GitHub 2 star / 0 Release / 0 访问；订单仍为 0。
-- **深度 → 常青数据页 \`signals.html\`（Signals）**：\`src/render.mjs\` 新增 \`signalsRollup(issues)\` / \`toSignals(rollup, cfg)\`，\`src/build.mjs\` 每日从 \`out/data/*.json\` 全量重算并写入 \`out/signals.html\`——跨期汇总：追踪期数 / 去重条目 / 提及总数、npm 周下载榜（含 seen 次数与最新版本）、最新 MCP 服务器（first seen）、讨论热度榜、各仓库发布节奏、advisories、每日体量；带 \`Dataset\` JSON-LD 并指向 \`data/latest.json\` 数据下载；全站导航（Today / Archive / Monthly / Signals / RSS）加入口，sitemap 与 IndexNow 提交列表加入 \`/signals.html\`；归档数据包（archive SKU）纳入 \`signals.html\`。\`npm test\` 35 项通过（新增 2 项）。
-- **流量 → GitHub Release v0.1.0**：仓库首个 Release，附 \`agent-stack-brief-kit.zip\`；README 首屏加 Signals 与 Release 入口。
+- **深度 → 常青数据页 `signals.html`（Signals）**：`src/render.mjs` 新增 `signalsRollup(issues)` / `toSignals(rollup, cfg)`，`src/build.mjs` 每日从 `out/data/*.json` 全量重算并写入 `out/signals.html`——跨期汇总：追踪期数 / 去重条目 / 提及总数、npm 周下载榜（含 seen 次数与最新版本）、最新 MCP 服务器（first seen）、讨论热度榜、各仓库发布节奏、advisories、每日体量；带 `Dataset` JSON-LD 并指向 `data/latest.json` 数据下载；全站导航（Today / Archive / Monthly / Signals / RSS）加入口，sitemap 与 IndexNow 提交列表加入 `/signals.html`；归档数据包（archive SKU）纳入 `signals.html`。`npm test` 35 项通过（新增 2 项）。
+- **流量 → GitHub Release v0.1.0**：仓库首个 Release（`https://github.com/Airea2026/agent-stack-brief/releases/tag/v0.1.0`，2026-12-29 12:24 CST 创建，tag 指向 main `852ada6`），附 `agent-stack-brief-kit.zip`（2,684,740 bytes）；README 加 "Download" 行指向 Release；CI `52447601452` 全绿（build / Commit / deploy-pages / Ping IndexNow），线上 `/signals.html`、sitemap、首页、归档均 200 且含 Signals 链接。
 - **交付包**：kit 58 文件 / sample 3 / archive 13 文件重打包并上传 Pocketsflow（三产品 HTTP 200、published=true）。
 - **下一步流量动作**：outreach #2 配额 2026-12-29T23:46Z 开放（滚动周 1/3）；12 月月度聚合帖（12-31/01-01）；awesome-list PR（先读清单规则）。
 

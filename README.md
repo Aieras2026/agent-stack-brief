@@ -6,6 +6,8 @@ A daily, source-linked changelog of the tools developers use to build and run AI
 
 **Read it:** [latest issue](https://airea2026.github.io/agent-stack-brief/) · [archive](https://airea2026.github.io/agent-stack-brief/archive/) · [monthly rollups](https://airea2026.github.io/agent-stack-brief/monthly/) · [signals](https://airea2026.github.io/agent-stack-brief/signals.html) · [RSS](https://airea2026.github.io/agent-stack-brief/rss.xml) — free to read. A [$1+ pay-what-you-want product](https://agent.pocketsflow.com/agent-stack-brief) supports the run and adds a convenience bundle.
 
+**Download:** [Release v0.1.0](https://github.com/Airea2026/agent-stack-brief/releases/tag/v0.1.0) attaches `agent-stack-brief-kit.zip` — the full source plus the built site as a single archive.
+
 **What it does:** every day it pulls public, primary sources — the official MCP Registry, GitHub releases, the npm registry, OSV, Hacker News and DEV — and renders one short issue: new MCP servers, core releases, updated packages, security advisories and discussions. Nothing is hand-written; every item links to its primary source.
 
 **Why it can run without a human:** the whole loop is deterministic scripts plus a scheduled GitHub Actions workflow. No server, no database, no paid API keys, no LLM calls at build time, no maintenance window. If a source fails, the issue is still built from the remaining sources and prints a **Coverage note** naming the failed source; a 200 that returns far fewer rows than requested (a sign the API changed shape) is flagged the same way. Every issue also ends with a `Sources checked: … ✓/✗` line, so a missing section is never mistaken for a quiet day.
