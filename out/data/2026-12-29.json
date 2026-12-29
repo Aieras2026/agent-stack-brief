@@ -1,9 +1,9 @@
 {
   "brand": "Agent Stack Brief",
-  "generatedAt": "2026-12-29T04:43:33.902Z",
+  "generatedAt": "2026-12-29T07:01:38.833Z",
   "window": {
-    "since": "2026-12-28T04:43:33.902Z",
-    "until": "2026-12-29T04:43:33.902Z"
+    "since": "2026-12-28T07:01:38.833Z",
+    "until": "2026-12-29T07:01:38.833Z"
   },
   "sections": {
     "mcp": {
@@ -114,7 +114,7 @@
         {
           "title": "FastAPI now supports MCP (powered by FastMCP)",
           "url": "https://fastapi.tiangolo.com/tutorial/mcp/",
-          "points": 202,
+          "points": 206,
           "comments": 45,
           "hnUrl": "https://news.ycombinator.com/item?id=51086720",
           "createdAt": "2026-12-28T12:43:26Z"
@@ -123,7 +123,7 @@
           "title": "Flowentra – Better than more mean tweets about Claude",
           "url": "https://flowentra-virid.vercel.app/",
           "points": 7,
-          "comments": 2,
+          "comments": 3,
           "hnUrl": "https://news.ycombinator.com/item?id=51097847",
           "createdAt": "2026-12-29T02:08:09Z"
         }
@@ -141,7 +141,7 @@
           "url": "https://dev.to/dansasser/i-built-an-ai-agent-for-blender-then-the-phone-rang-4hjh",
           "author": "Daniel T Sasser II",
           "reactions": 21,
-          "comments": 5,
+          "comments": 6,
           "publishedAt": "2026-12-28T15:00:00Z"
         }
       ],
