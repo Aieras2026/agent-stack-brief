@@ -30,6 +30,7 @@
   "scripts": {
     "build": "node src/build.mjs",
     "test": "node --test \"test/*.test.mjs\"",
-    "pack": "node scripts/pack-kit.mjs"
+    "pack": "node scripts/pack-kit.mjs",
+    "pack:products": "node scripts/pack-products.mjs"
   }
 }

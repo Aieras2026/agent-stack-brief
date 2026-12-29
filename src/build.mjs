@@ -66,9 +66,9 @@ writeFileSync(path.join(out, "sitemap.xml"), toSitemap(merged, cfg, monthUrls));
 writeFileSync(path.join(out, "robots.txt"), toRobots(cfg));
 writeFileSync(path.join(out, "rss.xml"), toRss(merged.map((h) => ({ ...h, title: `${cfg.brand} — ${h.date}` })), cfg));
 if (cfg.indexNowKey) writeFileSync(path.join(out, `${cfg.indexNowKey}.txt`), cfg.indexNowKey);
-for (const cover of ["cover.jpg", "cover-square.jpg"]) {
-  const src = path.join(root, "assets", cover);
-  if (existsSync(src)) copyFileSync(src, path.join(out, cover));
+const assetsDir = path.join(root, "assets");
+for (const cover of readdirSync(assetsDir).filter((f) => /^cover.*\.(jpe?g|png)$/i.test(f))) {
+  copyFileSync(path.join(assetsDir, cover), path.join(out, cover));
 }
 
 const c = counts(digest);
