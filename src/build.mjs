@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync, readdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { collectAll } from "./sources.mjs";
@@ -28,27 +28,33 @@ const archiveDir = path.join(out, "archive");
 mkdirSync(dataDir, { recursive: true });
 mkdirSync(archiveDir, { recursive: true });
 
-writeFileSync(path.join(out, `digest-${date}.md`), toMarkdown(digest, cfg));
 writeFileSync(path.join(dataDir, `${date}.json`), JSON.stringify(digest, null, 2));
 writeFileSync(path.join(dataDir, "latest.json"), JSON.stringify(digest, null, 2));
-writeFileSync(path.join(archiveDir, `${date}.html`), toHtml(digest, cfg, { canonical: `${base}/archive/${date}.html`, summaryLabel: date }));
 writeFileSync(path.join(out, "index.html"), toHtml(digest, cfg, { canonical: `${base}/` }));
 
+// Every archived day is re-rendered from its JSON on each build, so canonical links, nav and
+// footer never stay frozen with the config of the day the issue was first written.
+const allDays = readdirSync(dataDir)
+  .filter((n) => /^\d{4}-\d{2}-\d{2}\.json$/.test(n))
+  .map((n) => JSON.parse(readFileSync(path.join(dataDir, n), "utf8")))
+  .sort((a, b) => Date.parse(a.generatedAt) - Date.parse(b.generatedAt));
+const merged = [];
+for (const day of [...allDays].reverse()) {
+  const d = issueDate(day.generatedAt);
+  writeFileSync(path.join(out, `digest-${d}.md`), toMarkdown(day, cfg));
+  writeFileSync(path.join(archiveDir, `${d}.html`), toHtml(day, cfg, { canonical: `${base}/archive/${d}.html`, summaryLabel: d }));
+  const c = counts(day);
+  merged.push({ date: d, file: `digest-${d}.md`, total: c.total, bySection: c.bySection, summary: summaryLine(c) });
+}
 const historyFile = path.join(out, "history.json");
-const history = existsSync(historyFile) ? JSON.parse(readFileSync(historyFile, "utf8")) : [];
-const entry = { date, file: `digest-${date}.md`, total: counts(digest).total, bySection: counts(digest).bySection, summary: summaryLine(counts(digest)) };
-const merged = [entry, ...history.filter((h) => h.date !== date)].sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 400);
-writeFileSync(historyFile, JSON.stringify(merged, null, 2));
+writeFileSync(historyFile, JSON.stringify(merged.slice(0, 400), null, 2));
 writeFileSync(path.join(archiveDir, "index.html"), toArchiveIndex(merged, cfg));
 
 // Evergreen monthly rollups built from every archived daily JSON.
 const monthlyDir = path.join(out, "monthly");
 mkdirSync(monthlyDir, { recursive: true });
 const byMonth = new Map();
-const allDays = [];
-for (const f of readdirSync(dataDir).filter((n) => /^\d{4}-\d{2}-\d{2}\.json$/.test(n)).sort()) {
-  const day = JSON.parse(readFileSync(path.join(dataDir, f), "utf8"));
-  allDays.push(day);
+for (const day of allDays) {
   const m = issueDate(day.generatedAt).slice(0, 7);
   if (!byMonth.has(m)) byMonth.set(m, []);
   byMonth.get(m).push(day);

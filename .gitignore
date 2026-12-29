@@ -4,3 +4,6 @@ dist/
 .workbuddy/
 .wbapp_*.genie
 
+
+*.miora
+generated-images/
