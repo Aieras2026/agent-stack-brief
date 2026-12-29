@@ -1,9 +1,9 @@
 {
   "brand": "Agent Stack Brief",
-  "generatedAt": "2026-12-29T01:47:24.383Z",
+  "generatedAt": "2026-12-29T02:10:58.794Z",
   "window": {
-    "since": "2026-12-28T01:47:24.383Z",
-    "until": "2026-12-29T01:47:24.383Z"
+    "since": "2026-12-28T02:10:58.794Z",
+    "until": "2026-12-29T02:10:58.794Z"
   },
   "sections": {
     "mcp": {
@@ -11,18 +11,18 @@
         {
           "name": "ac.newscience/clinical-evidence",
           "title": "NewScience clinical trial results, PubMed papers and FDA dates",
-          "description": "Trial results, PubMed and NCT links, FDA dates, delays, company cash, deals and JPM 2027 talks.",
-          "version": "1.12.0",
+          "description": "Trial results by group, PubMed citations, FDA dates, delays, company cash, deals and JPM 2027 talks.",
+          "version": "1.13.0",
           "transport": "streamable-http",
-          "publishedAt": "2026-12-28T22:59:23.36217Z"
+          "publishedAt": "2026-12-29T01:49:43.859951Z"
         },
         {
           "name": "ac.newscience/nct-to-pubmed",
           "title": "Clinical trials and PubMed papers",
-          "description": "Find papers by trial number or group PubMed IDs and DOIs by NCT number. Check results dates.",
-          "version": "1.1.0",
+          "description": "Match NCT numbers to PubMed papers or DOIs. Check trial results by group and recent citing papers.",
+          "version": "1.2.0",
           "transport": "streamable-http",
-          "publishedAt": "2026-12-28T22:59:23.162106Z"
+          "publishedAt": "2026-12-29T01:49:43.689706Z"
         },
         {
           "name": "ac.anticheat/ocean-anticheat",
@@ -114,7 +114,7 @@
         {
           "title": "FastAPI now supports MCP (powered by FastMCP)",
           "url": "https://fastapi.tiangolo.com/tutorial/mcp/",
-          "points": 197,
+          "points": 198,
           "comments": 45,
           "hnUrl": "https://news.ycombinator.com/item?id=51086720",
           "createdAt": "2026-12-28T12:43:26Z"
