@@ -1,9 +1,9 @@
 {
   "brand": "Agent Stack Brief",
-  "generatedAt": "2026-12-29T02:10:58.794Z",
+  "generatedAt": "2026-12-29T02:15:47.015Z",
   "window": {
-    "since": "2026-12-28T02:10:58.794Z",
-    "until": "2026-12-29T02:10:58.794Z"
+    "since": "2026-12-28T02:15:47.015Z",
+    "until": "2026-12-29T02:15:47.015Z"
   },
   "sections": {
     "mcp": {
@@ -37,6 +37,14 @@
     },
     "npm": {
       "items": [
+        {
+          "name": "ai",
+          "version": "7.1.22",
+          "description": "The TypeScript AI library by Vercel. Type-safe text, streaming, structured outputs, tool calling, agents, embeddings, images, audio, and…",
+          "updated": "2026-12-29T02:14:44.043Z",
+          "weekly": 47735719,
+          "url": "https://www.npmjs.com/package/ai"
+        },
         {
           "name": "@storybook/addon-mcp",
           "version": "11.1.2",
@@ -76,14 +84,6 @@
           "updated": "2026-12-28T20:20:36.449Z",
           "weekly": 1147698,
           "url": "https://www.npmjs.com/package/@posthog/mcp"
-        },
-        {
-          "name": "@lovable.dev/mcp-js",
-          "version": "3.8.0",
-          "description": "Author MCP servers for Lovable apps. Declare tools with defineTool, register them in defineMcp, and a framework adapter (TanStack or…",
-          "updated": "2026-12-28T10:57:57.242Z",
-          "weekly": 881312,
-          "url": "https://www.npmjs.com/package/@lovable.dev/mcp-js"
         }
       ],
       "warnings": []
