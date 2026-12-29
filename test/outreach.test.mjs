@@ -19,7 +19,7 @@ const cfg = {
   siteUrl: "https://aiera-2026.github.io/agent-stack-brief/",
   outreach: {
     enabled: true,
-    username: "Aieras2026",
+    username: "aiera-2026",
     tags: ["mcp", "ai", "devtools", "agents"],
     maxPerWeek: 3,
     maxPerDay: 1,
@@ -106,7 +106,7 @@ test("eligible rejects own posts, stale posts, busy threads, off-topic tags and 
   const ledger = { comments: [] };
   const reasonsFor = (over, led = ledger) => eligible(article(over), cfg, led, NOW).reasons;
 
-  assert.ok(reasonsFor({ user: { username: "aieras2026" } }).includes("own post"));
+  assert.ok(reasonsFor({ user: { username: "aiera-2026" } }).includes("own post"));
   assert.ok(reasonsFor({ published_at: iso(10 * DAY) }).some((r) => /too old/.test(r)));
   assert.ok(reasonsFor({ published_at: iso(0.2 * HOUR) }).some((r) => /too fresh/.test(r)));
   assert.ok(reasonsFor({ comments_count: 55 }).some((r) => /thread busy/.test(r)));
