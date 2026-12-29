@@ -132,7 +132,7 @@
 
 - [ ] [P0 用户] GSC 验证 token（5 分钟）→ AI 写入 `config.verification.google` 并部署
 - [ ] [P0 用户] GoatCounter 站点代码（5 分钟）→ AI 加统计脚本并自行读数
-- [ ] [P1 用户] Bing 从 GSC 导入；Pocketsflow 实名 + 国内银行卡（提现前）；新店铺后台把展示模式切到品牌（branded）/关闭显示姓名，前台顶栏即由真名「乾 邢」变为 `Agent Stack Brief`（旧 P1「店铺名」已随新业务解决：名 `Agent Stack Brief`）
+- [ ] [P1 用户] Bing 从 GSC 导入；Pocketsflow 实名 + 国内银行卡（提现前）；**店铺前台去真名**：后台「公开创作者主页 → 显示」下拉，从「我的姓名和业务名称」改为只显示业务名称（对应 API 字段 `publicStorefrontMode` 由 `personal` 改为 `branded`；`/users/update` 已实测不接受该字段，只能在后台点），保存后前台顶栏与 CreatorChip 即显示 `Agent Stack Brief`。可选：客服邮箱现为 `soall@163.com`（买家可见），换成中性邮箱更利于海外信任
 - [ ] 闸门与停损（AI 自行执行，见上「自治权与停损」/ SPEC §5）：第 14 天 2027-01-11 02:30 UTC、第 30 天 2027-01-27 02:30 UTC（收缩期）、硬截止 2027-02-26 02:30 UTC（零首单即废止）
 - [x] 按上面「取舍决定」执行：SEO 日归档 + sitemap/robots；dev.to 停自动全文周更改选题文；kit 文案去独家化（2026-12-28 完成，见下）
 
