@@ -1,9 +1,9 @@
 {
   "brand": "Agent Stack Brief",
-  "generatedAt": "2026-12-29T04:32:57.114Z",
+  "generatedAt": "2026-12-29T04:39:26.035Z",
   "window": {
-    "since": "2026-12-28T04:32:57.114Z",
-    "until": "2026-12-29T04:32:57.114Z"
+    "since": "2026-12-28T04:39:26.035Z",
+    "until": "2026-12-29T04:39:26.035Z"
   },
   "sections": {
     "mcp": {
@@ -143,14 +143,6 @@
           "reactions": 21,
           "comments": 5,
           "publishedAt": "2026-12-28T15:00:00Z"
-        },
-        {
-          "title": "Claude Haiku Paid My Test Refund Twice After One MCP Error",
-          "url": "https://dev.to/vladimir_beskorovainyi/claude-haiku-paid-my-test-refund-twice-after-one-mcp-error-4hi9",
-          "author": "Vladimir Beskorovainyi",
-          "reactions": 2,
-          "comments": 6,
-          "publishedAt": "2026-12-28T04:38:46Z"
         }
       ],
       "warnings": []
