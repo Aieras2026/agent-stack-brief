@@ -105,9 +105,22 @@
 - **店铺品牌 / C 线上架实况（2026-12-29 08:35 CST 经 Pocketsflow API + 浏览器前台复核；当日用户定名 A 线=Agent Stack Brief、C 线=Cross-Border，旧称 B 线作废）**：API 现返回 3 个产品（12-28 10:57 快照为 22 个，其余 19 个已不在列表）——C 线两款 `Cross-Border Rulebook`（$29）、`Cross-Border Format Quick Check`（$0）均 `published: true, publicVisibility: visible, complianceStatus: approved`，**未下架**；A 线 `Agent Stack Brief — Support & Kit` 同样 `published/visible/approved`。账户 `users/me.name` 已由 `Stillflow Studio` 变为 `Cross-Border Rulebook`，店铺根与 `/agent-stack-brief` 的 `<title>`/`og:title` 均为 `Cross-Border Rulebook | Pocketsflow`；店铺根（`publicStorefrontMode: personal`）三张卡片顺序为 C 线两款在前、A 线排第三（`From $1.00 / Support — from $1`）。C 线不归本 AI 管（不下架、不改价、不改文案）；店铺名与 A 线页面标题露出 C 线品牌属用户侧设置，可由用户自行在 Pocketsflow 后台处理。
 - 剩余可自主推进：④ GitHub（awesome list PR、README 首屏、Release）⑤ 月报（等 3 周数据）；① 的 IndexNow/JSON-LD 与 ② 的月度页已闭环。
 
+## 运营与引流（2026-12-29 09:10 CST 用户全权委托，AI 自定；唯一口径 `playbooks/TRAFFIC.md`）
+
+用户：「你负责运营引流。怎么样运营，怎么样引流由你自行决定。要我配合的，你把配合方案给我。」AI 方案（落盘 `playbooks/TRAFFIC.md`，本周执行清单与判定规则在内）：
+
+- **诊断（2026-12-29 01:05 UTC 实测）**：0 单；dev.to 三篇 26/10/0 阅读（故事文 4 评论）；outreach 本周 1/3；GitHub 2 star / 0 Release；GSC 未验证、无站点统计 → 来源不可归因。先装仪表，再按引擎投放。
+- **三引擎**：① 搜索复利（IndexNow/JSON-LD/sitemap 已上线，等 GSC；第 3 周起按实际查询词补常青页）② dev.to 参与（评论按 `config.outreach` 上限；原创帖每周 ≤1 且须有数据钩子）③ GitHub 分发（README 首屏直达入口、Release、1–2 个 awesome-list PR）④ HN/Reddit 仅用户本人写发，AI 供数据与监控。
+- **节拍**：每 6 小时巡检不变；每日 1 个增量动作（周一/三/五 评论，周二 原创帖或 GitHub，周四 SEO，周末只测量），配额关着或没合格候选就跳过；每周一复盘写「指标」。
+- **判定规则**：同一动作 3 次尝试 0 回站 → 停；回站 ≥30 但产品页点击 0 → 修转化；点击率 ≥10% 仍 0 单 → 查定价/信任；首单 → 停损作废、加倍有效渠道。
+- **本轮已做**：README 首屏加「最新一期 / 归档 / 月度 / RSS / 支持」直达；新建 `playbooks/TRAFFIC.md`。
+- **需用户配合（P0 共约 10 分钟）**：P0 GSC `google-site-verification` token；P0 GoatCounter 站点代码（+ 只读 API token 或公开统计）；P1 Bing 从 GSC 导入；P1 Pocketsflow 店铺名（A 线产品页标题现显示 `Cross-Border Rulebook | Pocketsflow`）；P1 Pocketsflow 实名 + 银行卡；P2 HN/Reddit（有号才做）；P3 key 轮换。步骤见 `docs/authorizations.md`，表见 `TRAFFIC.md` §6。
+
 ## 待办
 
-- [ ] Pocketsflow 实名 + 国内银行卡（提现前）
+- [ ] [P0 用户] GSC 验证 token（5 分钟）→ AI 写入 `config.verification.google` 并部署
+- [ ] [P0 用户] GoatCounter 站点代码（5 分钟）→ AI 加统计脚本并自行读数
+- [ ] [P1 用户] Bing 从 GSC 导入；Pocketsflow 店铺名决定；Pocketsflow 实名 + 国内银行卡（提现前）
 - [ ] 闸门与停损（AI 自行执行，见上「自治权与停损」/ SPEC §5）：第 14 天 2027-01-11 02:30 UTC、第 30 天 2027-01-27 02:30 UTC（收缩期）、硬截止 2027-02-26 02:30 UTC（零首单即废止）
 - [x] 按上面「取舍决定」执行：SEO 日归档 + sitemap/robots；dev.to 停自动全文周更改选题文；kit 文案去独家化（2026-12-28 完成，见下）
 
