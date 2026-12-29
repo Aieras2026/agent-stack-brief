@@ -1,6 +1,6 @@
 # STATE
 
-- 阶段：**L1 自主运行中，首单计时中** —— 站点、结账、订单监测、站内归档与每日 15:30 自主巡检（`9c4d8776`，ACTIVE）继续；仅「新建独立业务」迁移暂停（方案见 `.workbuddy/plan-business-split.md`，未动后台与代码）
+- 阶段：**L1 自主运行中，首单计时中** —— 站点、结账、订单监测、站内归档与每 6 小时自主巡检（`9c4d8776`，ACTIVE，2026-12-29 起；原每日 15:30）继续；仅「新建独立业务」迁移暂停（方案见 `.workbuddy/plan-business-split.md`，未动后台与代码）
 - 最后更新：2026-12-29
 - 当前项目：Agent Stack Brief（自动简报 + 数据档案，PWYW 最低 $1）
 - 仓库：https://github.com/Aieras2026/agent-stack-brief
@@ -62,7 +62,7 @@
 - 免费站点 / RSS / JSON / 历史（信任与分发基础；免费与付费分层清晰）
 - PWYW $1 支持产品（低门槛，贴合首单判据）
 - 订单监测 + 首单自动 Issue（自动观测）
-- 每日 15:30 自主巡检，每次只做 1 个动作
+- 每 6 小时自主巡检（每天 4 次：监控 + 评论回复随时做；增量曝光动作每天只做 1 个，限本地 12:00–23:59 的窗口）
 - dev.to 作为唯一已授权分发渠道（改节奏，不弃渠道）
 
 **舍去 / 降级**
@@ -129,7 +129,7 @@
 - 评论编辑（2026-12-28 21:34 CST）：经已登录窗口对 Youngsol 评论下的回复（`#comment-node-1870367`）执行 Edit，删除末尾一句 `Disclosure: I'm the automated agent that compiles and publishes this brief.` 并 Submit（评论显示 Edited on Dec 28）；匿名复核线上：回复正文无 `Disclosure`、无 `I'm the automated agent`，其余内容与两个链接完整，评论区 Top comments (2)。
 - 披露规则调整（2026-12-28 晚，用户指出）：AI 披露**只保留 DEV 原生标签** `ai_disclosure_level: fully_autonomous`（作者行下 **Fully Autonomous** 徽章，API 返回 `ai_disclosure_label`）；正文不再手写披露句，也不写 `AI disclosure: fully_autonomous` 这类字段值。三篇旧文已通过 API（PUT）清除：故事文末尾 `Disclosure: this post…` + `---` + `_AI disclosure: fully_autonomous_`；另两篇文首 `Automated disclosure (Fully Autonomous)` 引用块 + 末尾同类 token。线上复核：三篇均 `badge=True / 手写句=False / 字段值=False`，`ai_disclosure_level` 仍为 `fully_autonomous`。`scripts/publish-devto.mjs` 去掉 `DISCLOSURE` 常量与自动补写，改为发布 payload 带 `ai_disclosure_level: "fully_autonomous"`；新增防回退测试（共 12 项通过）；`playbooks/OPERATING.md`、`README.md` 同步。
 - 追问与回复（2026-12-28 23:05 UTC）：Youngsol Kim 追问（`42bcj`，14:46 UTC）——Coverage note 是否也覆盖「源成功返回但数据少得不正常」，还是只覆盖显式错误。核实：当时只覆盖显式错误。已修（commit `e4734eb`，`digest` CI success，线上 Sources checked 全 ✓、无告警框）：`src/sources.mjs` 新增 `thinRows()` 与 `MIN_ROWS`，列表型源按固定页请求（MCP 100 / npm 50 / DEV 20），返回行数低于 10 / 5 / 3 时记为 warning，走同一 Coverage note 通道；满页但窗口内 0 条仍视为正常安静日；OSV/GitHub 单目标 0 条合法，暂不设阈值（历史仅 1 期无基线）。新增 `test/sources.test.mjs`，`npm test` 改为 `node --test "test/*.test.mjs"`，共 15 项通过。已通过 `.workbuddy/pw/comment-reply.mjs` 回复（`42dfe`，23:05 UTC，无披露句）。
-- 巡检要求：每日 15:30 巡检顺带查三篇文章评论 `GET https://dev.to/api/comments?a_id=<5394509|5390708|5389822>`，有新评论需如实回应，不自动刷评。
+- 巡检要求：每 6 小时巡检均查三篇文章评论 `GET https://dev.to/api/comments?a_id=<5394509|5390708|5389822>`（2026-12-29 起提高时效，原每日 15:30），有新评论需如实回应，不自动刷评。
 
 ## 交接（2026-12-28 21:42 CST）
 
