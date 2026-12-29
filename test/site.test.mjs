@@ -45,3 +45,17 @@ test("every archived issue is re-rendered with the current canonical base and na
     assert.ok(md.includes(`_Free JSON, archive, signals and RSS: ${base}/_`), `${d} markdown footer`);
   }
 });
+
+test("analytics is served first-party: vendored script present and referenced by every page", () => {
+  const code = cfg.analytics?.goatcounter;
+  assert.ok(code, "config.analytics.goatcounter is set");
+  const vendored = readFileSync(path.join(out, "goatcounter.js"), "utf8");
+  assert.ok(vendored.includes("data-goatcounter"), "vendored count.js is intact");
+  const pages = artifacts.filter((p) => p.endsWith(".html"));
+  for (const p of pages) {
+    const html = readFileSync(p, "utf8");
+    assert.ok(html.includes(`data-goatcounter="https://${code}.goatcounter.com/count"`), `${rel(p)} has counter endpoint`);
+    assert.ok(html.includes(`src="${base}/goatcounter.js"`), `${rel(p)} loads first-party script`);
+    assert.ok(!html.includes("gc.zgo.at"), `${rel(p)} does not depend on the blocked CDN`);
+  }
+});

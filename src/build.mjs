@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, mkdirSync, copyFileSync, readdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync, readdirSync, existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { collectAll } from "./sources.mjs";
@@ -82,6 +82,10 @@ if (cfg.indexNowKey) writeFileSync(path.join(out, `${cfg.indexNowKey}.txt`), cfg
 const assetsDir = path.join(root, "assets");
 for (const cover of readdirSync(assetsDir).filter((f) => /^cover.*\.(jpe?g|png)$/i.test(f))) {
   copyFileSync(path.join(assetsDir, cover), path.join(out, cover));
+}
+// First-party copy of the GoatCounter script (upstream CDN unreachable from some networks).
+if (existsSync(path.join(assetsDir, "goatcounter.js"))) {
+  copyFileSync(path.join(assetsDir, "goatcounter.js"), path.join(out, "goatcounter.js"));
 }
 
 const c = counts(digest);

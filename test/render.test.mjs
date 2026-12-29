@@ -272,7 +272,7 @@ test("issue pages, archive index and monthly pages link to signals in the nav", 
 
 test("analytics tag ships on every page type only when a valid GoatCounter code is configured", () => {
   const withGc = { ...cfgWithBuy, analytics: { goatcounter: "demo-code" } };
-  const tag = '<script data-goatcounter="https://demo-code.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>';
+  const tag = '<script data-goatcounter="https://demo-code.goatcounter.com/count" async src="https://airea2026.github.io/agent-stack-brief/goatcounter.js"></script>';
   assert.ok(toHtml(digest, withGc).includes(tag), "issue page");
   assert.ok(toArchiveIndex([{ date: "2026-12-28", total: 6, bySection: { mcp: 1 } }], withGc).includes(tag), "archive index");
   assert.ok(toSignals(signalsRollup([digest]), withGc).includes(tag), "signals page");

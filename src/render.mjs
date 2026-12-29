@@ -10,11 +10,13 @@ export const issueDate = (isoOrMs) => new Date(isoOrMs).toISOString().slice(0, 1
 export const hasBuyLink = (cfg) => Boolean(cfg.buyUrl) && !/YOUR-|REPLACE_ME/.test(cfg.buyUrl);
 
 // Privacy-friendly, cookie-less page counting (GoatCounter). Driven by config.analytics.goatcounter;
+// the script itself is vendored at assets/goatcounter.js and served first-party, because the upstream
+// gc.zgo.at CDN is unreachable from some networks while the count endpoint remains reachable.
 // an invalid or missing code emits nothing, so no broken or third-party-unexpected script ships.
 export const analyticsTag = (cfg) => {
   const code = String(cfg.analytics?.goatcounter || "").trim();
   if (!/^[a-z0-9][a-z0-9-]*$/.test(code)) return "";
-  return `<script data-goatcounter="https://${code}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>`;
+  return `<script data-goatcounter="https://${code}.goatcounter.com/count" async src="${esc(siteBase(cfg))}/goatcounter.js"></script>`;
 };
 
 export const siteBase = (cfg) => String(cfg.siteUrl || "").replace(/\/+$/, "");
