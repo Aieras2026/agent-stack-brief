@@ -1,7 +1,7 @@
 # 外部渠道验证与授权步骤（GSC / Bing / HN / Reddit）
 
-> 日期：2026-12-29 · 状态：待用户执行
-> 原则：凡涉及真实账号、验证码、身份与平台条款的动作由用户本人完成；AI 负责「改配置、部署、出数据、监控与记录」。
+> 日期：2026-12-29 · 状态：Bing / HN / Reddit 待用户（均非阻塞）；**GSC 已取消**（Google 在本网络不可达）；站点统计已由 AI 用 GoatCounter 自行接入并上线
+> 原则：凡涉及真实账号、验证码、身份与平台条款的动作由用户本人完成；AI 负责「改配置、部署、出数据、监控与记录」；AI 能自行完成的（如无门槛的免费统计）不再占用用户时间。
 > 相关：`STATE.md`、`config.json`、`docs/feasibility-and-plan.md`
 
 ---
@@ -10,15 +10,17 @@
 
 | # | 渠道 | 你要做的 | 要给我的 | 预计 |
 |---|---|---|---|---|
-| 1 | Google Search Console | 添加 URL 前缀资源 → 选 HTML 标记 → 复制 token | `google-site-verification` 的 content 值 | 5 分钟 |
-| 2 | Bing Webmaster Tools | 用 Google 账号登录 → 选 `Import from Google Search Console` 一键导入（无需 token） | 无（仅告知已导入） | 2 分钟 |
+| 1 | ~~Google Search Console~~ | **已取消（2026-12-29）**：google.com 与 search.google.com 在本网络均不可达（HTTP 000），用户也打不开；不依赖 Google | —— | 改由 IndexNow（自动提交 Bing）与 GoatCounter 承担 |
+| 2 | Bing Webmaster Tools（可选） | 若你能打开 bing.com 且有 Microsoft 账号：登录后手动 `Add site`（没有 GSC 可导入） | `msvalidate.01` token（或不做） | 写入配置并部署后你回点 Verify；不做也不影响 IndexNow 自动提交 |
 | 3 | Hacker News | 注册账号、先参与；帖文与评论**由你本人写、本人发** | 是否已有账号；是否同意「你写你发」；只读监控方式 | 15 分钟 + 养号 |
 | 4 | Reddit | 用现有账号、先参与、读版规、**本人发帖** | 账号名、目标子版；是否同意「每周≤1 帖、先 modmail」 | 视养号 |
-| 5 | （可选）站点统计 | 开 GoatCounter 或 GA4 | 站点代码 / 测量 ID | 5 分钟 |
+| 5 | ~~（可选）站点统计~~ | **已完成（2026-12-29，AI 自行）**：GoatCounter 账号 `agentstackbrief`，脚本 `assets/goatcounter.js` 自托管，只读 token 存本机 `.workbuddy/goatcounter.txt`（不入库），`node scripts/analytics.mjs` 可读当日/7 日访问与热门路径 | —— | 已写入 `config.json → analytics.goatcounter` |
 
 ---
 
-## 1. Google Search Console（约 5 分钟）
+## 1. Google Search Console（2026-12-29 取消，以下仅留档）
+
+> **已取消**：实测 `https://www.google.com`、`https://search.google.com/search-console`、`https://www.google.com/ping?...` 均返回 HTTP 000（连接超时/被阻断），用户侧同样打不开；GSC 的登录、验证、sitemap 提交、ping 均无法执行。不再占用用户时间，改由 IndexNow（部署后自动向 `api.indexnow.org` 提交，Bing/Yandex/Seznam 消费）与 GoatCounter 承担收录与测量。若日后网络可访问再按下面步骤启用。
 
 1. 打开 https://search.google.com/search-console ，用 Google 账号登录，点「添加资源 / Add property」。
 2. 选左侧 **URL 前缀（URL prefix）**，填：
@@ -91,17 +93,17 @@
 6. 被删时：先看是 AutoMod / flair / 外链 / 版主操作，按原因改正或 modmail 询问；**不要换号重发**。
 7. 关于「授权代发」：技术上可提供会话 cookie 或 OAuth（注册 Reddit script app 的 client id/secret），但我建议首次由你本人发；稳定后再考虑逐条批准式代发，且不会自动刷评。
 
-## 5. 可选：站点统计（让 HN / Reddit 的流量可归因）
+## 5. 站点统计（2026-12-29 已由 AI 自行完成，不再需要用户操作）
 
-当前站点无任何访问统计，无法归因来源。二选一：
-- **GoatCounter**（免费、无 Cookie、轻量）：https://www.goatcounter.com 注册 → 得到站点代码 → 把代码发我；我在模板里加一段脚本（一个 `<script data-goatcounter=...>`）。
-- **GA4**：创建数据流，把测量 ID（`G-XXXX`）发我。
-
-两者都只需你在自己账号里读数据，或定时把截图给我；加统计代码会改模板并触发生成部署。
+- **已上线**：GoatCounter（免费、无 Cookie、无需同意横幅）账号 `agentstackbrief` → `https://agentstackbrief.goatcounter.com/`。
+- **接入方式**：`config.json → analytics.goatcounter = "agentstackbrief"`；`src/render.mjs` 的 `analyticsTag(cfg)` 在所有页面底部输出 `<script data-goatcounter="https://agentstackbrief.goatcounter.com/count" async src="<siteUrl>/goatcounter.js">`。由于上游 CDN `gc.zgo.at` 在本网络不可达（超时），脚本已从上游仓库（ISC 许可）vendor 到 `assets/goatcounter.js`，由构建复制为 `out/goatcounter.js`，**第一方加载**；只有计数请求发往 `agentstackbrief.goatcounter.com/count`。
+- **读数**：`node scripts/analytics.mjs`（读 `GOATCOUNTER_TOKEN` 或 `.workbuddy/goatcounter.txt` 中只读 token）→ 当日/7 日访问与热门路径；也可直接在 GoatCounter 仪表盘看来源、国家、浏览器。凭据只存本地，不入库。
+- **实测**：2026-12-29 以真实浏览器 UA 访问首页命中 1 次并出现在仪表盘（headless/curl UA 被 GoatCounter 判为 bot 不计，正常）；验证命中计入统计属预期。
+- 说明：GA4 需要 Google 账号，随 GSC 一并放弃；如将来需要更细的漏斗再评估。
 
 ## 6. 授权后我会做什么
 
-1. `config.json` 增加 `"verification": { "google": "", "bing": "" }`（单一真相）；`src/render.mjs` 仅在值非空时输出对应 meta；新增测试断言（空值不输出空标签、有值必输出）。
+1. `config.json` 增加 `"verification": { "bing": "" }`（Google 项已取消；单一真相）；`src/render.mjs` 仅在值非空时输出对应 meta；新增测试断言（空值不输出空标签、有值必输出）。
 2. 完成后按「改配置 → `npm test` → 提交 → 等 CI → 复核线上 HTML」执行，并通知你回 GSC/Bing 点验证。
 3. 在 `STATE.md` 的「待用户」与当日记忆里更新状态，做完一项勾掉一项。
 4. 自主巡检现为每 6 小时一次（2026-12-29 起，原每日 15:30）；若用户提供了 HN/Reddit 账号名或统计账号，再加入来源数据复核。

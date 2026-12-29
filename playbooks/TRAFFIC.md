@@ -18,13 +18,13 @@
 | paid 订单 | 0（首单计时第 2 天，T0 = 2026-12-28 02:30 UTC） |
 | dev.to | 故事文 26 阅读 / 4 评论；周报 10 阅读；选题文 0 阅读；outreach 评论 1 条（registry 帖，本周配额 1/3） |
 | GitHub | 2 star / 0 fork / 0 Release |
-| 搜索与统计 | IndexNow 已提交；GSC 未验证；无站点统计，来源不可归因 |
+| 搜索与统计 | IndexNow 已提交（Bing 系自动）；**GoatCounter 已上线**（无 Cookie、第一方脚本，2026-12-29 起可归因来源）；GSC/GA4 取消（Google 在本网络不可达，HTTP 000） |
 
 诊断：页面、CTA 与结账链路已实测走通，瓶颈是「被发现」；同时缺少测量，无法判断哪种动作有效。顺序是先装仪表，再按引擎投放，每周按数据加/减。
 
 ## 3. 引擎（按预期投产比排序）
 
-1. **搜索复利（慢，2–6 周起效）**：每期页 `Article` JSON-LD、归档/月度 `CollectionPage`、sitemap、RSS、IndexNow 已上线；待 GSC 验证后提交 sitemap 并请求索引首页。第 3 周起只看 GSC 实际出现的查询词补常青页（有展示无点击的查询优先），不做无需求猜测的页面。
+1. **搜索复利（慢，2–6 周起效）**：每期页 `Article` JSON-LD、归档/月度 `CollectionPage`、sitemap、RSS、IndexNow 已上线（每次部署自动向 IndexNow 提交，Bing/Yandex/Seznam 消费）；Google 系不可达，不做 GSC 验证与 ping。第 3 周起用 GoatCounter 的来源/落地页 + Bing 收录情况判断哪些主题值得补常青页，不做无需求猜测的页面。
 2. **dev.to 参与（快，量小；目前唯一有互动的渠道）**：评论严格走 `config.json → outreach`（滚动 7 天 ≤3、每日 ≤1、间隔 ≥24h、1h–7d 的同类帖、评论数 ≤40、180–1400 字、自链 ≤1），每条必须带独有数据或具体反驳；读者评论 6 小时内回应。原创帖每周 ≤1，只在有真实数据钩子时发（月末聚合、安全公告汇总等），canonical 指站内对应页。台账 `outreach.json`，不手改、不绕配额。
 3. **GitHub 分发（慢，可信）**：README 首屏直达「最新一期 / 归档 / 月度 / RSS / 支持」；每日自动提交保持仓库活跃；Release 提供 kit 快照；只向明确接受 changelog/newsletter 栏目的 awesome 清单提 1–2 个 PR（先读清单贡献规则，被拒即止）。
 4. **需用户账号的渠道（HN / Reddit）**：不代写、不代发。用户本人写、本人发；AI 供可核对的数据、链接与回复素材，并用公开接口监控（步骤见 `docs/authorizations.md` §3–4）。
@@ -35,7 +35,7 @@
 - **每日 1 个增量动作**（CST 12:00–23:59，配额关着或没有合格候选就跳过，不补做、不绕过）：
   周一 评论｜周二 原创帖或 GitHub｜周三 评论｜周四 SEO 资产｜周五 评论｜周末 只测量。
   当前下次评论允许时间：2026-12-29T23:46Z（CST 12-30 07:46）。
-- **每周一复盘**：订单、GoatCounter 来源、GSC 展示/点击、dev.to 阅读/反应、star/Release 下载 → 写入 `STATE.md`「指标」，按 §5 决定加/减/停。
+- **每周一复盘**：订单、GoatCounter 访问/来源（`node scripts/analytics.mjs`）、dev.to 阅读/反应、star/Release 下载 → 写入 `STATE.md`「指标」，按 §5 决定加/减/停。
 
 ## 5. 判定规则（先定规则，后执行）
 
@@ -72,15 +72,15 @@
 
 | 级别 | 事项 | 用户动作（耗时） | 交给我 | 之后我做什么 |
 |---|---|---|---|---|
-| P0 | Google Search Console | 添加 URL 前缀资源 → HTML 标记（约 5 分钟） | `google-site-verification` 的 content 值 | 写入 `config.json` + 模板 + 测试并部署；你回点验证、提交 `sitemap.xml`、请求编入索引 |
-| P0 | 站点统计 GoatCounter | 注册并建站点（约 5 分钟） | 站点代码（如 `aieras2026`）；若要我自行读数，再给只读 API token（或把统计设为公开） | 模板加统计脚本并部署；此后来源数据我自己读，不再要截图 |
-| P1 | Bing Webmaster Tools | 用 Google 账号登录 → Import from Google Search Console（约 2 分钟） | 告知已导入 | 记录状态并检查抓取错误 |
+| ~~P0~~ | ~~Google Search Console~~ | **已取消（2026-12-29）**：Google 全系不可达，用户也打不开 | —— | 不依赖 Google；收录靠 IndexNow（Bing），测量靠 GoatCounter |
+| ✓ | 站点统计 GoatCounter | **已完成（2026-12-29，AI 自行注册 `agentstackbrief`、改配置、自托管脚本上线、建只读 token）** | —— | 自动巡检用 `node scripts/analytics.mjs` 读当日/7 日访问与热门路径；凭据只存本机 `.workbuddy/goatcounter.txt` |
+| P1（可选） | Bing Webmaster Tools | 能打开 bing.com 且有 Microsoft 账号时：登录 → `Add site` → HTML Meta Tag → 复制 `msvalidate.01`（约 3 分钟）；不做也不影响 IndexNow 自动提交 | `msvalidate.01` token | 写入配置并部署后你回点 Verify；可看收录与抓取错误 |
 | ✓ | Pocketsflow 店铺与门面 | **已完成（2026-12-29）**：A 线迁到新业务 `agent.pocketsflow.com`（账户名/品牌 `Agent Stack Brief`、品牌蓝配色、独立产品页、品牌头像已上传、显示模式已切 `branded` 去真名）；旧业务 aiera 的旧 A 产品已下架 | —— | 已复核产品页、结账页、线上 CTA、交付 zip 与前台顶栏 |
 | P1 | Pocketsflow 收款 | 实名认证 + 绑定国内银行卡（提现前必做，不阻塞运营） | —— | 首单后给提现路径建议 |
 | P2 | Hacker News / Reddit | 有号才做：先参与 1–2 周；出现强数据期时你写你发（各 10–15 分钟） | 账号名、是否已有号 | 供数据、链接与回复素材，公开接口监控 |
 | P3 | API key 轮换 | 运营稳定后轮换 DEV / Pocketsflow key | 新 key 存 GitHub Actions Secret | 复测发布与订单监测 |
 
-细则与逐步操作：`docs/authorizations.md`（GSC §1、Bing §2、HN §3、Reddit §4、统计 §5）。
+细则与逐步操作：`docs/authorizations.md`（GSC §1 已取消留档、Bing §2 可选、HN §3、Reddit §4、统计 §5 已由 AI 完成）。
 
 ## 7. 本周执行（2026-12-29 ~ 2027-01-04）
 

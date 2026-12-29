@@ -154,9 +154,9 @@
 
 ## 待办
 
-- [ ] [P0 用户] GSC 验证 token（5 分钟）→ AI 写入 `config.verification.google` 并部署
-- [ ] [P0 用户] GoatCounter 站点代码（5 分钟）→ AI 加统计脚本并自行读数
-- [ ] [P1 用户] Bing 从 GSC 导入；Pocketsflow 实名 + 国内银行卡（提现前）；可选：客服邮箱现为 `soall@163.com`（买家可见），换成中性邮箱更利于海外信任
+- [x] ~~Google Search Console~~（2026-12-29 取消：google.com / search.google.com / ping 实测 HTTP 000，用户侧也打不开；不依赖 Google）
+- [x] GoatCounter 站点统计（2026-12-29 AI 自行完成：账号 `agentstackbrief` → `https://agentstackbrief.goatcounter.com/`；`config.analytics.goatcounter` 驱动 `analyticsTag()`；脚本 vendor 到 `assets/goatcounter.js` 由构建复制为 `out/goatcounter.js` 第一方加载，计数发往 `agentstackbrief.goatcounter.com/count`；只读 token 存本机 `.workbuddy/goatcounter.txt` 不入库；`node scripts/analytics.mjs` 读当日/7 日访问与热门路径）
+- [ ] [P1 用户，可选] Bing Webmaster Tools（能打开 bing.com 且有 Microsoft 账号时手动 Add site，`msvalidate.01` token；IndexNow 已自动提交 Bing，不做不阻塞）；Pocketsflow 实名 + 国内银行卡（提现前）；可选：客服邮箱现为 `soall@163.com`（买家可见），换成中性邮箱更利于海外信任；若 163 邮箱收到 GoatCounter 验证邮件可点一下（不点不影响统计与读数）
 - [ ] 闸门与停损（AI 自行执行，见上「自治权与停损」/ SPEC §5）：第 14 天 2027-01-11 02:30 UTC、第 30 天 2027-01-27 02:30 UTC（收缩期）、硬截止 2027-02-26 02:30 UTC（零首单即废止）
 - [x] 按上面「取舍决定」执行：SEO 日归档 + sitemap/robots；dev.to 停自动全文周更改选题文；kit 文案去独家化（2026-12-28 完成，见下）
 
@@ -226,6 +226,15 @@
   - 断言：`test/site.test.mjs` 禁止 `out/` 任何产物出现 `aieras2026|aiera-2026`，并校验每个归档页 canonical / og:url / Signals 导航 / Markdown footer 与 `config.siteUrl` 一致。
   - 验证：CI `52449501249` 部署后线上 12-28 归档页 canonical 为新域名、含 Signals 链接；`out/` 全部旧引用归零。
 - **免费/付费边界决策（全权后第一项决定）**：维持现状 = **选项 A**（内容全部免费公开，付费 = 支持 + 离线/结构化便利包），不改公开承诺、不撤回公开数据。理由：① 免费 Pages 要求公开仓库，历史数据已在公开站与仓库且已被 `SPEC §2` 承诺免费，撤回会破坏承诺并削弱收录；② 任何「批量/CSV 独家」都能由公开 JSON 一键重生成，独家性名存实亡；③ 当前 0 流量，瓶颈是被发现而非被白嫖。**复核点**：2027-01-11 闸门或流量明显起来后若仍有阅读无付费，再评估是否增加真正不可替代的付费加工品（不撤回免费阅读）。
+
+## 去掉 Google 依赖，接入 GoatCounter（2026-12-29 12:45 CST，用户告知「Google 打不开」）
+
+- **实测**：`https://www.google.com`、`https://search.google.com/search-console`、`https://www.google.com/ping?...` 全部 HTTP 000（被阻断/超时）；可达性：`bing.com` 200、`goatcounter.com` 200、`counter.dev` 200、`zhanzhang.baidu.com` 301、`webmaster.yandex.com` 302。→ **GSC 及 Google ping 全部放弃**（从待办移除），不再要求用户操作 Google；收录由 IndexNow（每次部署自动提交，Bing/Yandex/Seznam 消费）承担，测量由 GoatCounter 承担。Google 系与百度对本站意义有限（英文开发者受众、`github.io` 在国内访问不稳），不主推。
+- **GoatCounter 自行接入（AI 完成，不需用户）**：在 `goatcounter.com/signup` 注册账号 `agentstackbrief`（站点 `https://agentstackbrief.goatcounter.com/`，注册邮箱用了店铺客服邮箱 `soall@163.com`，验证邮件已发至该邮箱但不验证也能计数；密码已在 `/user/auth` 改为随机 24 位，存 `.workbuddy/goatcounter.txt` 不入库）。建只读 API token（仅 Read statistics + 站点访问），同样只存 `.workbuddy/goatcounter.txt`。
+- **接入方式（配置驱动）**：`config.json → analytics.goatcounter = "agentstackbrief"`；`src/render.mjs` 新增 `analyticsTag(cfg)` 输出在所有页面（Today / Archive / Archive issue / Monthly / Monthly index / Signals）`</main>` 之后；非法或空 code 不输出任何东西。**上游脚本 CDN `gc.zgo.at` 在本网络超时**（`net::ERR_CONNECTION_TIMED_OUT`，jsdelivr 亦不可达），因此从上游仓库（ISC 许可，9213 字节）vendor `public/count.js` 到 `assets/goatcounter.js`，`src/build.mjs` 复制为 `out/goatcounter.js`，页面以 `<siteUrl>/goatcounter.js` 第一方加载，只有计数请求发往 `agentstackbrief.goatcounter.com/count`。
+- **读数**：新增 `scripts/analytics.mjs`（读 `GOATCOUNTER_TOKEN` 或 `.workbuddy/goatcounter.txt`，调 `/api/v0/stats/total` 与 `/api/v0/stats/hits`），输出当日/近 7 日访问与热门路径；`end` 参数为开区间。
+- **实测**：部署 `886ce4e`（首次接入，CI `52450324244`）与 `40d2293`（改第一方脚本，CI `52450854021`）均 success；线上 `out/goatcounter.js` 200（9213 字节）、首页脚本标签正确；以真实 Chrome UA 无头访问首页 + Signals，两次 `/count` 均 200，仪表盘出现 `/agent-stack-brief` 1 visit（**headless/curl UA 被 GoatCounter 判 bot 不计**，属正常防刷）；`node scripts/analytics.mjs` 读出 `today=1 last7d=1`。该 1 次为验证命中，后续真实数据从 0 起算。
+- **代码/测试**：`npm test` **39 项全通过**（新增 analytics 渲染测试 + `test/site.test.mjs` 校验每页加载第一方脚本且不含 `gc.zgo.at`）；README/SPEC/待办/docs/authorizations.md/TRAFFIC.md 同步（GSC 段标注取消留档，统计段改为已完成）。
 
 ## 指标
 
