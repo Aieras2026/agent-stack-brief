@@ -45,23 +45,28 @@
 - 首单出现 → 停损作废；复盘来源，把有效渠道加倍。
 - 闸门沿用 `STATE.md`：D14（2027-01-11）改标题/标签；D30（2027-01-27）零单且无结账访问进收缩期；硬截止 2027-02-26 02:30 UTC。
 
-### 5.1 产品线：单 SKU 决策（2026-12-29，用户问「仅一个产品是不是太单一」）
+### 5.1 产品线：三 SKU 价格阶梯（2026-12-29 10:05 CST 用户两次指出店铺「太单一」后修订；原「首单前不扩品」决策作废）
 
-- 现状：新业务下仅 1 个 SKU（`6b330eb67c1bf84834553233`，PWYW 最低 $1，交付 generator kit zip）；paid 订单 0，三篇 dev.to 合计阅读约 36。
-- 决策：**首单前不扩品**。瓶颈是「被发现 + 转化」，不是货架宽度；PWYW 本身价格带已是 $1–任意。多一个 SKU 要新增页面/交付/文案/文章，并挤占每日 1 个增量动作，收益未验证前只增加维护面。
-- 复评触发（满足任一才评估第二 SKU，不提前建页、不提前承诺）：
-  1. 出现首单，且有 ≥2 位读者明确问同一类「还有没有更多」需求；
-  2. 回站访问 ≥30 且产品页点击率 ≥10% 仍 0 单 → 先改定价/信任/描述，不加品；
-  3. 自然流量稳定 ≥50 访问/周且已有 ≥1 单。
-- 候选（仅记录）：`Archive & Data Pack`（往期聚合 JSON/CSV 一次性包）、`Pro`（每周摘要 + 原始数据）。实际创建前先回到讨论。
+- 触发：用户截图店铺页只有 1 张卡片、右侧与下方大片空白 → 优化方向不是换模板，而是把 SKU 补到 3 个，桌面 3 列网格（1040px → 3×336px）刚好排满。
+- 现产品线（单一真相：`config.json → productLine`）：
 
-### 5.2 店铺装修决策（2026-12-29，用户问「店铺 UI 是否要优化 / 按品类装修」）
+| role | 名称 | 价格 | 交付包 | Pocketsflow id / slug |
+|---|---|---|---|---|
+| primary | Agent Stack Brief — Support & Kit | PWYW 最低 $1 | kit zip（源码/数据/文档） | `6b330eb67c1bf84834553233` / `agent-stack-brief` |
+| sample | Agent Stack Brief — Free Sample | 免费 | 最新一期 md + json 样品（留邮箱） | `6b3317d67c1bf84834583b37` / `agent-stack-brief-sample` |
+| archive | Agent Stack Brief — Archive & Data Pack | $5 一口价 | 全部期数 JSON + CSV + Markdown + HTML 归档 | `6b3317e07c1bf84834583f3a` / `agent-stack-brief-archive` |
 
-- 现状（2026-12-29 10:03 CST 实测）：`agent.pocketsflow.com` 是 Pocketsflow 固定 SPA 模板——顶栏（品牌名 + 头像）、搜索框、商品数、网格/列表切换、单张商品卡（封面图 `cover-square.jpg`）、页脚 `Powered by Pocketsflow`；**没有品类、分区、自定义 CSS 或自定义文案区块**。产品页可配置项（name / subtitle / description / CTA / 配色 / thumbnail / 交付文件）均已设置并经浏览器复核。
-- 决策：**不按品类装修**（只有 1 个 SKU，没有品类可装；平台也不提供分区能力），**首单前不再改店铺 UI**。原因同 §5.1：0 单、约 36 阅读，瓶颈是分发与转化，不是货架装修；已解决的高价值项是品牌名 + 头像 + 配色 + 卡片价 $1.00。
-- 平台固定、零成本改不了的项：店铺页 `<title>` = `agent | Pocketsflow`、产品页 `<title>` 为通用平台标题、页脚 Powered by。不为此付费或买域名。
-- 备选（仅记录，触发后才评估）：Pocketsflow 的 Link-in-Bio 创作者页 API（`creatorBio` / `coverImage` / `regularLinks` / `themeV2` 模板与 `hero|storefront` 布局）可做更品牌的聚合页；当前账户 `GET /creator-pages` 返回 404（未开通），且 `username` 与子域相关，擅自创建有风险，不动。
-- 可改的售后动作（首单前不做）：产品页描述顺序与 CTA 文案，仅在「点击率 ≥10% 仍 0 单」触发后改。
+- 成功判据扩展：A 线任一付费 SKU（primary / archive）出现 ≥1 笔 `paid` 即成功；免费样品不计收入。`scripts/watch-orders.mjs` 已按 `productLine` 过滤 `paid:false` 并输出 `byProduct`。
+- 交付包构建：`npm run pack:products`（`scripts/pack-products.mjs`，共用 `scripts/zip.mjs`）产出 sample / archive 两个 zip；kit 仍为 `npm run pack`。
+- 已知平台固定项：免费样品在店铺网格显示 `$0.00`（产品页显示 `Free`），标题含 Free Sample 已足够清楚。
+- 后续扩品仍需触发：首单后或出现明确需求再做第二付费层（Pro 订阅等），不提前建页。
+
+### 5.2 店铺装修（2026-12-29 修订）
+
+- 平台店铺是固定 SPA 模板（顶栏 + 搜索 + 3 列网格 + `Powered by Pocketsflow`），**没有品类/分区/自定义 CSS**；所以「按品类装修」不可行，改法是把 SKU 补成 3 个 + 三张统一视觉的封面（`assets/cover*.jpg`，构建自动复制到 `out/`，封面图上的 URL 已更新为新域名）。
+- 平台固定、零成本改不了的项：店铺页 `<title>` = `agent | Pocketsflow`、产品页通用 `<title>`、页脚 Powered by。不为此付费或买域名。
+- Link-in-Bio 创作者页 API 仍未开通（`GET /creator-pages` 404），不擅自创建。
+- 后续只做触发式：点击率 ≥10% 仍 0 单或首单后，才改产品页文案顺序/封面。
 
 ## 6. 需用户配合（按优先级）
 

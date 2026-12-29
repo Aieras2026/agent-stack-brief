@@ -6,8 +6,8 @@
 - 仓库：https://github.com/Aiera-2026/agent-stack-brief
 - 正式站点：https://aiera-2026.github.io/agent-stack-brief/
 - 结账页（产品页）：https://agent.pocketsflow.com/agent-stack-brief（新业务 `Agent Stack Brief`，2026-12-29 迁移；旧链接 `aiera.pocketsflow.com/agent-stack-brief` 已下架）
-- 后台产品 ID：`6b330eb67c1bf84834553233`（新业务子域 `agent`；slug `agent-stack-brief`，PWYW min $1）
-- DEV 账号：`aieras2026`（周报：https://dev.to/aieras2026/agent-stack-brief-week-ending-2026-12-28-d2 ，2026-12-28 03:18 UTC；故事文：https://dev.to/aieras2026/a-daily-mcp-changelog-with-no-human-in-the-loop-the-stack-and-day-one-5g16 ，2026-12-28 05:07 UTC，id 5390708；选题文：https://dev.to/aieras2026/storybooks-mcp-addon-reports-35m-weekly-downloads-what-shipped-in-the-agent-stack-today-o1g ，2026-12-28 12:04 UTC，id 5394509，canonical 指归档页）
+- 产品线（`config.json → productLine` 单一真相）：`primary` 6b330eb67c1bf84834553233 / `agent-stack-brief`（PWYW $1+，Support & Kit）；`sample` 6b3317d67c1bf84834583b37 / `agent-stack-brief-sample`（免费样品）；`archive` 6b3317e07c1bf84834583f3a / `agent-stack-brief-archive`（$5 归档数据包）；店铺 3 列网格排满，任一付费 SKU 的 paid 订单记为成功
+- DEV 账号：`aiera-2026`（由 `aieras2026` 改名，旧 URL 301；三篇：周报 id 5389822、故事文 id 5390708、选题文 id 5394509）
 - 定价呈现核验（2026-12-28）：买家可见面全部为付费价——产品页 `$1.00+`、按钮 `Support — from $1`、店铺卡片 `From $1.00`、结账页合计 `$1.00` / `Pay $1.00`；输入 0 或 0.5 被拦截（toast `Pay want price must be at least 1 USD`），不会进入结账。API `price: 0` 仅是 PWYW 的基础价字段（`payWant: true, minPrice: 1`），不对买家展示，无需改动
 
 ## 迁移至新业务与品牌化（2026-12-29 09:35 CST 用户执行）
@@ -21,6 +21,15 @@
 - **完成与验证（2026-12-29 01:55 UTC）**：新店铺 `https://agent.pocketsflow.com/` 与产品页 200；产品页显示 `$1.00` / `Support — from $1`，输入 0 与 0.5 不跳转、输入 1 进入结账页（合计 `$1.00`）；按钮色已为品牌蓝 `rgb(47,91,255)`；店铺卡片价 `$1.00`（将 `price` 由 0 改为 1、保留 `payWant:true, minPrice:1`，修正新 SPA 店铺把 `$0.00` 直接显示在卡片上的问题）；`PF_API_KEY` 已写入 Actions Secret（更新后 CI digest success，commit `d54e306` + 自动 `ecadfda`）；线上首页 CTA、RSS、sitemap 均只含新链接（旧链接 0 处）；订单接口新 productId 实时 `totalCount=0`；新交付 zip（48 文件）内 `buyUrl`/`productId` 为新值；旧产品 `published=false`，旧链接页面显示 unavailable；店铺 sitemap `https://agent.pocketsflow.com/sitemap.xml` 200。
 - **dev.to**：三篇文章（5389822 / 5390708 / 5394509）经 API 修好：5390708 两条空链接补为站点与新产品页；5389822 的 Support / JSON / archive / RSS 链接补全；5394509 归档相对链接补全并加一句 free daily issue + support 链接；三篇公开页均已渲染 `agent.pocketsflow.com/agent-stack-brief`，无旧店铺链接。
 - **品牌化的已知残留（显示模式已解决）**：新业务店铺是 Pocketsflow 新版 SPA；曾因「个人模式」显示真名「乾 邢」，2026-12-29 10:03 CST 用户后台改「显示 = 仅业务名称」后已切到 `publicStorefrontMode=branded`（`showFirstName/showLastName=false`），并上传了品牌头像（CDN 513×512），线上复核顶栏为 `Agent Stack Brief` + 品牌头像。`/users/update` 仍不接受 `publicStorefrontMode` 等字段。另：新 SPA 店铺页 `<title>` 为 `agent | Pocketsflow`、产品页为通用 `Pocketsflow | ...`（平台固定），卡片图读 `cover-square.jpg`，底部 `Powered by Pocketsflow` 为平台固定项。
+
+## 域名迁移与三 SKU 产品线（2026-12-29 10:05–10:25 CST）
+
+- **GitHub 仓库 / 账号改名**：仓库从 `Aieras2026/agent-stack-brief` 变为 `Aiera-2026/agent-stack-brief`（推送返回仓库已移动），旧 Pages `https://aieras2026.github.io/agent-stack-brief/` **404**，新站点 `https://aiera-2026.github.io/agent-stack-brief/` 200。
+- 全量迁移：`config.json → siteUrl`、README/STATE/SPEC/TRAFFIC/docs/package.json/测试、`out/` 产物（canonical / RSS / sitemap / robots）、`docs/authorizations.md` 全部改为新域名；Kit zip 与三份交付包重打包上传；Pocketsflow 主产品 description/checkoutText/thankYouText/thumbnail 换新域名；GitHub 仓库 homepage 改新域名；IndexNow 密钥文件随构建仍在线。
+- dev.to：账号 handle 从 `aieras2026` 改为 `aiera-2026`（旧 URL 301）；`config.outreach.username` 与测试同步；三篇文章（5389822 / 5390708 / 5394509）正文与 canonical 的旧域名全部改为新域名（`oldRefs=0`）。
+- **三 SKU 产品线（用户 10:05 CST「太单一」反馈后推翻原单 SKU 决策）**：新建 `sample`（免费样品，zip：最新一期 md+json+guide）与 `archive`（$5 一口价，zip：全部期数 JSON+CSV+Markdown+HTML，12 文件）；三张封面统一为深蓝品牌视觉（`assets/cover.jpg` 2400×1260、`cover-square.jpg` 2160×2160、`cover-sample.jpg`、`cover-archive.jpg`；由 HTML 渲染，无外部依赖）；`src/build.mjs` 自动复制 `assets/cover*` 到 `out/`。
+- 代码：`scripts/zip.mjs`（共享 ZIP 写入器，`pack-kit.mjs` 复用）、`scripts/pack-products.mjs`（sample/archive 打包）、`test/zip.test.mjs`；`scripts/watch-orders.mjs` 改为遍历 `productLine` 中 `paid!==false` 的产品并输出 `productIds` / `byProduct`（免费样品不计收入）；`npm test` 33 项通过。
+- 线上复核：店铺 `agent.pocketsflow.com` 显示 `3 products`（Archive $5.00 / Free Sample $0.00 / Support & Kit $1.00，桌面 3 卡排满一行）；两个新商品页 200，样品页显示 `Free`、归档页 `$5.00`；三份 zip 已上传；实时订单 `paid=0`。已知小项：免费样品在店铺网格显示 `$0.00`（产品页为 `Free`，平台固定）。
 
 ## 自治权与停损（2026-12-29 09:04 CST 用户交权，AI 自定）
 

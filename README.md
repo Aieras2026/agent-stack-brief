@@ -42,7 +42,7 @@ All knobs live in `config.json`: brand, tagline, `siteUrl`, `buyUrl`, `price`, `
 
 - `siteUrl` is `https://aiera-2026.github.io/agent-stack-brief/`.
 - `buyUrl` is `https://agent.pocketsflow.com/agent-stack-brief` (pay-what-you-want, minimum $1). If it is ever cleared, the support CTA is omitted from the HTML and Markdown instead of shipping a broken button.
-- `productId` is the Pocketsflow product id used by the order watcher (`scripts/watch-orders.mjs`).
+- `productId` is the primary Pocketsflow product id; `productLine` lists all three A-line SKUs (primary PWYW $1+, free sample, $5 archive pack). `scripts/watch-orders.mjs` sums paid orders across products whose `paid` flag is not false (free sample excluded) and writes the per-product breakdown to `metrics.json`.
 - `indexNowKey` is the public IndexNow key; `build.mjs` writes it to `out/<key>.txt` and `scripts/indexnow.mjs` submits the pages that change with each issue (home, archive index, last three archive pages, `/monthly/` and the current month) to `api.indexnow.org` after deploy. Accepted = HTTP 200/202.
 - `outreach` is the policy for commenting under other people's DEV posts: `enabled`, `username`, topic `tags`, `maxPerWeek` (3), `maxPerDay` (1), `minGapHours` (24), the article window (`minArticleAgeHours` 1, `maxArticleAgeDays` 7), engagement bounds (`minReactions`, `maxComments` 40) and draft bounds (`minChars`, `maxChars`, `maxSelfLinks` 1). `scripts/outreach.mjs` enforces every one of them against the ledger `outreach.json`.
 
@@ -57,7 +57,7 @@ The daily issue, every archived issue, the JSON and the RSS feed are free. A pay
 | `digest.yml` | daily 06:00 UTC | tests, builds the issue, refreshes `metrics.json`, commits `out/`, deploys GitHub Pages, pings IndexNow |
 | `publish-devto.yml` | manual (`workflow_dispatch`) | posts a 7-day issue to DEV with the `api-key` header. The weekly schedule was retired on 2026-12-28 (low traction, duplicate content); dispatch by hand when a topic-specific article is ready |
 | `heartbeat.yml` | daily 06:30 UTC | checks `siteUrl` and `buyUrl`; opens an issue when an endpoint is down |
-| `orders.yml` | every 6 hours | reads paid orders for `productId`, updates `metrics.json` (aggregates only, no buyer data), opens an issue on the first paid order |
+| `orders.yml` | every 6 hours | reads paid orders for every paid product in `productLine`, updates `metrics.json` (aggregates only, no buyer data), opens an issue on the first paid order |
 
 Repo settings needed once: Pages → Source = GitHub Actions; secrets `DEVTO_API_KEY` (optional) and `PF_API_KEY` (Pocketsflow live API key, needed by `orders.yml`); Actions read/write permission for `GITHUB_TOKEN` (the default with `permissions:` in the workflow).
 
