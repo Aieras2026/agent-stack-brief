@@ -242,6 +242,7 @@
 |---|---|---|---|
 | 2026-12-28 | 0 | 0 | 监测起点；`metrics.json` 由 `orders.yml` 维护 |
 | 2026-12-28 15:30 CST | 0 | 0 | 巡检经 Pocketsflow API 实时复核：totalCount=0 |
+| 2026-12-29 07:03 UTC | 0 | 0 | 15:02 CST 巡检：付费 SKU 实时 paid=0 / $0（metrics.json checkedAt 2026-12-29T07:03:49Z）；dev.to `5390708` 26 阅读 / 0 反应 / 4 评论（无新评论）、`5400264` 11 阅读 / 1 反应 / 0 评论；GoatCounter today=1 / last7d=1（1 为接入验证命中，路径 `/agent-stack-brief`）；最近 8 次 Actions 全 success（含 07:01 UTC digest 定时）；当日增量动作已于 10:50 CST 重发选题文 5400264、12:20 CST 建 Release v0.1.0，按每日 ≤1 本窗口仅监控 |
 
 ## 决策日志
 
