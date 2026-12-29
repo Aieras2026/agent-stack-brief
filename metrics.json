@@ -1,9 +1,23 @@
 {
   "productId": "6b330eb67c1bf84834553233",
-  "checkedAt": "2026-12-29T02:15:48.329Z",
+  "productIds": [
+    "6b330eb67c1bf84834553233",
+    "6b3317e07c1bf84834583f3a"
+  ],
+  "checkedAt": "2026-12-29T02:18:41.167Z",
   "paidOrders": 0,
   "grossPaid": 0,
   "currency": "USD",
   "firstOrderAt": null,
-  "lastOrderAt": null
+  "lastOrderAt": null,
+  "byProduct": {
+    "agent-stack-brief": {
+      "paidOrders": 0,
+      "grossPaid": 0
+    },
+    "agent-stack-brief-archive": {
+      "paidOrders": 0,
+      "grossPaid": 0
+    }
+  }
 }
