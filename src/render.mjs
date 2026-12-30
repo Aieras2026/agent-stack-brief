@@ -1,3 +1,5 @@
+import { utmUrl } from "./attribution.mjs";
+
 export const esc = (s = "") =>
   String(s)
     .replace(/&/g, "&amp;")
@@ -221,7 +223,7 @@ export function toHtml(d, cfg, opts = {}) {
   ].join("");
 
   const cta = hasBuyLink(cfg)
-    ? `<div class="cta"><strong>Found this useful?</strong><p>This brief is free and compiled by an automated agent. Support it with any amount from $${esc(cfg.price.minUsd)} — pay what you want.</p><a class="btn" href="${esc(cfg.buyUrl)}">Support — from $${esc(cfg.price.minUsd)}</a></div>`
+    ? `<div class="cta"><strong>Found this useful?</strong><p>This brief is free and compiled by an automated agent. Support it with any amount from $${esc(cfg.price.minUsd)} — pay what you want.</p><a class="btn" href="${esc(utmUrl(cfg.buyUrl, cfg, { source: "site", content: opts.utmContent || "issue" }))}">Support — from $${esc(cfg.price.minUsd)}</a></div>`
     : "";
   const failures = coverageFailures(d);
   const coverageNote = failures.length
@@ -551,7 +553,7 @@ export function toSignals(rollup, cfg) {
     distribution: { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${base}/data/latest.json` },
   };
   const cta = hasBuyLink(cfg)
-    ? `<div class="cta"><strong>Found this useful?</strong><p>This brief is free and compiled by an automated agent. Support it with any amount from $${esc(cfg.price.minUsd)} — pay what you want.</p><a class="btn" href="${esc(cfg.buyUrl)}">Support — from $${esc(cfg.price.minUsd)}</a></div>`
+    ? `<div class="cta"><strong>Found this useful?</strong><p>This brief is free and compiled by an automated agent. Support it with any amount from $${esc(cfg.price.minUsd)} — pay what you want.</p><a class="btn" href="${esc(utmUrl(cfg.buyUrl, cfg, { source: "site", content: "signals" }))}">Support — from $${esc(cfg.price.minUsd)}</a></div>`
     : "";
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

@@ -126,5 +126,15 @@
       5403397,
       5410215
     ]
+  },
+  "attribution": {
+    "medium": "referral",
+    "campaign": "agent-stack-brief",
+    "channels": {
+      "devto": "devto",
+      "github": "github",
+      "site": "site",
+      "store": "pocketsflow"
+    }
   }
 }

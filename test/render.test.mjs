@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { toMarkdown, toHtml, toRss, counts, toArchiveIndex, toSitemap, toRobots, monthlyRollup, signalsRollup, toSignals, toMonthly, toMonthlyIndex } from "../src/render.mjs";
+import { esc, toMarkdown, toHtml, toRss, counts, toArchiveIndex, toSitemap, toRobots, monthlyRollup, signalsRollup, toSignals, toMonthly, toMonthlyIndex } from "../src/render.mjs";
+import { utmUrl } from "../src/attribution.mjs";
 
 const root = new URL("../", import.meta.url);
 const cfg = JSON.parse(readFileSync(new URL("config.json", root), "utf8"));
@@ -40,7 +41,8 @@ test("html escapes hostile titles and keeps the layout contract", () => {
   const html = toHtml(digest, cfgWithBuy);
   assert.ok(!html.includes("<script>alert(1)</script>"));
   assert.ok(html.includes("&lt;script&gt;alert(1)&lt;/script&gt;"));
-  assert.ok(html.includes(`href="${cfgWithBuy.buyUrl}"`));
+  assert.ok(html.includes(`href="${esc(utmUrl(cfgWithBuy.buyUrl, cfgWithBuy, { source: "site", content: "issue" }))}"`));
+  assert.ok(html.includes('utm_source=site'), "site CTA must carry neutral site attribution");
   assert.ok(html.includes("<h1>Agent Stack Brief — 2026-12-28</h1>"));
   assert.equal(html.split("<h2>New in the MCP Registry</h2>").length - 1, 1, "sections must render once");
 });
@@ -254,7 +256,7 @@ test("signals rollup tallies distinct items across issues and toSignals renders 
   assert.ok(html.includes("Newest MCP servers tracked"));
   assert.ok(html.includes("Most-discussed threads"));
   assert.ok(html.includes('href="https://airea2026.github.io/agent-stack-brief/archive/2026-12-28.html"'));
-  assert.ok(html.includes('href="' + cfgWithBuy.buyUrl + '"'));
+  assert.ok(html.includes('href="' + esc(utmUrl(cfgWithBuy.buyUrl, cfgWithBuy, { source: "site", content: "signals" })) + '"'));
   assert.ok(!html.includes("<script>alert(1)</script>"), "hostile titles stay escaped on the signals page");
   const m = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
   assert.ok(m, "signals page carries JSON-LD");

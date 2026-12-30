@@ -42,7 +42,7 @@ const merged = [];
 for (const day of [...allDays].reverse()) {
   const d = issueDate(day.generatedAt);
   writeFileSync(path.join(out, `digest-${d}.md`), toMarkdown(day, cfg));
-  writeFileSync(path.join(archiveDir, `${d}.html`), toHtml(day, cfg, { canonical: `${base}/archive/${d}.html`, summaryLabel: d }));
+  writeFileSync(path.join(archiveDir, `${d}.html`), toHtml(day, cfg, { canonical: `${base}/archive/${d}.html`, summaryLabel: d, utmContent: `archive-${d}` }));
   const c = counts(day);
   merged.push({ date: d, file: `digest-${d}.md`, total: c.total, bySection: c.bySection, summary: summaryLine(c) });
 }

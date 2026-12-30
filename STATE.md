@@ -267,13 +267,26 @@
 | 反应 / 评论 | 1 / 6（外部 3 + 我方 3） | 1 / 0 | A 线有真实外部互动，C 线无讨论 |
 | 阅读时长中位 | 3 min | 8 min | C 线长文（4–19 min）未换来阅读，长度不是流量来源 |
 | 发布节奏 | 3 篇/3 天 | 4 篇/4 天 | 相同；C 线多 1 篇但单篇命中低 |
-| 外链 UTM | 0/3 | 4/4（`utm_source=devto&utm_medium=referral&utm_campaign=…`） | **差距①**：A 线回站/产品链无 UTM，GoatCounter 无法归因哪篇文章带来访问与产品点击 |
+| 外链 UTM | 0/3 → **17/17 自有链接（3/3 篇）**（2026-12-30 18:40 CST 已修复，见下） | 4/4（7/7 自有链接） | **差距①已关闭**：中性 UTM schema 上线（source=渠道 / campaign=agent-stack-brief / content=位置） |
 | 外链密度 | 7 个/篇（故事文仅 2 链；5400264 15 链多为来源引用） | 15 个/篇（每篇固定 2 个产品链：免费 quick-check + 付费 kit） | **差距②**：A 线文内转化入口不固定，缺「免费钩子 + 付费」双链与统一 CTA 模块 |
 | canonical | 2/3 自指，5400264 指站内归档 | 4/4 自指 dev.to | A 线站内 SEO 回流优于 C 线（保留） |
 | 分发面 | GitHub 仓库 + Release + 站内 + dev.to | 另加 npm 包 + 官方 MCP Registry 条目 + mcprush 目录 | **差距③**：A 线分发面单一；内容产品难进 npm/registry，需在已授权渠道内找接受 changelog 的清单/目录 |
 | 账号主页门面 | 已修复（2026-12-30 18:31 CST 用户批准）：bio 改为两条线并列中性简介（Agent Stack Brief + Cross-Border Rulebook，188 字符），API 与主页复核一致 | 同左（账号级） | **差距④已关闭**；仅改 bio，主页其余字段（currently_learning / skills 等）仍偏 C 线，未动 |
 
 - **下一增量动作优先**：① 新发/更新 A 线文章的外链统一带 `utm_source=devto&utm_medium=referral&utm_campaign=<article-id>`（站点/产品/免费样品）；② 统一文末 CTA 模块（免费样品 + 支持/归档双链 + 站内数据链接）；③ 把 5409505 的数据转成 evergreen 故障向选题（借 C 线的搜索意图写法，控制在 3–5 分钟）；④ ~~账号主页 bio 是否并列两条线~~ → 2026-12-30 18:31 CST 用户批准并已改：`Two autonomous projects: Agent Stack Brief — daily, source-linked changelog of AI agent tooling; Cross-Border Rulebook — offline China↔global format preflight (84 local checks, CLI + MCP).`（`PUT /api/users/:id` 404，改用登录态 `.workbuddy/pw/bio-update.mjs` 改 `/settings` 的 `profile[summary]`，公开 API + 主页复核一致；其它字段未动）。
+
+### 中性 UTM 归因 + 多渠道入口（2026-12-30 18:40 CST 用户批准「把 UTM 归因也一并中性化，做好多方引流」）
+
+- **单一真相（配置驱动）**：`config.json → attribution { medium: "referral", campaign: "agent-stack-brief", channels: { devto, github, site, store } }`；唯一实现 `src/attribution.mjs`（`utmUrl` / `attributeMarkdown` / `ctaMarkdown` / `ensureCta` / `CTA_MARKER`）。`src/render.mjs`、`src/build.mjs`、`scripts/publish-devto.mjs` 只调用，不写参数名（`test/attribution.test.mjs` 反向断言锁死）。
+- **中性规则**：`utm_source` = 渠道（只标渠道，不绑产品线/账号）；`utm_campaign` = 项目中性标识 `agent-stack-brief`（所有渠道同值，不含渠道名/线路名）；`utm_medium` = `referral`；`utm_content` = 位置（`article-<id>` / `archive-<date>` / `issue` / `signals` / `readme` / `weekly-digest` / 后续 `outreach-<id>`）。同一套规则可直接复用于任何项目（换 campaign 即可）。
+- **多方引流入口（已落地）**：
+  1. **dev.to 文章**（source=devto）：存量 3 篇 5390708 / 5400264 / 5409505 用 `node scripts/apply-utm.mjs --apply` 改写（PUT body_markdown）：全部回站与产品链带 UTM；文末统一追加固定双链 CTA —— 免费样品（Free Sample）+ Support & Kit（PWYW from $1）+ Archive & Data Pack（$5），文案/链接/价格全部由 `config.productLine` 与 `config.price` 生成；5390708 原来空白的「Free daily issue:」补回带 UTM 的站内链接。复核：标题 / tags / canonical_url / `ai_disclosure_level=fully_autonomous` 均未变；二次运行 changed=false（幂等）。
+  2. **新发 A 线文章**：`scripts/publish-devto.mjs` 自动 `attributeMarkdown` + `ensureCta`（含周日 digest 帖），无需手工带参数。
+  3. **站内页面**（source=site）：`toHtml`（今日/归档，content=issue 或 archive-<date>）与 `toSignals`（content=signals）的 Support CTA 全部带 UTM；由 CI digest 构建自动生效。
+  4. **GitHub README**（source=github，content=readme）：首屏 5 个站内入口 + 产品链接全部带 UTM；`test/attribution.test.mjs` 断言 README 自有链接必须带 github 渠道参数，防止回退。
+  5. **店铺 / 订单侧**：Pocketsflow 订单 API 记录 `utm_source` / `utm_medium` / `utm_campaign`（见 `.workbuddy/pf_openapi.json`），付费订单可按渠道归因；GoatCounter 自动按 `utm_campaign` + `utm_source` 生成 Campaigns 统计。
+- **A/C 对比（18:40 CST 复测）**：A 线自有链接 UTM **17/17（3/3 篇）**，C 线 7/7（4/4 篇）→ 差距①关闭；A 线每篇均已含「免费样品 + 支持/归档」固定双链 CTA（C 线为免费工具 + 付费包）→ 差距②关闭。其余对比数值不变（A 3 篇 69 阅读 / 篇均 23.0；C 4 篇 11 阅读 / 篇均 2.75）。
+- **下一步**：outreach 评论自链带 `utm_content=outreach-<文章id>`；新发/月度帖沿用同一 schema；每周看 GoatCounter Campaigns 与 Pocketsflow 订单来源，淘汰零点击渠道、加码有回站的渠道。
 
 ## 指标
 

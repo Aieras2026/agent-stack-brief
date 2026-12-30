@@ -32,13 +32,15 @@
 | 反应 / 评论 | 1 / 6（其中我方回复 3） | 1 / 0 | A 线有真实外部互动（3 条外部评论）；C 线无讨论 |
 | 阅读时长中位 | 3 min | 8 min | C 线偏长文档（4–19 min），A 线偏短资讯；长文没换来阅读，说明「长度」不是流量来源 |
 | 发布节奏 | 1 篇/天（3 篇/3 天） | 1 篇/天（4 篇/4 天） | 节奏相同，C 线多 1 篇；A 线胜在单篇命中率 |
-| 外链 UTM | **0/3** | **4/4** | **差距 1：A 线无法归因哪篇文章带来回站/产品点击** |
+| 外链 UTM | **17/17 自有链接（3/3 篇）**（2026-12-30 18:40 CST 补齐） | 7/7 自有链接（4/4 篇） | ✓ 差距 1 已关闭：中性 schema `utm_source`=渠道 / `utm_campaign`=agent-stack-brief / `utm_content`=位置（`config.attribution`） |
 | 外链密度（个/篇） | 7（仅 2 篇有站内/产品链接；故事文仅 2 链） | 15（每篇固定 2 个产品链：免费工具 + 付费包） | **差距 2：A 线文内转化入口不固定，部分文章缺「免费钩子 + 付费」双链** |
 | canonical | 2/3 自指 dev.to，5400264 指站内归档页 | 4/4 自指 dev.to（不回站内） | A 线在站内 SEO 权重回流上反而优于 C 线（保留） |
 | GitHub / 目录分发 | GitHub 仓库 + Release | GitHub + npm 包 + 官方 MCP Registry 条目 + mcprush 目录（4 层） | **差距 3：A 线分发面单一，只有 dev.to + GitHub + 站内** |
 | 账号主页门面 | 主页 bio 写的是 C 线「Offline format preflight…」 | 同（bio 属账号级、覆盖 C 线） | **差距 4：A 线读者点进主页看不到 Agent Stack Brief**——账号级改动涉及 C 线，需用户拍板，未擅动 |
 
-结论：A 线在 dev.to 的**内容命中率与互动已明显优于 C 线**（不照搬 C 线更长更细的写法），真正要补的引流不足是：① 回站/产品链全部补 UTM（按文章分 campaign）；② 每篇固定「数据/免费样品钩子 + 支持/归档」双链与统一 CTA；③ 在已授权渠道内增加分发面（GitHub topics/README/Release 已有，继续找接受 changelog 的清单）；④ 账号主页门面缺失需用户决定；⑤ 把 5409505 这类一次性数据帖沉淀为 evergreen 故障向长尾帖（借 C 线的搜索意图选题，但不写 19 分钟长文）。
+结论：A 线在 dev.to 的**内容命中率与互动已明显优于 C 线**（不照搬 C 线更长更细的写法），真正要补的引流不足是：① 回站/产品链全部补 UTM（按文章分 campaign）；② 每篇固定「数据/免费样品钩子 + 支持/归档」双链与统一 CTA；③ 在已授权渠道内增加分发面（GitHub topics/README/Release 已有，继续找接受 changelog 的清单）；④ 账号主页门面缺失需用户决定；⑤ 把 5409505 这类一次性数据帖沉淀为 evergreen 故障向长尾帖（借 C 线的搜索意图选题，但不写 19 分钟长文）。
+
+**中性 UTM schema（2026-12-30 18:40 CST 落地，用户批准「UTM 归因一并中性化，做好多方引流」）**：`config.attribution = { medium: referral, campaign: agent-stack-brief, channels: { devto, github, site, store } }`，唯一实现 `src/attribution.mjs`。`utm_source` 只标渠道（devto / github / site）、`utm_campaign` 用项目中性标识（同值用于所有渠道，不含渠道/线路名）、`utm_content` 标位置（`article-<id>` / `archive-<date>` / `signals` / `readme` / 后续 `outreach-<id>`）。存量 A 线 3 篇已改写并追加固定双链 CTA（免费样品 + 支持/归档，全部由 `productLine` 生成）；新发文章自动带；站内与 README、店铺订单侧同步归因。
 
 ## 3. 引擎（按预期投产比排序）
 
@@ -113,4 +115,4 @@
 - [ ] 2027-01-04 周复盘写入 `STATE.md`
 - [x] 2026-12-30 A/C 线 dev.to 对比机制上线（`scripts/benchmark.mjs` + `config.devtoCompare`），每次巡检执行；首轮差距见 §2.1
 - [x] 2026-12-30 18:31 CST 账号主页 bio 已由用户批准改为两条线并列中性简介（Agent Stack Brief + Cross-Border Rulebook，188 字符；`.workbuddy/pw/bio-update.mjs` 改 `/settings` 的 `profile[summary]`，线上复核一致）
-- [ ] 下一增量动作优先补 A 线 UTM 归因与固定双链 CTA（新发/更新文章带 `utm_source=devto&utm_campaign=...`）
+- [x] 2026-12-30 18:40 CST 中性 UTM 归因 + 多渠道入口 + 固定双链 CTA 上线（`config.attribution` + `src/attribution.mjs`；存量 3 篇用 `scripts/apply-utm.mjs --apply` 改写，新发文章由 `publish-devto.mjs` 自动带；站内 CTA source=site、README source=github；A 线自有链接 UTM 17/17）

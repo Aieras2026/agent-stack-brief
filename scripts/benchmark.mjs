@@ -16,6 +16,27 @@ if (!A.length || !C.length) {
   console.error("[benchmark] config.devtoCompare.aLine / cLine missing - nothing to compare");
   process.exit(1);
 }
+// Own links = site + every product-line URL from config; UTM completeness is judged on these only
+// (third-party source citations never carry our UTM params).
+const ownHostSet = new Set();
+for (const raw of [cfg.siteUrl, ...(cfg.productLine || []).map((p) => p.url)]) {
+  try {
+    ownHostSet.add(new URL(raw).host.toLowerCase());
+  } catch {
+    /* skip empty/malformed */
+  }
+}
+const isOwnHost = (host) => ownHostSet.has(host) || host === "pocketsflow.com" || host.endsWith(".pocketsflow.com");
+const ownLinksOf = (body) =>
+  [...new Set(String(body || "").match(/https?:\/\/[^\s"'<>)]+/g) || [])]
+    .map((u) => u.replace(/&amp;/g, "&"))
+    .filter((u) => {
+      try {
+        return isOwnHost(new URL(u).host.toLowerCase());
+      } catch {
+        return false;
+      }
+    });
 
 function readKey() {
   if (process.env.DEVTO_API_KEY) return process.env.DEVTO_API_KEY.trim();
@@ -45,6 +66,7 @@ const rows = pub.map((x) => {
   const canonical = x.canonical_url || "";
   const isSelf = !canonical || canonical.includes("dev.to/");
   const line = A.includes(x.id) ? "A" : "C";
+  const own = ownLinksOf(body);
   return {
     line,
     id: x.id,
@@ -58,6 +80,8 @@ const rows = pub.map((x) => {
     readingMin: x.reading_time_minutes ?? null,
     canonicalSelf: isSelf,
     utm: /utm_source=/.test(body),
+    ownLinks: own.length,
+    utmOwnLinks: own.filter((u) => /utm_source=/.test(u) && /utm_medium=/.test(u) && /utm_campaign=/.test(u)).length,
     extLinks: [...new Set(body.match(/https?:\/\/[^\s"'<>)]+/g) || [])].filter((u) => !/w3\.org|dev\.to|githubusercontent/.test(u)).length,
     hasCover: Boolean(x.cover_image),
   };
@@ -84,6 +108,8 @@ function agg(line) {
     medianReadingMin: reading.length ? reading[Math.floor(reading.length / 2)] : null,
     postsPerDay: spanDays ? Number((n / spanDays).toFixed(2)) : 0,
     utmPosts: xs.filter((r) => r.utm).length,
+    ownLinks: sum("ownLinks"),
+    utmOwnLinks: sum("utmOwnLinks"),
     selfCanonicalPosts: xs.filter((r) => r.canonicalSelf).length,
     avgExtLinks: n ? Number((sum("extLinks") / n).toFixed(1)) : 0,
     withCover: xs.filter((r) => r.hasCover).length,
@@ -99,10 +125,10 @@ if (process.argv.includes("--json")) {
   const a = out.lineA;
   const c = out.lineC;
   console.log(`[benchmark] A vs C dev.to @ ${out.checkedAt}`);
-  console.log(`  A: ${a.posts} posts | views ${a.views} (avg ${a.viewsPerPost}) | reactions ${a.reactions} | comments ${a.comments} | reading median ${a.medianReadingMin}m | ${a.postsPerDay}/day | UTM ${a.utmPosts}/${a.posts} | self-canonical ${a.selfCanonicalPosts}/${a.posts} | extLinks/post ${a.avgExtLinks}`);
-  console.log(`  C: ${c.posts} posts | views ${c.views} (avg ${c.viewsPerPost}) | reactions ${c.reactions} | comments ${c.comments} | reading median ${c.medianReadingMin}m | ${c.postsPerDay}/day | UTM ${c.utmPosts}/${c.posts} | self-canonical ${c.selfCanonicalPosts}/${c.posts} | extLinks/post ${c.avgExtLinks}`);
+  console.log(`  A: ${a.posts} posts | views ${a.views} (avg ${a.viewsPerPost}) | reactions ${a.reactions} | comments ${a.comments} | reading median ${a.medianReadingMin}m | ${a.postsPerDay}/day | UTM own-links ${a.utmOwnLinks}/${a.ownLinks} (${a.utmPosts}/${a.posts} posts) | self-canonical ${a.selfCanonicalPosts}/${a.posts} | extLinks/post ${a.avgExtLinks}`);
+  console.log(`  C: ${c.posts} posts | views ${c.views} (avg ${c.viewsPerPost}) | reactions ${c.reactions} | comments ${c.comments} | reading median ${c.medianReadingMin}m | ${c.postsPerDay}/day | UTM own-links ${c.utmOwnLinks}/${c.ownLinks} (${c.utmPosts}/${c.posts} posts) | self-canonical ${c.selfCanonicalPosts}/${c.posts} | extLinks/post ${c.avgExtLinks}`);
   console.log(`  views ratio A/C: ${c.viewsPerPost ? (a.viewsPerPost / c.viewsPerPost).toFixed(1) : "n/a"}x per post`);
   for (const r of rows.sort((x, y) => x.line.localeCompare(y.line) || new Date(x.publishedAt) - new Date(y.publishedAt))) {
-    console.log(`  [${r.line}] ${r.id} ${String(r.views ?? "?").padStart(3)}v ${r.reactions}r ${r.comments}c ${r.readingMin}m utm=${r.utm ? "y" : "n"} selfCanon=${r.canonicalSelf ? "y" : "n"} links=${r.extLinks} | ${r.title.slice(0, 78)}`);
+    console.log(`  [${r.line}] ${r.id} ${String(r.views ?? "?").padStart(3)}v ${r.reactions}r ${r.comments}c ${r.readingMin}m utm=${r.utmOwnLinks}/${r.ownLinks} selfCanon=${r.canonicalSelf ? "y" : "n"} links=${r.extLinks} | ${r.title.slice(0, 78)}`);
   }
 }

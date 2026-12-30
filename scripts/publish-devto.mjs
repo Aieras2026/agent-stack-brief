@@ -3,6 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { collectAll } from "../src/sources.mjs";
 import { toMarkdown, issueDate } from "../src/render.mjs";
+import { attributeMarkdown, ensureCta } from "../src/attribution.mjs";
 
 // Publishes to DEV. Two modes:
 //   node scripts/publish-devto.mjs                      -> 7-day full issue (manual fallback)
@@ -65,7 +66,10 @@ if (articleFile) {
     process.exit(1);
   }
   const bodyWithoutH1 = raw.replace(/^#\s+.+\r?\n+/, "");
-  const body = bodyWithoutH1;
+  // Neutral UTM on every link back to the site or shop + the fixed free/paid CTA block.
+  const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
+  const utmContent = arg("utm-content") || `article-${slug}`;
+  const body = ensureCta(attributeMarkdown(bodyWithoutH1, cfg, { source: "devto", content: utmContent }), cfg, { source: "devto", content: utmContent });
   const firstParagraph =
     bodyWithoutH1
       .split(/\r?\n\r?\n/)
@@ -97,6 +101,6 @@ if (articleFile) {
     process.exit(0);
   }
   const digest = await collectAll(cfg, since, now);
-  const body = toMarkdown(digest, cfg, { includeTitle: false, summaryLabel: "This week" });
+  const body = ensureCta(attributeMarkdown(toMarkdown(digest, cfg, { includeTitle: false, summaryLabel: "This week" }), cfg, { source: "devto", content: "weekly-digest" }), cfg, { source: "devto", content: "weekly-digest" });
   await post({ title, body_markdown: body, description: cfg.tagline, canonical_url: cfg.siteUrl, tags: cfg.devtoPublishTags || ["mcp", "ai", "devtools"] });
 }
