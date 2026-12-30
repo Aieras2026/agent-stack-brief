@@ -7,7 +7,7 @@
 - 正式站点：https://airea2026.github.io/agent-stack-brief/
 - 结账页（产品页）：https://agent.pocketsflow.com/agent-stack-brief（新业务 `Agent Stack Brief`，2026-12-29 迁移；旧链接 `aiera.pocketsflow.com/agent-stack-brief` 已下架）
 - 产品线（`config.json → productLine` 单一真相）：`primary` 6b330eb67c1bf84834553233 / `agent-stack-brief`（PWYW $1+，Support & Kit）；`sample` 6b3317d67c1bf84834583b37 / `agent-stack-brief-sample`（免费样品）；`archive` 6b3317e07c1bf84834583f3a / `agent-stack-brief-archive`（$5 归档数据包）；店铺 3 列网格排满，任一付费 SKU 的 paid 订单记为成功
-- DEV 账号：`ai-era`（`aieras2026` → `aiera-2026` → `ai-era`；A 线现有 2 篇：故事文 id 5390708（4 评论）、新选题文 id 5400264；2026-12-29 已删无回复的旧周报 5389822 与旧选题文 5394509，URL 均为 `dev.to/ai-era/...`）
+- DEV 账号：`ai-era`（`aieras2026` → `aiera-2026` → `ai-era`；A 线现有 3 篇：故事文 id 5390708（4 评论）、选题文 id 5400264、registry 数据帖 id 5409505（1 条外部评论 + 已回复）；2026-12-29 已删无回复的旧周报 5389822 与旧选题文 5394509，URL 均为 `dev.to/ai-era/...`）
 - 定价呈现核验（2026-12-28）：买家可见面全部为付费价——产品页 `$1.00+`、按钮 `Support — from $1`、店铺卡片 `From $1.00`、结账页合计 `$1.00` / `Pay $1.00`；输入 0 或 0.5 被拦截（toast `Pay want price must be at least 1 USD`），不会进入结账。API `price: 0` 仅是 PWYW 的基础价字段（`payWant: true, minPrice: 1`），不对买家展示，无需改动
 
 ## 迁移至新业务与品牌化（2026-12-29 09:35 CST 用户执行）
@@ -247,6 +247,13 @@
 - **GitHub awesome-list 核查结论**：`zudochkin/awesome-newsletters` 等只收「有邮件订阅的 newsletter」，本项目是站点+RSS 无邮件订阅，不符；`appcypher/awesome-mcp-servers`、`wong2/awesome-mcp-servers` 只收 server/client/framework，无 changelog/newsletter 栏目。按「只投明确接受该栏目的清单」**不提 PR**，记录在此备查。
 - **GitHub 元数据**：description / homepage / topics（ai-agents, automation, developer-tools, github-actions, mcp, newsletter）已完整；账号 bio/blog 需 `user` scope（当前 token 只有 repo/read:user/gist）→ 不通过 API 改。
 - 备注：本地到 `agentstackbrief.goatcounter.com` API 间歇性 ECONNRESET（curl 多次重试才成功）；`scripts/analytics.mjs` 未加重试机制，本轮以 curl 重试读数。
+
+## 回复 5409505 新评论（2026-12-30 09:53–10:02 CST，用户提示「dev 有回复了」）
+
+- 新评论：`aitoolsdaily`（AI Tools Daily，无外链）于 2026-12-30T01:47:52Z 在原创数据帖 5409505 下评论 `42lbp`（numeric id 1877563）：「The 32% required-input figure explains so many identical Connection closed reports. A preflight check that reads isRequired metadata before generating config would save users the debug-file archaeology.」
+- 回复策略：技术点对点，不写披露套话、不推销付费；补两条对方未提及的实测边界——① 419/616（68%）包不声明任何必填输入，生成器不应默认索要 API key；② `isRequired` 是自声明元数据，32% 只是下界，preflight 之后仍需启动检查并把 server stderr 与客户端压平的 `Connection closed` 分开显示；附 1 个本方原始数据链接 `data/latest.json` 便于其原型验证。
+- 执行：`.workbuddy/pw/comment-reply.mjs` 由硬编码旧文章改为参数化（`--url --needle --body-file [--apply]`），先 dry-run 后 `--apply` 发出；公开 API 复核 `GET /api/comments/42lbp` → children=1，回复 `42ldc`（`ai-era`）正文与链接完整。草稿 `.workbuddy/tmp/reply-42lbp.md`（不入库）。
+- 该回复属「评论回复」而非增量曝光动作，不改变当日增量配额与 outreach 节奏。
 
 ## 指标
 
