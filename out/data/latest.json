@@ -1,36 +1,28 @@
 {
   "brand": "Agent Stack Brief",
-  "generatedAt": "2026-12-29T07:01:38.833Z",
+  "generatedAt": "2026-12-30T06:47:54.453Z",
   "window": {
-    "since": "2026-12-28T07:01:38.833Z",
-    "until": "2026-12-29T07:01:38.833Z"
+    "since": "2026-12-29T06:47:54.453Z",
+    "until": "2026-12-30T06:47:54.453Z"
   },
   "sections": {
     "mcp": {
       "items": [
         {
-          "name": "ac.newscience/clinical-evidence",
-          "title": "NewScience clinical trial results, PubMed papers and FDA dates",
-          "description": "Trial results by group, PubMed citations, FDA dates, delays, company cash, deals and JPM 2027 talks.",
-          "version": "1.13.0",
-          "transport": "streamable-http",
-          "publishedAt": "2026-12-29T01:49:43.859951Z"
-        },
-        {
-          "name": "ac.newscience/nct-to-pubmed",
-          "title": "Clinical trials and PubMed papers",
-          "description": "Match NCT numbers to PubMed papers or DOIs. Check trial results by group and recent citing papers.",
+          "name": "ac.newscience/drugs-in-development",
+          "title": "Drug pipeline search: drugs in development",
+          "description": "Search every drug in company trials by disease, target, phase, company, FDA date or first trial.",
           "version": "1.2.0",
           "transport": "streamable-http",
-          "publishedAt": "2026-12-29T01:49:43.689706Z"
+          "publishedAt": "2026-12-29T13:03:47.287201Z"
         },
         {
-          "name": "ac.anticheat/ocean-anticheat",
-          "title": "Ocean Anti-Cheat",
-          "description": "Look up scanned players, read risk scores, create and read Ocean PC scan pins, manage webhooks.",
+          "name": "ac.newscience/clinical-trial-leads",
+          "title": "Clinical trial leads: trials that start soon or run late",
+          "description": "Company drug trials about to start or running late, by country and disease, for sites and suppliers.",
           "version": "1.0.0",
           "transport": "streamable-http",
-          "publishedAt": "2026-12-28T20:48:16.858922Z"
+          "publishedAt": "2026-12-29T08:09:36.896066Z"
         }
       ],
       "warnings": []
@@ -39,51 +31,51 @@
       "items": [
         {
           "name": "ai",
-          "version": "7.1.22",
+          "version": "7.1.23",
           "description": "The TypeScript AI library by Vercel. Type-safe text, streaming, structured outputs, tool calling, agents, embeddings, images, audio, and…",
-          "updated": "2026-12-29T02:14:44.043Z",
-          "weekly": 47735719,
+          "updated": "2026-12-29T23:47:33.046Z",
+          "weekly": 46390576,
           "url": "https://www.npmjs.com/package/ai"
         },
         {
-          "name": "@storybook/addon-mcp",
-          "version": "11.1.2",
-          "description": "Help agents automatically write and test stories for your UI components",
-          "updated": "2026-12-28T14:09:54.150Z",
-          "weekly": 3586065,
-          "url": "https://www.npmjs.com/package/@storybook/addon-mcp"
+          "name": "@assistant-ui/react",
+          "version": "0.16.1",
+          "description": "Open-source TypeScript/React library for building production-grade AI chat experiences",
+          "updated": "2026-12-29T14:43:59.015Z",
+          "weekly": 3909083,
+          "url": "https://www.npmjs.com/package/@assistant-ui/react"
         },
         {
-          "name": "@storybook/mcp",
-          "version": "11.1.2",
-          "description": "MCP server that serves knowledge about your components based on your Storybook stories and documentation",
-          "updated": "2026-12-28T14:07:24.900Z",
-          "weekly": 2448577,
-          "url": "https://www.npmjs.com/package/@storybook/mcp"
+          "name": "mcp-remote",
+          "version": "0.21.1",
+          "description": "Remote proxy for Model Context Protocol, allowing local-only clients to connect to remote servers using oAuth",
+          "updated": "2026-12-29T21:46:19.008Z",
+          "weekly": 3121819,
+          "url": "https://www.npmjs.com/package/mcp-remote"
         },
         {
           "name": "eve",
-          "version": "1.30.0",
+          "version": "1.31.0",
           "description": "Filesystem-first framework for durable backend AI agents. Run `eve init <name> --non-interactive` first to create a new project (scaffolds…",
-          "updated": "2026-12-28T16:02:07.418Z",
-          "weekly": 1979783,
+          "updated": "2026-12-30T02:01:51.748Z",
+          "weekly": 1949820,
           "url": "https://www.npmjs.com/package/eve"
         },
         {
-          "name": "agent-device",
-          "version": "0.22.21",
-          "description": "Open source device layer for AI coding agents: a CLI, MCP server, and typed Node.js API to control mobile, web, TV, and desktop apps on…",
-          "updated": "2026-12-28T12:38:57.158Z",
-          "weekly": 1733339,
-          "url": "https://www.npmjs.com/package/agent-device"
+          "name": "@upstash/context7-mcp",
+          "version": "4.9.21",
+          "description": "MCP server for Context7",
+          "updated": "2026-12-29T09:30:45.025Z",
+          "weekly": 1213217,
+          "url": "https://www.npmjs.com/package/@upstash/context7-mcp"
         },
         {
-          "name": "@posthog/mcp",
-          "version": "1.17.0",
-          "description": "PostHog SDK for Model Context Protocol (MCP) servers — tracks tool usage, intent, and identity",
-          "updated": "2026-12-28T20:20:36.449Z",
-          "weekly": 1147698,
-          "url": "https://www.npmjs.com/package/@posthog/mcp"
+          "name": "instar",
+          "version": "1.3.3039",
+          "description": "Coherence infrastructure for self-evolving AI agents — on the Claude Code or Codex subscription you already have.",
+          "updated": "2026-12-30T06:39:11.635Z",
+          "weekly": 225380,
+          "url": "https://www.npmjs.com/package/instar"
         }
       ],
       "warnings": []
@@ -92,42 +84,17 @@
       "items": [
         {
           "repo": "modelcontextprotocol/registry",
-          "tag": "v1.8.48",
-          "name": "v1.8.48",
-          "url": "https://github.com/modelcontextprotocol/registry/releases/tag/v1.8.48",
-          "publishedAt": "2026-12-29T00:52:28Z",
+          "tag": "v1.8.59",
+          "name": "v1.8.59",
+          "url": "https://github.com/modelcontextprotocol/registry/releases/tag/v1.8.59",
+          "publishedAt": "2026-12-30T00:14:17Z",
           "prerelease": false
-        },
-        {
-          "repo": "openai/codex",
-          "tag": "rust-v0.181.0-alpha.34",
-          "name": "0.181.0-alpha.34",
-          "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.34",
-          "publishedAt": "2026-12-28T17:39:14Z",
-          "prerelease": true
         }
       ],
       "warnings": []
     },
     "hn": {
-      "items": [
-        {
-          "title": "FastAPI now supports MCP (powered by FastMCP)",
-          "url": "https://fastapi.tiangolo.com/tutorial/mcp/",
-          "points": 206,
-          "comments": 45,
-          "hnUrl": "https://news.ycombinator.com/item?id=51086720",
-          "createdAt": "2026-12-28T12:43:26Z"
-        },
-        {
-          "title": "Flowentra – Better than more mean tweets about Claude",
-          "url": "https://flowentra-virid.vercel.app/",
-          "points": 7,
-          "comments": 3,
-          "hnUrl": "https://news.ycombinator.com/item?id=51097847",
-          "createdAt": "2026-12-29T02:08:09Z"
-        }
-      ],
+      "items": [],
       "warnings": []
     },
     "osv": {
@@ -137,12 +104,28 @@
     "devto": {
       "items": [
         {
-          "title": "I Built an AI Agent for Blender. Then the Phone Rang.",
-          "url": "https://dev.to/dansasser/i-built-an-ai-agent-for-blender-then-the-phone-rang-4hjh",
-          "author": "Daniel T Sasser II",
-          "reactions": 21,
-          "comments": 6,
-          "publishedAt": "2026-12-28T15:00:00Z"
+          "title": "Pip Gets a Toolbelt: A Storybook Guide to AI Agent Tools, MCP and Permissions",
+          "url": "https://dev.to/amananandrai/pip-gets-a-toolbelt-a-storybook-guide-to-ai-agent-tools-mcp-and-permissions-16jl",
+          "author": "amananandrai",
+          "reactions": 10,
+          "comments": 3,
+          "publishedAt": "2026-12-30T02:15:00Z"
+        },
+        {
+          "title": "I broke 8 MCP servers on purpose. Claude Code gave me the same error 8 times.",
+          "url": "https://dev.to/jackhole/i-broke-8-mcp-servers-on-purpose-claude-code-gave-me-the-same-error-8-times-115g",
+          "author": "jackhole",
+          "reactions": 5,
+          "comments": 3,
+          "publishedAt": "2026-12-29T12:51:31Z"
+        },
+        {
+          "title": "\"My in-laws are coming for dinner\": teaching ChatGPT to shop at Migros Online",
+          "url": "https://dev.to/migrosonline/my-in-laws-are-coming-for-dinner-teaching-chatgpt-to-shop-at-migros-online-4jp0",
+          "author": "Gabriel Dinant",
+          "reactions": 3,
+          "comments": 3,
+          "publishedAt": "2026-12-29T10:34:33Z"
         }
       ],
       "warnings": []

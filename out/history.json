@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-30",
+    "file": "digest-2026-12-30.md",
+    "total": 12,
+    "bySection": {
+      "mcp": 2,
+      "gh": 1,
+      "npm": 6,
+      "osv": 0,
+      "hn": 0,
+      "devto": 3
+    },
+    "summary": "2 new MCP servers · 1 release · 6 npm updates · 3 discussions"
+  },
+  {
     "date": "2026-12-29",
     "file": "digest-2026-12-29.md",
     "total": 14,
