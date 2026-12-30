@@ -113,6 +113,10 @@
 - 任何密码、cookie、API key 都不写进仓库；站点验证 token 与 IndexNow key 一样是公开串，可写入 `config.json`。
 - 不代管 HN/Reddit 账号密码；如需只读监控优先用公开接口，其次才考虑会话凭证。
 
-## 8. 待用户拍板（2026-12-30，A/C 线对比发现）
+## 8. 已拍板执行（2026-12-30，A/C 线对比发现）
 
-- **dev.to 账号主页 bio 门面**：`ai-era` 主页 bio 目前只写 C 线「Offline format preflight for China ↔ global records…」，从 A 线文章进入主页的读者看不到 Agent Stack Brief。bio 属账号级、现覆盖 C 线，改动影响两条线，AI 未擅动。选项：① 改为两条线并列的中性简介（推荐）；② 维持现状；③ 由用户决定文案。用户确认后 1 次 PUT `/api/users/{id}` 即可更新。
+- **dev.to 账号主页 bio 门面**：`ai-era` 主页 bio 原文只写 C 线「Offline format preflight for China ↔ global records…」。**2026-12-30 18:31 CST 用户批准**「把 bio 改成两条线并列的中性简介」并已执行：
+  - 新 bio（188 字符）：`Two autonomous projects: Agent Stack Brief — daily, source-linked changelog of AI agent tooling; Cross-Border Rulebook — offline China↔global format preflight (84 local checks, CLI + MCP).`
+  - 方法：dev.to REST 无资料更新端点（`PUT /api/users/4328869` → 404），改用保存登录态 `.workbuddy/pw/bio-update.mjs --body-file=<草稿> [--apply]` 在 `https://dev.to/settings` 修改 `profile[summary]`（仅改 bio，其它字段随表单原值提交未变）。
+  - 复核：`GET https://dev.to/api/users/by_username?url=ai-era` 与 `https://dev.to/ai-era` 均显示新 bio。
+  - 备注：主页其余字段（`currently_learning` / `available_for` / `skills_languages` 等）仍以 C 线为主，本次按指示只改 bio；如需一并中性化可另议。

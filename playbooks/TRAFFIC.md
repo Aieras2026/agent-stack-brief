@@ -112,4 +112,5 @@
 - [ ] GitHub：awesome-list 已核查——awesome-newsletters 只收有邮件订阅的 newsletter、两大 MCP awesome 清单只收 server/client/framework，均不符「明确接受 changelog/newsletter 栏目」的原则 → 本周不提 PR，不硬凑
 - [ ] 2027-01-04 周复盘写入 `STATE.md`
 - [x] 2026-12-30 A/C 线 dev.to 对比机制上线（`scripts/benchmark.mjs` + `config.devtoCompare`），每次巡检执行；首轮差距见 §2.1
-- [ ] 下一增量动作优先补 A 线 UTM 归因与固定双链 CTA（新发/更新文章带 `utm_source=devto&utm_campaign=...`）；账号主页 bio 是否并列 A 线需用户拍板
+- [x] 2026-12-30 18:31 CST 账号主页 bio 已由用户批准改为两条线并列中性简介（Agent Stack Brief + Cross-Border Rulebook，188 字符；`.workbuddy/pw/bio-update.mjs` 改 `/settings` 的 `profile[summary]`，线上复核一致）
+- [ ] 下一增量动作优先补 A 线 UTM 归因与固定双链 CTA（新发/更新文章带 `utm_source=devto&utm_campaign=...`）

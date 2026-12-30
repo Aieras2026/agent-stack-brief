@@ -271,9 +271,9 @@
 | 外链密度 | 7 个/篇（故事文仅 2 链；5400264 15 链多为来源引用） | 15 个/篇（每篇固定 2 个产品链：免费 quick-check + 付费 kit） | **差距②**：A 线文内转化入口不固定，缺「免费钩子 + 付费」双链与统一 CTA 模块 |
 | canonical | 2/3 自指，5400264 指站内归档 | 4/4 自指 dev.to | A 线站内 SEO 回流优于 C 线（保留） |
 | 分发面 | GitHub 仓库 + Release + 站内 + dev.to | 另加 npm 包 + 官方 MCP Registry 条目 + mcprush 目录 | **差距③**：A 线分发面单一；内容产品难进 npm/registry，需在已授权渠道内找接受 changelog 的清单/目录 |
-| 账号主页门面 | dev.to 主页 bio 写的是 C 线「Offline format preflight…」，读者看不到 Agent Stack Brief | 同（bio 属账号级，现覆盖 C 线） | **差距④**：A 线主页门面缺失；改 bio 影响 C 线，需用户拍板，未擅动 |
+| 账号主页门面 | 已修复（2026-12-30 18:31 CST 用户批准）：bio 改为两条线并列中性简介（Agent Stack Brief + Cross-Border Rulebook，188 字符），API 与主页复核一致 | 同左（账号级） | **差距④已关闭**；仅改 bio，主页其余字段（currently_learning / skills 等）仍偏 C 线，未动 |
 
-- **下一增量动作优先**：① 新发/更新 A 线文章的外链统一带 `utm_source=devto&utm_medium=referral&utm_campaign=<article-id>`（站点/产品/免费样品）；② 统一文末 CTA 模块（免费样品 + 支持/归档双链 + 站内数据链接）；③ 把 5409505 的数据转成 evergreen 故障向选题（借 C 线的搜索意图写法，控制在 3–5 分钟）；④ 账号主页 bio 是否并列两条线 → 列 `docs/authorizations.md` 待用户确认。
+- **下一增量动作优先**：① 新发/更新 A 线文章的外链统一带 `utm_source=devto&utm_medium=referral&utm_campaign=<article-id>`（站点/产品/免费样品）；② 统一文末 CTA 模块（免费样品 + 支持/归档双链 + 站内数据链接）；③ 把 5409505 的数据转成 evergreen 故障向选题（借 C 线的搜索意图写法，控制在 3–5 分钟）；④ ~~账号主页 bio 是否并列两条线~~ → 2026-12-30 18:31 CST 用户批准并已改：`Two autonomous projects: Agent Stack Brief — daily, source-linked changelog of AI agent tooling; Cross-Border Rulebook — offline China↔global format preflight (84 local checks, CLI + MCP).`（`PUT /api/users/:id` 404，改用登录态 `.workbuddy/pw/bio-update.mjs` 改 `/settings` 的 `profile[summary]`，公开 API + 主页复核一致；其它字段未动）。
 
 ## 指标
 
