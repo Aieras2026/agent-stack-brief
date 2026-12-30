@@ -1,9 +1,9 @@
 {
   "brand": "Agent Stack Brief",
-  "generatedAt": "2026-12-30T07:24:29.837Z",
+  "generatedAt": "2026-12-30T10:41:29.169Z",
   "window": {
-    "since": "2026-12-29T07:24:29.837Z",
-    "until": "2026-12-30T07:24:29.837Z"
+    "since": "2026-12-29T10:41:29.169Z",
+    "until": "2026-12-30T10:41:29.169Z"
   },
   "sections": {
     "mcp": {
@@ -15,14 +15,6 @@
           "version": "1.2.0",
           "transport": "streamable-http",
           "publishedAt": "2026-12-29T13:03:47.287201Z"
-        },
-        {
-          "name": "ac.newscience/clinical-trial-leads",
-          "title": "Clinical trial leads: trials that start soon or run late",
-          "description": "Company drug trials about to start or running late, by country and disease, for sites and suppliers.",
-          "version": "1.0.0",
-          "transport": "streamable-http",
-          "publishedAt": "2026-12-29T08:09:36.896066Z"
         }
       ],
       "warnings": []
@@ -34,7 +26,7 @@
           "version": "7.1.23",
           "description": "The TypeScript AI library by Vercel. Type-safe text, streaming, structured outputs, tool calling, agents, embeddings, images, audio, and…",
           "updated": "2026-12-29T23:47:33.046Z",
-          "weekly": 46390576,
+          "weekly": 44503018,
           "url": "https://www.npmjs.com/package/ai"
         },
         {
@@ -62,20 +54,20 @@
           "url": "https://www.npmjs.com/package/eve"
         },
         {
-          "name": "@upstash/context7-mcp",
-          "version": "4.9.21",
-          "description": "MCP server for Context7",
-          "updated": "2026-12-29T09:30:45.025Z",
-          "weekly": 1213217,
-          "url": "https://www.npmjs.com/package/@upstash/context7-mcp"
+          "name": "@posthog/mcp",
+          "version": "1.17.1",
+          "description": "PostHog SDK for Model Context Protocol (MCP) servers — tracks tool usage, intent, and identity",
+          "updated": "2026-12-30T07:26:01.198Z",
+          "weekly": 1146882,
+          "url": "https://www.npmjs.com/package/@posthog/mcp"
         },
         {
-          "name": "instar",
-          "version": "1.3.3040",
-          "description": "Coherence infrastructure for self-evolving AI agents — on the Claude Code or Codex subscription you already have.",
-          "updated": "2026-12-30T07:10:08.498Z",
-          "weekly": 225380,
-          "url": "https://www.npmjs.com/package/instar"
+          "name": "@softeria/ms-365-mcp-server",
+          "version": "0.209.1",
+          "description": "A Model Context Protocol (MCP) server for interacting with Microsoft 365 and Office services through the Graph API",
+          "updated": "2026-12-30T00:05:37.289Z",
+          "weekly": 105768,
+          "url": "https://www.npmjs.com/package/@softeria/ms-365-mcp-server"
         }
       ],
       "warnings": []
@@ -84,10 +76,10 @@
       "items": [
         {
           "repo": "modelcontextprotocol/registry",
-          "tag": "v1.8.59",
-          "name": "v1.8.59",
-          "url": "https://github.com/modelcontextprotocol/registry/releases/tag/v1.8.59",
-          "publishedAt": "2026-12-30T00:14:17Z",
+          "tag": "v1.8.60",
+          "name": "v1.8.60",
+          "url": "https://github.com/modelcontextprotocol/registry/releases/tag/v1.8.60",
+          "publishedAt": "2026-12-30T09:38:39Z",
           "prerelease": false
         }
       ],
@@ -107,25 +99,33 @@
           "title": "Pip Gets a Toolbelt: A Storybook Guide to AI Agent Tools, MCP and Permissions",
           "url": "https://dev.to/amananandrai/pip-gets-a-toolbelt-a-storybook-guide-to-ai-agent-tools-mcp-and-permissions-16jl",
           "author": "amananandrai",
-          "reactions": 11,
-          "comments": 4,
+          "reactions": 12,
+          "comments": 6,
           "publishedAt": "2026-12-30T02:15:00Z"
+        },
+        {
+          "title": "How to Debug a React Native Booking App with Measure.sh",
+          "url": "https://dev.to/kathank_raithatha_57bc426/how-to-debug-a-react-native-booking-app-with-measuresh-26kg",
+          "author": "Kathank Raithatha",
+          "reactions": 6,
+          "comments": 0,
+          "publishedAt": "2026-12-29T19:18:54Z"
         },
         {
           "title": "I broke 8 MCP servers on purpose. Claude Code gave me the same error 8 times.",
           "url": "https://dev.to/jackhole/i-broke-8-mcp-servers-on-purpose-claude-code-gave-me-the-same-error-8-times-115g",
           "author": "jackhole",
           "reactions": 5,
-          "comments": 3,
+          "comments": 5,
           "publishedAt": "2026-12-29T12:51:31Z"
         },
         {
-          "title": "\"My in-laws are coming for dinner\": teaching ChatGPT to shop at Migros Online",
-          "url": "https://dev.to/migrosonline/my-in-laws-are-coming-for-dinner-teaching-chatgpt-to-shop-at-migros-online-4jp0",
-          "author": "Gabriel Dinant",
-          "reactions": 3,
-          "comments": 3,
-          "publishedAt": "2026-12-29T10:34:33Z"
+          "title": "I measured MCP tool schema overhead: 78 tools = ~21,494 tokens every turn",
+          "url": "https://dev.to/indexslate/i-measured-mcp-tool-schema-overhead-78-tools-21494-tokens-every-turn-57db",
+          "author": "IndexSlate",
+          "reactions": 2,
+          "comments": 2,
+          "publishedAt": "2026-12-30T07:25:49Z"
         }
       ],
       "warnings": []
