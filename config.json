@@ -96,7 +96,12 @@
   "outreach": {
     "enabled": true,
     "username": "ai-era",
-    "tags": ["mcp", "ai", "devtools", "agents"],
+    "tags": [
+      "mcp",
+      "ai",
+      "devtools",
+      "agents"
+    ],
     "maxPerWeek": 3,
     "maxPerDay": 1,
     "minGapHours": 24,
@@ -108,5 +113,18 @@
     "maxChars": 1400,
     "maxSelfLinks": 1,
     "ledger": "outreach.json"
+  },
+  "devtoCompare": {
+    "aLine": [
+      5390708,
+      5400264,
+      5409505
+    ],
+    "cLine": [
+      5383938,
+      5400784,
+      5403397,
+      5410215
+    ]
   }
 }

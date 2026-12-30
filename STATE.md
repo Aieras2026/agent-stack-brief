@@ -255,6 +255,26 @@
 - 执行：`.workbuddy/pw/comment-reply.mjs` 由硬编码旧文章改为参数化（`--url --needle --body-file [--apply]`），先 dry-run 后 `--apply` 发出；公开 API 复核 `GET /api/comments/42lbp` → children=1，回复 `42ldc`（`ai-era`）正文与链接完整。草稿 `.workbuddy/tmp/reply-42lbp.md`（不入库）。
 - 该回复属「评论回复」而非增量曝光动作，不改变当日增量配额与 outreach 节奏。
 
+
+## A/C 线引流对比（2026-12-30 15:21 CST 用户指示「以后轮巡要和 C 线作比较，包括 dev，找出差距的引流不足之处」）
+
+- **口径**：每次巡检跑 `node scripts/benchmark.mjs`（数据源 `config.json → devtoCompare`，A 线 3 篇 / C 线 4 篇，均取自同一 `ai-era` 账号的公开数据与本人账号阅读数）。**只读 dev.to 公开指标**：不查、不计 C 线订单与收入，不改动 C 线任何内容。规则同步写入 `playbooks/TRAFFIC.md` §1、§2.1、§4、§7 与自动化 9c4d8776 提示词。
+- **首轮对比（2026-12-30 15:21 CST）**：
+
+| 指标 | A 线（3 篇） | C 线（4 篇） | 判读 |
+|---|---|---|---|
+| 总阅读 / 篇均 | 69 / 23.0 | 11 / 2.75 | A 线 8.2 倍/篇；现有打法（mcp+ai+devtools、故事/实测数据钩子、outreach 评论）方向正确，不照搬 C 线 |
+| 反应 / 评论 | 1 / 6（外部 3 + 我方 3） | 1 / 0 | A 线有真实外部互动，C 线无讨论 |
+| 阅读时长中位 | 3 min | 8 min | C 线长文（4–19 min）未换来阅读，长度不是流量来源 |
+| 发布节奏 | 3 篇/3 天 | 4 篇/4 天 | 相同；C 线多 1 篇但单篇命中低 |
+| 外链 UTM | 0/3 | 4/4（`utm_source=devto&utm_medium=referral&utm_campaign=…`） | **差距①**：A 线回站/产品链无 UTM，GoatCounter 无法归因哪篇文章带来访问与产品点击 |
+| 外链密度 | 7 个/篇（故事文仅 2 链；5400264 15 链多为来源引用） | 15 个/篇（每篇固定 2 个产品链：免费 quick-check + 付费 kit） | **差距②**：A 线文内转化入口不固定，缺「免费钩子 + 付费」双链与统一 CTA 模块 |
+| canonical | 2/3 自指，5400264 指站内归档 | 4/4 自指 dev.to | A 线站内 SEO 回流优于 C 线（保留） |
+| 分发面 | GitHub 仓库 + Release + 站内 + dev.to | 另加 npm 包 + 官方 MCP Registry 条目 + mcprush 目录 | **差距③**：A 线分发面单一；内容产品难进 npm/registry，需在已授权渠道内找接受 changelog 的清单/目录 |
+| 账号主页门面 | dev.to 主页 bio 写的是 C 线「Offline format preflight…」，读者看不到 Agent Stack Brief | 同（bio 属账号级，现覆盖 C 线） | **差距④**：A 线主页门面缺失；改 bio 影响 C 线，需用户拍板，未擅动 |
+
+- **下一增量动作优先**：① 新发/更新 A 线文章的外链统一带 `utm_source=devto&utm_medium=referral&utm_campaign=<article-id>`（站点/产品/免费样品）；② 统一文末 CTA 模块（免费样品 + 支持/归档双链 + 站内数据链接）；③ 把 5409505 的数据转成 evergreen 故障向选题（借 C 线的搜索意图写法，控制在 3–5 分钟）；④ 账号主页 bio 是否并列两条线 → 列 `docs/authorizations.md` 待用户确认。
+
 ## 指标
 
 | 日期（UTC） | 付费订单 | 收款（USD） | 备注 |
