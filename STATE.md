@@ -1,7 +1,7 @@
 # STATE
 
 - 阶段：**L1 自主运行中，首单计时中** —— 站点、结账、订单监测、站内归档与每 6 小时自主巡检（`9c4d8776`，ACTIVE，2026-12-29 起；原每日 15:30）继续；仅「新建独立业务」迁移暂停（方案见 `.workbuddy/plan-business-split.md`，未动后台与代码）
-- 最后更新：2026-12-29
+- 最后更新：2026-12-30
 - 当前项目：Agent Stack Brief（自动简报 + 数据档案，PWYW 最低 $1）
 - 仓库：https://github.com/Airea2026/agent-stack-brief
 - 正式站点：https://airea2026.github.io/agent-stack-brief/
@@ -258,6 +258,7 @@
 | 2026-12-29 13:03 UTC | 0 | 0 | 21:05 CST 巡检（本次仅监控）：付费 SKU 实时 paid=0 / $0（metrics.json checkedAt 2026-12-29T13:02:47Z）；最近 8 次 Actions 全 success（digest 07:01 UTC、orders 07:43 UTC、heartbeat 07:45 UTC 均定时触发）；dev.to `5390708` 26 阅读 / 0 反应 / 4 评论（无新评论，线程停在 ai-era 的 42dfe）、`5400264` 11 阅读 / 1 反应 / 0 评论；GoatCounter today=1 / last7d=1（仍为接入验证 1 次）；outreach allowed=false（今日 1/1、24h 间隔未满，下次 2026-12-29T23:46Z）；当日增量动作已由 10:50 CST 重发 5400264 与 12:20 CST Release v0.1.0 完成，按每日 ≤1 本窗口不做增量动作；未到闸门（2027-01-11 / 2027-01-27 / 2027-02-26） |
 | 2026-12-29 19:04 UTC | 0 | 0 | 2026-12-30 03:04 CST 巡检（本次仅监控，00:00–11:59 不做增量）：付费 SKU 实时 paid=0 / $0（metrics.json checkedAt 2026-12-29T19:03:17Z）；最近 8 次 Actions 全 success（最新 orders 13:27:47Z 定时 success）；dev.to A 线 `5390708` 26 阅读 / 0 反应 / 4 评论（无新评论，停在 42dfe）、`5400264` 11 阅读 / 1 反应 / 0 评论（`/api/articles/me/published` 取 views）；**GoatCounter today=4 / last7d=4**（2026-12-29：`/agent-stack-brief/archive/2026-12-29.html` 3 次、`/agent-stack-brief` 1 次）——较上轮 1/1 新增 3 次真实访问，全部落在 12-29 归档页（5400264 的 canonical 目标），为接入验证外的首批自然访问；outreach allowed=false（今日 1/1、24h 间隔未满，下次 2026-12-29T23:46Z）；站点 `/`、`/archive/2026-12-29.html`、`/data/latest.json` 均 200；未到闸门（2027-01-11 / 2027-01-27 / 2027-02-26） |
 | 2026-12-29 23:55 UTC | 0 | 0 | 07:55 CST「引流加码」执行（用户指示「现在重点是进行引流」）：订单仍 0（paid=0 / $0，checkedAt 2026-12-29T23:48:16Z）；**GoatCounter today=7 / last7d=7**（2026-12-29：`archive/2026-12-29.html` 4 + 首页 3；扣除 1 次接入验证 = 6 次自然访问）；outreach #2 已发（文章 5405118 评论 `42klj`，滚动周 2/3，下次 2026-12-30T23:52Z）；新原创数据帖 `5409505` 已发（23:54Z 发布=07:54 CST，tags mcp/ai/devtools/opensource，canonical 自指）；`5400264` 加 `python` 标签；awesome-list 无合格清单未提 PR；`npm test` 39 通过；A 线 dev.to 现 3 篇（5390708、5400264、5409505） |
+| 2026-12-30 01:08 UTC | 0 | 0 | 09:07 CST 巡检（00:00–11:59 窗口，**本次仅监控**）：付费 SKU 实时 paid=0 / $0（metrics.json checkedAt 2026-12-30T01:07:40Z），首单未出现；最近 8 次 Actions 全 success（最新 orders 2026-12-29T19:22:29Z）；dev.to A 线 `5390708` 26 阅读 / 0 反应 / 4 评论（无新评论，停在 42dfe）、`5400264` 11 阅读 / 1 反应 / 0 评论、新帖 `5409505` **20 阅读** / 0 反应 / 0 评论（发布约 1.2 小时）；**GoatCounter today=0 / last7d=7**（12-29：archive 4 + 首页 3，12-30 UTC 尚无访问）；outreach allowed=false（今日 1/1、下次 2026-12-30T23:52Z）；当日增量动作已由 07:48–07:56 CST 执行（outreach #2 + 5409505 + python 标签），本窗口按规则不做增量；站点 `/`、`/archive/2026-12-29.html`、`/data/latest.json`、产品页 primary/archive、新帖均 200；未到闸门（2027-01-11 / 2027-01-27 / 2027-02-26） |
 
 ## 决策日志
 
