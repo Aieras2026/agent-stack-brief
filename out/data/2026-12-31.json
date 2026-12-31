@@ -1,9 +1,9 @@
 {
   "brand": "Agent Stack Brief",
-  "generatedAt": "2026-12-31T14:12:56.840Z",
+  "generatedAt": "2026-12-31T14:33:38.660Z",
   "window": {
-    "since": "2026-12-30T14:12:56.840Z",
-    "until": "2026-12-31T14:12:56.840Z"
+    "since": "2026-12-30T14:33:38.660Z",
+    "until": "2026-12-31T14:33:38.660Z"
   },
   "sections": {
     "mcp": {
@@ -106,7 +106,7 @@
         {
           "title": "Show HN: I indexed 200k UI components so Claude stops building its own",
           "url": "https://github.com/mishafyi/OpenDesign-MCP",
-          "points": 20,
+          "points": 21,
           "comments": 2,
           "hnUrl": "https://news.ycombinator.com/item?id=51123786",
           "createdAt": "2026-12-30T20:18:17Z"
