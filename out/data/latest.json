@@ -1,13 +1,21 @@
 {
   "brand": "Agent Stack Brief",
-  "generatedAt": "2026-12-31T06:49:44.444Z",
+  "generatedAt": "2026-12-31T07:07:19.673Z",
   "window": {
-    "since": "2026-12-30T06:49:44.444Z",
-    "until": "2026-12-31T06:49:44.444Z"
+    "since": "2026-12-30T07:07:19.673Z",
+    "until": "2026-12-31T07:07:19.673Z"
   },
   "sections": {
     "mcp": {
       "items": [
+        {
+          "name": "ac.compare/air-conditioners",
+          "title": "compare.ac: Live AC Sizing (BTU/kW, US/AU/NZ/EU), 2027 Rebates & HVAC Prices",
+          "description": "46 HVAC tools: live BTU/kW AC sizing (US/AU/NZ/EU), noise dB, 2027 rebates, quote check & prices.",
+          "version": "1.15.0",
+          "transport": "streamable-http",
+          "publishedAt": "2026-12-31T07:00:04.033546Z"
+        },
         {
           "name": "ac.newscience/scientific-discovery-evaluator",
           "title": "AI scientific discovery & portfolio due-diligence evaluator",
