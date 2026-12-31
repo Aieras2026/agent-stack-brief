@@ -161,7 +161,17 @@
       "devto": "devto",
       "github": "github",
       "site": "site",
-      "store": "pocketsflow"
+      "store": "pocketsflow",
+      "npm": "npm",
+      "hashnode": "hashnode",
+      "bluesky": "bluesky",
+      "dailydev": "dailydev",
+      "reddit": "reddit",
+      "hn": "hn",
+      "producthunt": "producthunt",
+      "juejin": "juejin",
+      "v2ex": "v2ex",
+      "x": "x"
     }
   }
 }

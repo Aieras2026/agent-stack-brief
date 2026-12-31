@@ -8,7 +8,7 @@
 
 - 唯一成功判据：任一 A 线付费 SKU（primary `6b330eb67c1bf84834553233`、archive `6b3317e07c1bf84834583f3a`、deploy `6b35a1620cf00ed072a15c34`）出现 ≥1 笔 `paid` 订单；免费 SKU（sample / deploy_free）不计收入。
 - 零预算：不买广告、流量、工具或账号；不刷量、不群发、不拉票。
-- 外发只走已授权渠道：GitHub、dev.to；HN / Reddit 由用户本人写、本人发。
+- 外发只走已授权渠道：**自主可运营**的 GitHub、dev.to、站内、IndexNow，以及任何无需用户账号且规则明确接受的目录/清单/开源平台（先读规则、每渠道只提交 1 次）；**需用户账号或凭据**的平台（npm、Bluesky、Hashnode、daily.dev、Reddit、HN、Product Hunt、掘金、V2EX、X 等）由用户授权后接入（清单见 §6 与 `channels.json`）；HN / Reddit 原则上由用户本人写、本人发。
 - 只运营 A 线；不读、不写、不统计 C 线及其它项目。**唯一例外（2026-12-30 用户指示）**：每次巡检用 `node scripts/benchmark.mjs` 只读对比 C 线在 dev.to 的公开文章指标（阅读/反应/评论/标签/外链/UTM/主页门面）以找出 A 线引流差距；不查、不计 C 线订单与收入，不改动 C 线任何内容。
 
 ## 2. 现状（2026-12-29 01:05 UTC 实测）
@@ -49,13 +49,32 @@
 3. **GitHub 分发（慢，可信）**：README 首屏直达「最新一期 / 归档 / 月度 / RSS / 支持」；每日自动提交保持仓库活跃；Release 提供 kit 快照；只向明确接受 changelog/newsletter 栏目的 awesome 清单提 1–2 个 PR（先读清单贡献规则，被拒即止）。
 4. **需用户账号的渠道（HN / Reddit）**：不代写、不代发。用户本人写、本人发；AI 供可核对的数据、链接与回复素材，并用公开接口监控（步骤见 `docs/authorizations.md` §3–4）。
 
+### 3.1 渠道矩阵（单一真相：`channels.json`；每次巡检按状态推进）
+
+| 渠道 | 状态 | 谁运营 | 获客类型 | 当前下一步 |
+|---|---|---|---|---|
+| 站内站点 + 归档 + RSS + sitemap + IndexNow | active | AI | 复利（2–6 周） | 保持 200；观察 GoatCounter 来源与落地页 |
+| dev.to（ai-era，4 篇 A 线） | active | AI | 快、量中 | 观察 5419241；原创 ≤2/周（下次 2027-01-04 月度帖）；outreach 下次 2027-01-04T23:46Z |
+| GitHub（agent-stack-brief + agent-stack-deploy） | active | AI | 慢、可信 | README/topics/Release 已就绪；可向明确收录 CLI/部署工具的清单提 1 个 PR（如 Dumbris/awesome-mcp-devtools） |
+| **npm（agent-stack-deploy）** | **needs_user（P0）** | 用户→AI | 高：`npx agent-stack-deploy` 一行安装 + npm 搜索 + 解锁 MCP 目录资格 | 用户 `npm login` 或给 publish token；AI 发布 0.1.0 |
+| **Bluesky** | **needs_user（P1）** | 用户→AI | 中：免费 API，可自动发新文/Release | 用户给 handle + app password（或授权注册） |
+| **Hashnode** | **needs_user（P1）** | 用户→AI | 中：开发者博客，canonical 跨站同步 | 用户给 PAT + publication host |
+| daily.dev | needs_user（P2） | 用户 | 中：直接发帖（250 rep 才可建议 source） | 用户注册并登录，AI 给文案 |
+| Reddit（r/mcp 等） | needs_user（P2） | 用户发 | 高意向 | 用户本人发；AI 给实测数据与草稿 |
+| HN（Show HN） | needs_user（P2） | 用户发 | 极高爆发 | 用户本人发；AI 给标题/正文/首评 |
+| Product Hunt / 掘金 / V2EX / X | needs_user（P3） | 用户→AI | 中/低 | 等账号授权；零预算不买 PF 付费 X 计划 |
+| MCP 目录（官方 Registry / mcp.so / Glama / Smithery / mcpservers.org） | needs_product | AI | 中 | 只收 MCP server 且多数要求 npm 包；先解决 npm，再评估给 CLI 加 `mcp` server 模式后提交 |
+
+规则：每个渠道提交 1 次即止，不重复投递；某渠道连续 3 次动作 0 回站则停；新渠道上线后 `utm_source` 取值以 `config.json → attribution.channels` 为准。
+
 ## 4. 节拍
 
-- **每 6 小时巡检**：订单、CI、站点健康、三篇文章与被评论帖的评论；跑 `node scripts/benchmark.mjs` 做 A/C 线 dev.to 对比并记录 A 线引流差距；有新评论即回，不刷评。
-- **每日 1 个增量动作**（CST 12:00–23:59，配额关着或没有合格候选就跳过，不补做、不绕过）：
-  周一 评论｜周二 原创帖或 GitHub｜周三 评论｜周四 SEO 资产｜周五 评论｜周末 只测量。
-  当前下次评论允许时间：2026-12-29T23:46Z（CST 12-30 07:46）。
-- **每周一复盘**：订单、GoatCounter 访问/来源（`node scripts/analytics.mjs`）、dev.to 阅读/反应、star/Release 下载 → 写入 `STATE.md`「指标」，按 §5 决定加/减/停。
+- **每 6 小时巡检 = 监控 + 诊断 + 1 个动作**（2026-12-31 用户指示「每次轮巡不仅仅统计数据，还要根据数据和差距做出相应动作」）：
+  - 每次先复检上一次动作的指标（有效 / 无效 / 待观察）；无效就换方向，不重复无效动作。
+  - 差距诊断顺序：① 回站访问（GoatCounter 当日/7 日与来源、落地页）→ ② 产品点击（`outbound/product-*`）→ ③ 付费订单（watch-orders）→ ④ A/C 线 dev.to 对比（benchmark）→ ⑤ 渠道状态（`channels.json`）。
+  - 按差距选 **1 个**动作，优先级：a) 新评论即回；b) 有访问无产品点击 → 改首屏/文内 CTA/置顶产品链接/落地页文案（先改最弱一环，A/B 留痕）；c) 有点击无订单 → 查定价/信任/结账与产品页文案，不盲目加量；d) 某文阅读高但 UTM 点击低 → 改该文标题/摘要/标签；e) 渠道单一或某渠道 3 次无回站 → 推进 `channels.json` 下一个 pending 渠道的一步（清单 PR / 目录提交 / 凭据就绪则发布）；f) outreach（配额开放时）；g) 站内/README/仓库小优化（结构化数据、内链、topics、README 入口）。
+  - 配额：**外发类动作**（发新原创帖、outreach、新平台/清单/目录提交）每日合计 ≤1 且只在 12:00–23:59 CST 做；原创 ≤2 篇/周；outreach 按 `config.outreach`；同一渠道提交 1 次即止。**低风险站内/仓库优化** 00:00–11:59 也可做，但同一改动不重复。每次动作都必须记入 `STATE.md`「动作台账」（gap 证据 → 动作 → 预期指标 → 复检日）；当天确实没有合格动作时写「无合格动作 + 原因」，不硬凑、不刷。
+- **每周一复盘**：订单、GoatCounter 访问/来源（`node scripts/analytics.mjs`）、dev.to 阅读/反应、star/Release 下载 → 写入 `STATE.md`「指标」，按 §5 决定加/减/停；同步更新 `channels.json` 状态。
 
 ## 5. 判定规则（先定规则，后执行）
 
@@ -94,11 +113,17 @@
 |---|---|---|---|---|
 | ~~P0~~ | ~~Google Search Console~~ | **已取消（2026-12-29）**：Google 全系不可达，用户也打不开 | —— | 不依赖 Google；收录靠 IndexNow（Bing），测量靠 GoatCounter |
 | ✓ | 站点统计 GoatCounter | **已完成（2026-12-29，AI 自行注册 `agentstackbrief`、改配置、自托管脚本上线、建只读 token）** | —— | 自动巡检用 `node scripts/analytics.mjs` 读当日/7 日访问与热门路径；凭据只存本机 `.workbuddy/goatcounter.txt` |
-| P1（可选） | Bing Webmaster Tools | 能打开 bing.com 且有 Microsoft 账号时：登录 → `Add site` → HTML Meta Tag → 复制 `msvalidate.01`（约 3 分钟）；不做也不影响 IndexNow 自动提交 | `msvalidate.01` token | 写入配置并部署后你回点 Verify；可看收录与抓取错误 |
 | ✓ | Pocketsflow 店铺与门面 | **已完成（2026-12-29）**：A 线迁到新业务 `agent.pocketsflow.com`（账户名/品牌 `Agent Stack Brief`、品牌蓝配色、独立产品页、品牌头像已上传、显示模式已切 `branded` 去真名）；旧业务 aiera 的旧 A 产品已下架 | —— | 已复核产品页、结账页、线上 CTA、交付 zip 与前台顶栏 |
-| P1 | Pocketsflow 收款 | 实名认证 + 绑定国内银行卡（提现前必做，不阻塞运营） | —— | 首单后给提现路径建议 |
+| **P0（新增，2026-12-31）** | **npm 发布 `agent-stack-deploy`** | 本机执行 `npm login` 并在浏览器完成 2FA（约 2 分钟）；或到 npmjs.com → Access Tokens 建一个有 publish 权限的 granular/automation token，存到本机 `.workbuddy/npm_token.txt`（不入库） | 无需交我，留在本机即可；或把 token 内容放该文件 | 我 `npm publish --dry-run` 后发 0.1.0；`npx agent-stack-deploy` 一行可用；npm 搜索可发现；并解锁官方 MCP Registry / Glama / mcp.so 等目录的提交资格（需再给 CLI 加 `mcp` server 模式，另行评估） |
+| P1（新增） | **Bluesky 项目号** | 有账号：bsky.app → Settings → App Passwords → 新建并给我 handle + app password（2 分钟）。没账号但同意我运营：告诉我一个可用邮箱并确认，我注册项目号（需你点邮件确认，约 2 分钟） | handle + app password（存 `.workbuddy/bluesky.txt`，不入库） | 我用 atproto API 自动发新一期 / Release / 数据帖（带 `utm_source=bluesky`），观察回站 |
+| P1（新增） | **Hashnode 跨站同步** | 登录 hashnode.com → Developer settings → Personal access token（2 分钟）；如无 publication 告诉我，我建议新建 | PAT + publication host（存 `.workbuddy/hashnode.txt`，不入库） | 我用 GraphQL API 把 4 篇 A 线文章 canonical 同步到 Hashnode，接新文自动同步，带 `utm_source=hashnode` |
+| P2（新增） | **daily.dev** | 注册并登录 daily.dev（约 3 分钟）；新号需 250 rep 才能建议 source，但可直接 New Post 分享 | 或给登录态（profile），不给也行 | 我起草短帖文案与链接（带 UTM），你粘贴或我操作 |
 | P2 | Hacker News / Reddit | 有号才做：先参与 1–2 周；出现强数据期时你写你发（各 10–15 分钟） | 账号名、是否已有号 | 供数据、链接与回复素材，公开接口监控 |
+| P3（新增） | Product Hunt / 掘金 / V2EX / X | 有账号愿意开则给账号或 token；没有就跳过 | 账号/凭据或登录态 | 我准备文案/译文/图片；上线各 1 次 |
+| P1 | Pocketsflow 收款 | 实名认证 + 绑定国内银行卡（提现前必做，不阻塞运营） | —— | 首单后给提现路径建议 |
 | P3 | API key 轮换 | 运营稳定后轮换 DEV / Pocketsflow key | 新 key 存 GitHub Actions Secret | 复测发布与订单监测 |
+
+> 以上需用户配合的项也会记在 `channels.json → channels[].status = needs_user` 与 `docs/authorizations.md`；每项只做 1 次，不做自动重试轰炸。
 
 细则与逐步操作：`docs/authorizations.md`（GSC §1 已取消留档、Bing §2 可选、HN §3、Reddit §4、统计 §5 已由 AI 完成）。
 
@@ -118,3 +143,4 @@
 - [x] 2026-12-30 A/C 线 dev.to 对比机制上线（`scripts/benchmark.mjs` + `config.devtoCompare`），每次巡检执行；首轮差距见 §2.1
 - [x] 2026-12-30 18:31 CST 账号主页 bio 已由用户批准改为两条线并列中性简介（Agent Stack Brief + Cross-Border Rulebook，188 字符；`.workbuddy/pw/bio-update.mjs` 改 `/settings` 的 `profile[summary]`，线上复核一致）
 - [x] 2026-12-30 18:40 CST 中性 UTM 归因 + 多渠道入口 + 固定双链 CTA 上线（`config.attribution` + `src/attribution.mjs`；存量 3 篇用 `scripts/apply-utm.mjs --apply` 改写，新发文章由 `publish-devto.mjs` 自动带；站内 CTA source=site、README source=github；A 线自有链接 UTM 17/17）
+- [x] 2026-12-31 08:55 CST 用户指示「每次轮巡不仅统计数据，还要根据数据和差距做出相应动作；阵地不只 dev，找其它 AI / 可自主运营平台；需要配合的说明白」→ 新增 `channels.json` 渠道矩阵（site/devto/github 自主 active；npm P0、Bluesky P1、Hashnode P1、daily.dev P2、Reddit/HN P2、PH/掘金/V2EX/X P3 待用户；MCP 目录待产品形态）；§4 节拍改为「每次巡检 = 监控 + 诊断 + 1 个动作」；`config.attribution.channels` 预置新渠道 source；自动化提示词同步更新；STATE 新增「动作台账」。

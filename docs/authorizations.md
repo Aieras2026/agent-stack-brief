@@ -15,6 +15,13 @@
 | 3 | Hacker News | 注册账号、先参与；帖文与评论**由你本人写、本人发** | 是否已有账号；是否同意「你写你发」；只读监控方式 | 15 分钟 + 养号 |
 | 4 | Reddit | 用现有账号、先参与、读版规、**本人发帖** | 账号名、目标子版；是否同意「每周≤1 帖、先 modmail」 | 视养号 |
 | 5 | ~~（可选）站点统计~~ | **已完成（2026-12-29，AI 自行）**：GoatCounter 账号 `agentstackbrief`，脚本 `assets/goatcounter.js` 自托管，只读 token 存本机 `.workbuddy/goatcounter.txt`（不入库），`node scripts/analytics.mjs` 可读当日/7 日访问与热门路径 | —— | 已写入 `config.json → analytics.goatcounter` |
+| 6 | **npm（P0，2026-12-31 新增）** | 本机 `npm login` 并过 2FA；或在 npmjs.com 建 publish 权限的 granular/automation token 放本机 `.workbuddy/npm_token.txt`（不入库） | token 留在本机即可 | 发布 `agent-stack-deploy@0.1.0`，`npx agent-stack-deploy` 可用；解锁 MCP 目录资格 |
+| 7 | **Bluesky（P1）** | 有号：Settings → App Passwords 新建后给我 handle + app password；无号且同意：告诉我可用邮箱并确认，我注册项目号 | handle + app password（`.workbuddy/bluesky.txt`）或邮箱确认 | atproto API 自动发新一期/Release/数据帖（带 `utm_source=bluesky`） |
+| 8 | **Hashnode（P1）** | 登录 → Developer settings → Personal access token；如无 publication 我建议新建 | PAT + publication host（`.workbuddy/hashnode.txt`） | GraphQL API 把 4 篇 A 线文章 canonical 同步，接新文自动同步 |
+| 9 | **daily.dev（P2）** | 注册并登录 daily.dev（新号需 250 rep 才能建议 source，但可直接 New Post） | 登录态或自行粘贴 | 我出短帖文案（带 UTM） |
+| 10 | Product Hunt / 掘金 / V2EX / X（P3） | 有账号愿开则给凭据或登录态；没有就跳过 | 账号凭据 | 各渠道上线 1 次，文案/译文/图由我准备 |
+
+> 渠道矩阵与状态单一真相：`channels.json`（每次巡检更新 `next` / `lastActionAt`）；`utm_source` 取值见 `config.json → attribution.channels`。
 
 ---
 

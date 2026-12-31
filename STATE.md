@@ -63,15 +63,24 @@
 
 用户将 A 线运营完全交由 AI：策略、节奏、渠道与停损执行均由 AI 自定。边界不变：只做 A 线；只读对比 C 线 dev.to 公开指标，不查/不计 C 线订单与收入，不动 C 线内容；0 预算；外发仅 dev.to / GitHub；密钥不入库。AI 运营大纲：
 
-- **北极星与漏斗**：周自然访问（GoatCounter）→ 产品页 → 付费订单（任一付费 SKU ≥1 笔 paid 即成功；T0 2026-12-28 02:30 UTC，硬截止 2027-02-26 02:30 UTC）。第 3 天现状：dev.to 3 篇 69 阅读（篇均 23）/ 1 反应 / 6 评论；站内 7 日 9 访问（12-29 七次、12-30 两次，均落在 archive/2026-12-29.html 与首页）；0 单。瓶颈仍是「被发现」，其次是「dev.to 阅读 → 站内 → 产品页」的转化密度。
-- **每周节奏**：
-  - 每日 12:00–23:59 CST 窗口做且只做 1 个增量动作；00:00–11:59 窗口仅监控。
-  - 增量优先级：① outreach（配额开放时优先用：滚动 7 天 ≤3、每日 ≤1、间隔 ≥24h、同题材且能带独立数据/实测）；② 原创数据帖 2 篇/周（周二、周五窗口；取材最新一期 digest 的真实数字；标题带具体数字或故障词；3–5 分钟；publish-devto.mjs 自动 UTM + 双链 CTA；发完把 id 加入 config.devtoCompare.aLine）；③ 站点/README/元数据巡检，或按 A/C 对比补最弱一项。
-  - 月首发月度聚合帖（canonical 指向 /monthly/<YYYY-MM>.html）。
-  - 每 6 小时巡检四件事：订单（watch-orders）、Actions、评论（三篇 A 线 + 新帖）、GoatCounter + benchmark。
-- **周复盘（每周一巡检窗口）**：看 GoatCounter Campaigns（utm_source / utm_content）与 Pocketsflow 订单来源，保留有回站渠道、砍零点击渠道；用 benchmark 找 A 线最弱项并在下一次增量动作补掉。
+- **北极星与漏斗**：周自然访问（GoatCounter）→ 产品点击（`outbound/product-*`）→ 付费订单（任一付费 SKU ≥1 笔 paid 即成功：primary / archive / deploy；T0 2026-12-28 02:30 UTC，硬截止 2027-02-26 02:30 UTC）。2026-12-31 08:50 CST 现状：dev.to 4 篇 69 阅读（篇均 17.3）/ 1 反应 / 6 评论；A 线 UTM 29/29；GoatCounter 7 日 12、UTC 当日 0；0 单。瓶颈仍是「被发现」，其次是「阅读 → 回站 → 产品点击 → 订单」的转化密度；产品点击自 2026-12-31 00:38 UTC 起可测。
+- **每次巡检 = 监控 + 诊断 + 1 个动作**（2026-12-31 08:55 CST 用户指示「每次轮巡不仅统计数据，还要根据数据和差距做出相应动作进行引流」）：
+  - 先复检上一次动作（有效 / 无效 / 待观察），无效就换方向，不重复无效动作。
+  - 差距顺序：回站访问与来源 → 产品点击 → 付费订单 → A/C 线 dev.to 对比 → 渠道状态（`channels.json`）。
+  - 动作优先级：a) 新评论即回；b) 有访问无点击 → 改首屏/文内 CTA/置顶产品链接/落地页文案；c) 有点击无订单 → 查定价/信任/结账与产品页；d) 高阅读低 UTM 点击 → 改该文标题/摘要/标签；e) 渠道单一或某渠道 3 次无回站 → 推进 `channels.json` 下一个 pending 渠道的一步；f) outreach（配额开放时）；g) 站内/README/仓库小优化。
+  - 配额：外发类（新原创帖 / outreach / 新平台或清单提交）每日合计 ≤1 且仅 12:00–23:59 CST；原创 ≤2 篇/周；outreach 按 `config.outreach`；同一渠道提交 1 次即止；低风险站内/仓库优化 00:00–11:59 可做、同一改动不重复；没有合格动作就记「无合格动作 + 原因」，不硬凑。
+  - 每次动作记入下方「动作台账」；每周一复盘同步更新 `channels.json` 状态与 §5 判定。
+- **渠道矩阵**（单一真相 `channels.json`、`playbooks/TRAFFIC.md` §3.1）：自主运营 = 站内 + dev.to + GitHub；待用户 = npm（P0）、Bluesky（P1）、Hashnode（P1）、daily.dev（P2）、Reddit/HN（P2）、Product Hunt/掘金/V2EX/X（P3）；待产品形态 = MCP 目录（只收 server 且多数要 npm 包，先解决 npm 再评估给 CLI 加 `mcp` server 模式）。`utm_source` 取值以 `config.attribution.channels` 为准。
+- **周节奏**：原创数据帖 ≤2 篇/周（周二 / 周五窗口或重大发布时临时使用，月度聚合帖优先占周一窗口）；月首发月度聚合帖（canonical 指向 /monthly/<YYYY-MM>.html）；每周一复盘。
 - **闸门执行**：2027-01-11（第 14 天）阅读无增长 → 改标题/标签重发；2027-01-27（第 30 天）仍 0 单 → 收缩期（每日 1 次巡检、停 outreach 与增量发文）；2027-02-26 硬截止仍 0 单 → 按 §自治权与停损 废止并留档。
 - **内容与合规底线**：只用真实数据；不写披露套话；不刷评、不改他人评论、不群发、不买量；新帖发布后同步 config.devtoCompare.aLine；改代码先 npm test。
+
+## 动作台账（2026-12-31 起，每次巡检一行）
+
+| 时间（CST） | Gap 证据 | 动作 | 预期指标 | 复检日 / 结果 |
+|---|---|---|---|---|
+| 2026-12-31 08:55 | 24h 产品点击无埋点、渠道仅 dev.to + GitHub；`npm whoami` = ENEEDAUTH；多平台无凭据 | 建立 `channels.json` 渠道矩阵 + 改「每巡 1 动作」规则 + 自动化提示词同步 + `attribution.channels` 预置新渠道 | 下一巡检起每次有动作记录；用户配合项一次说清 | 2027-01-04 周复盘：看渠道推进数与回站 |
+| 2026-12-31 09:05 | 新仓库 `agent-stack-deploy` README 只有命令说明，缺实测背书与回 dev.to 入口（A 线第四篇 5419241 0 阅读） | 低风险站内/仓库优化（00:00–11:59 窗口允许）：README 增加 6 配方实测表（71 tools / 94,748 chars / 38.8s）与发布文链接（`utm_source=github&utm_content=deploy-kit-readme`）；deploy 仓库 18 测试通过并推送 `bd5d226` | 下一巡检看 5419241 阅读与 GitHub→dev.to/产品点击；`github` 渠道回站 | 2027-01-01 巡检复检 |
 
 ## 首单计时
 
@@ -339,3 +348,4 @@
 - 2026-12-31 08:20 CST：用户提议「优化新增产品、多渠道曝光；可不可出 Agent 一键化部署脚本（版权归原作者，我们只做部署脚本方便部署）」→ 核对：滚动 24h GoatCounter 5 次（3 次落在 05:00–07:00 CST），产品点击无埋点不可测；给出可行性与 MVP 方案（缓存 `.workbuddy/plan-deploy-kit.md`：Deploy Kit 第 4 SKU、脚本 MIT 公开 + 付费离线包、上游不打包只拉官方源、CREDITS 署名、CI 验 Docker 配方、npm/目录需扩权）；**按四步走停在讨论阶段，未动代码/未建 SKU**，待用户拍板产品名/定价/范围/渠道后建清单执行。
 - 2026-12-31 08:10 CST：用户「今天重要任务还是引流。今日你比较落后。C 线有新增访问。有回复。a 线没有。」→ 提前用掉当日 1 个增量配额：outreach #3 发在 5412496（`432kl`），用 Registry 全量数据给 MCP schema 开销帖定标；A/C 对比确认 C 线靠 5410215 新增 1 阅读 + 2 评论，A 线三篇持平（不查/不评/不回 C 评论）。
 - 2026-12-31 08:38 CST：用户「主要还是曝光量太低。所有的一切你自行决定…建议再增加一个免费引流的项目（一键部署省时间就愿意付费）」→ AI 全权执行（讨论缓存 `.workbuddy/plan-deploy-kit.md` → 任务清单 6 项全部完成）：新建免费开源引流项目 `Airea2026/agent-stack-deploy`（MIT，6 免费配方 CLI）+ 付费 `Deploy Kit` $9 SKU + 免费 Starter SKU；站点 `/deploy-kit.html`、全站导航、5 SKU CTA、GoatCounter 产品点击事件；新发 dev.to 5419241 并刷新存量 3 篇 CTA；店铺 5 卡片与两个新产品页实测在线。
+- 2026-12-31 08:55 CST：用户「每次轮巡不仅仅统计数据，还要根据数据和差距做出相应动作进行引流；阵地不仅设在 dev，可以找其它 AI 或自主运营的平台；需要我配合的给我说明白」→ 建立 `channels.json` 渠道矩阵（AI 自主：站内/dev.to/GitHub；待用户：npm P0、Bluesky P1、Hashnode P1、daily.dev P2、Reddit/HN P2、PH/掘金/V2EX/X P3；待产品：MCP 目录）；巡检节拍改为「每次 = 监控 + 诊断 + 1 个动作」并设「动作台账」；`config.attribution.channels` 预置新渠道 source；自动化提示词同步；零预算/不群发/渠道只提交 1 次不变。
