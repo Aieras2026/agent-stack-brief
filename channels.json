@@ -33,7 +33,8 @@
       "reach": "high",
       "cost": "free",
       "quota": "原创数据帖 ≤2 篇/周；outreach 评论见 config.outreach",
-      "next": "观察 5419241（Deploy Kit 发布文）与存量 3 篇；下次原创额度 2027-01-04（12 月月度聚合帖 canonical /monthly/2026-12.html）；outreach 配额下次 2027-01-04T23:46Z。"
+      "next": "5419241 已改标题+标签（mcp/claude/cursor/ai，2027-01-01 03:20 CST）；01-01 12:00 后首轮复检阅读与回站，01-04 终检；下次原创额度 2027-01-04（12 月月度聚合帖 canonical /monthly/2026-12.html）；outreach 配额下次 2027-01-04T23:46Z。",
+      "lastActionAt": "2026-12-31T19:20:00Z"
     },
     {
       "id": "github",
