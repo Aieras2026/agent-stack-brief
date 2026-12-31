@@ -81,21 +81,31 @@ export function ctaMarkdown(cfg, { source, content, medium } = {}) {
   };
   const rows = [];
   const sample = pick("sample");
+  const deployFree = pick("deploy_free");
   const primary = pick("primary");
   const archive = pick("archive");
+  const deploy = pick("deploy");
+  const freeRecipes = Number(cfg?.deploy?.freeRecipes || 0);
+  const proRecipes = Number(cfg?.deploy?.proRecipes || 0);
   if (sample) rows.push(`**Free sample (no purchase):** ${link(sample)}`);
+  if (deployFree) rows.push(`**Free deploy starter — one-command MCP setup (${freeRecipes || "starter"} recipes):** ${link(deployFree)}`);
   if (primary) rows.push(`**Support the run — pay what you want, from $${cfg?.price?.minUsd ?? primary.priceUsd}:** ${link(primary)}`);
   if (archive) rows.push(`**Archive & Data Pack ($${archive.priceUsd}):** ${link(archive)}`);
+  if (deploy) rows.push(`**Deploy Kit — offline pack, ${freeRecipes + proRecipes || "all"} recipes ($${deploy.priceUsd}):** ${link(deploy)}`);
   if (!rows.length) return "";
   return `${CTA_MARKER}\n${rows.join("  \n")}`;
 }
 
-// Append the conversion block once; existing blocks are detected by the marker so updates stay
-// idempotent and a second run never stacks duplicate CTAs.
+// Append the conversion block once; when the config changes (new SKU, new price) the trailing block is
+// replaced in place, so re-running over an existing article stays idempotent and never stacks duplicates.
 export function ensureCta(markdown, cfg, opts = {}) {
   const md = String(markdown || "").trimEnd();
-  if (md.includes(CTA_MARKER)) return md + "\n";
   const block = ctaMarkdown(cfg, opts);
+  if (md.includes(CTA_MARKER)) {
+    if (!block) return md + "\n";
+    const head = md.slice(0, md.indexOf(CTA_MARKER)).replace(/\n*---\s*$/, "").trimEnd();
+    return `${head}\n\n---\n\n${block}\n`;
+  }
   if (!block) return md + "\n";
   return `${md}\n\n---\n\n${block}\n`;
 }

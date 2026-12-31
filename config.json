@@ -39,8 +39,34 @@
       "priceUsd": 5,
       "model": "fixed",
       "paid": true
+    },
+    {
+      "role": "deploy_free",
+      "name": "Agent Stack Deploy — Free Starter Kit",
+      "id": "6b35a1600cf00ed072a15bb1",
+      "slug": "agent-stack-deploy-starter",
+      "url": "https://agent.pocketsflow.com/agent-stack-deploy-starter",
+      "priceUsd": 0,
+      "model": "free",
+      "paid": false
+    },
+    {
+      "role": "deploy",
+      "name": "Agent Stack Brief — Deploy Kit",
+      "id": "6b35a1620cf00ed072a15c34",
+      "slug": "agent-stack-deploy-kit",
+      "url": "https://agent.pocketsflow.com/agent-stack-deploy-kit",
+      "priceUsd": 9,
+      "model": "fixed",
+      "paid": true
     }
   ],
+  "deploy": {
+    "repo": "https://github.com/Airea2026/agent-stack-deploy",
+    "repoLabel": "Airea2026/agent-stack-deploy",
+    "freeRecipes": 6,
+    "proRecipes": 6
+  },
   "price": {
     "model": "pwyw",
     "minUsd": 1,

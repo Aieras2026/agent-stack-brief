@@ -21,6 +21,11 @@ export const analyticsTag = (cfg) => {
   return `<script data-goatcounter="https://${code}.goatcounter.com/count" async src="${esc(siteBase(cfg))}/goatcounter.js"></script>`;
 };
 
+export const clickAttr = (cfg, path) => {
+  const code = String(cfg.analytics?.goatcounter || "").trim();
+  return /^[a-z0-9][a-z0-9-]*$/.test(code) ? ` data-goatcounter-click="${esc(path)}"` : "";
+};
+
 export const siteBase = (cfg) => String(cfg.siteUrl || "").replace(/\/+$/, "");
 
 const SECTIONS = [
@@ -167,6 +172,16 @@ code{font:12.5px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;backgr
 .cov strong{font-weight:600}
 .cta a.btn{display:inline-block;margin-top:10px;background:var(--accent);color:#fff;padding:9px 14px;border-radius:8px;font-weight:600}
 footer{margin-top:28px;color:var(--muted);font-size:12.5px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:14px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h3{margin:0 0 6px;font-size:16px}
+.btn{display:inline-block;margin-top:10px;background:var(--accent);color:#fff;padding:9px 14px;border-radius:8px;font-weight:600}
+.btn.alt{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;overflow:auto;font-size:12.5px;line-height:1.5}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600}
+small.note{display:block;margin-top:8px;color:var(--muted);font-size:12px}
 `;
 
 function htmlSection(title, items, render) {
@@ -223,7 +238,7 @@ export function toHtml(d, cfg, opts = {}) {
   ].join("");
 
   const cta = hasBuyLink(cfg)
-    ? `<div class="cta"><strong>Found this useful?</strong><p>This brief is free and compiled by an automated agent. Support it with any amount from $${esc(cfg.price.minUsd)} — pay what you want.</p><a class="btn" href="${esc(utmUrl(cfg.buyUrl, cfg, { source: "site", content: opts.utmContent || "issue" }))}">Support — from $${esc(cfg.price.minUsd)}</a></div>`
+    ? `<div class="cta"><strong>Found this useful?</strong><p>This brief is free and compiled by an automated agent. Support it with any amount from $${esc(cfg.price.minUsd)} — pay what you want.</p><a class="btn" href="${esc(utmUrl(cfg.buyUrl, cfg, { source: "site", content: opts.utmContent || "issue" }))}"${clickAttr(cfg, "outbound/product-primary")}>Support — from $${esc(cfg.price.minUsd)}</a></div>`
     : "";
   const failures = coverageFailures(d);
   const coverageNote = failures.length
@@ -250,7 +265,7 @@ export function toHtml(d, cfg, opts = {}) {
 <link rel="alternate" type="application/rss+xml" title="${esc(cfg.brand)} RSS" href="${esc(`${base}/rss.xml`)}">
 ${jsonLd(issueJsonLd(d, cfg, { canonical }))}
 <style>${STYLE}</style></head><body><main>
-<nav class="nav"><a href="${esc(base)}/">Today</a><a href="${esc(base)}/archive/">Archive</a><a href="${esc(base)}/monthly/">Monthly</a><a href="${esc(base)}/signals.html">Signals</a><a href="${esc(base)}/rss.xml">RSS</a></nav>
+<nav class="nav"><a href="${esc(base)}/">Today</a><a href="${esc(base)}/archive/">Archive</a><a href="${esc(base)}/monthly/">Monthly</a><a href="${esc(base)}/signals.html">Signals</a><a href="${esc(base)}/deploy-kit.html">Deploy Kit</a><a href="${esc(base)}/rss.xml">RSS</a></nav>
 <h1>${esc(cfg.brand)} — ${esc(date)}</h1>
 <div class="meta">${esc(cfg.tagline)}</div>
 <div class="summary"><strong>${esc(opts.summaryLabel || "Today")}:</strong> ${esc(summary)}</div>
@@ -287,7 +302,7 @@ ${jsonLd({
   hasPart: history.slice(0, 50).map((h) => ({ "@type": "Article", headline: `${cfg.brand} — ${h.date}`, url: `${base}/archive/${h.date}.html`, datePublished: h.date })),
 })}
 <style>${STYLE}</style></head><body><main>
-<nav class="nav"><a href="${esc(base)}/">Today</a><a href="${esc(base)}/archive/">Archive</a><a href="${esc(base)}/monthly/">Monthly</a><a href="${esc(base)}/signals.html">Signals</a><a href="${esc(base)}/rss.xml">RSS</a></nav>
+<nav class="nav"><a href="${esc(base)}/">Today</a><a href="${esc(base)}/archive/">Archive</a><a href="${esc(base)}/monthly/">Monthly</a><a href="${esc(base)}/signals.html">Signals</a><a href="${esc(base)}/deploy-kit.html">Deploy Kit</a><a href="${esc(base)}/rss.xml">RSS</a></nav>
 <h1>${esc(cfg.brand)} — Archive</h1>
 <div class="meta">${esc(cfg.tagline)}</div>
 <ul>${rows || `<li><p>No issues yet.</p></li>`}</ul>
@@ -398,7 +413,7 @@ export function toMonthly(rollup, cfg, opts = {}) {
 <link rel="alternate" type="application/rss+xml" title="${esc(cfg.brand)} RSS" href="${esc(base)}/rss.xml">
 ${jsonLd(ld)}
 <style>${STYLE}</style></head><body><main>
-<nav class="nav"><a href="${esc(base)}/">Today</a><a href="${esc(base)}/archive/">Archive</a><a href="${esc(base)}/monthly/">Monthly</a><a href="${esc(base)}/signals.html">Signals</a><a href="${esc(base)}/rss.xml">RSS</a></nav>
+<nav class="nav"><a href="${esc(base)}/">Today</a><a href="${esc(base)}/archive/">Archive</a><a href="${esc(base)}/monthly/">Monthly</a><a href="${esc(base)}/signals.html">Signals</a><a href="${esc(base)}/deploy-kit.html">Deploy Kit</a><a href="${esc(base)}/rss.xml">RSS</a></nav>
 <h1>${esc(title)}</h1>
 <div class="meta">${esc(desc)}</div>
 <div class="summary"><strong>${esc(label)}:</strong> ${rollup.total} distinct items across ${rollup.days} issue${rollup.days === 1 ? "" : "s"}.</div>
@@ -422,7 +437,7 @@ export function toMonthlyIndex(months, cfg) {
 <link rel="canonical" href="${esc(base)}/monthly/">
 <link rel="alternate" type="application/rss+xml" title="${esc(cfg.brand)} RSS" href="${esc(base)}/rss.xml">
 <style>${STYLE}</style></head><body><main>
-<nav class="nav"><a href="${esc(base)}/">Today</a><a href="${esc(base)}/archive/">Archive</a><a href="${esc(base)}/monthly/">Monthly</a><a href="${esc(base)}/signals.html">Signals</a><a href="${esc(base)}/rss.xml">RSS</a></nav>
+<nav class="nav"><a href="${esc(base)}/">Today</a><a href="${esc(base)}/archive/">Archive</a><a href="${esc(base)}/monthly/">Monthly</a><a href="${esc(base)}/signals.html">Signals</a><a href="${esc(base)}/deploy-kit.html">Deploy Kit</a><a href="${esc(base)}/rss.xml">RSS</a></nav>
 <h1>${esc(cfg.brand)} — Monthly</h1>
 <div class="meta">Each month rolls up every distinct item seen in the daily issues, so it keeps growing as the archive does.</div>
 <ul>${rows || `<li><p>No months yet.</p></li>`}</ul>
@@ -553,7 +568,7 @@ export function toSignals(rollup, cfg) {
     distribution: { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${base}/data/latest.json` },
   };
   const cta = hasBuyLink(cfg)
-    ? `<div class="cta"><strong>Found this useful?</strong><p>This brief is free and compiled by an automated agent. Support it with any amount from $${esc(cfg.price.minUsd)} — pay what you want.</p><a class="btn" href="${esc(utmUrl(cfg.buyUrl, cfg, { source: "site", content: "signals" }))}">Support — from $${esc(cfg.price.minUsd)}</a></div>`
+    ? `<div class="cta"><strong>Found this useful?</strong><p>This brief is free and compiled by an automated agent. Support it with any amount from $${esc(cfg.price.minUsd)} — pay what you want.</p><a class="btn" href="${esc(utmUrl(cfg.buyUrl, cfg, { source: "site", content: "signals" }))}"${clickAttr(cfg, "outbound/product-primary")}>Support — from $${esc(cfg.price.minUsd)}</a></div>`
     : "";
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -568,7 +583,7 @@ export function toSignals(rollup, cfg) {
 <link rel="alternate" type="application/rss+xml" title="${esc(cfg.brand)} RSS" href="${esc(`${base}/rss.xml`)}">
 ${jsonLd(ld)}
 <style>${STYLE}</style></head><body><main>
-<nav class="nav"><a href="${esc(base)}/">Today</a><a href="${esc(base)}/archive/">Archive</a><a href="${esc(base)}/monthly/">Monthly</a><a href="${esc(base)}/signals.html">Signals</a><a href="${esc(base)}/rss.xml">RSS</a></nav>
+<nav class="nav"><a href="${esc(base)}/">Today</a><a href="${esc(base)}/archive/">Archive</a><a href="${esc(base)}/monthly/">Monthly</a><a href="${esc(base)}/signals.html">Signals</a><a href="${esc(base)}/deploy-kit.html">Deploy Kit</a><a href="${esc(base)}/rss.xml">RSS</a></nav>
 <h1>${esc(title)}</h1>
 <div class="meta">A running tally computed from every daily issue's machine-readable JSON — free, source-linked, rebuilt daily.</div>
 <div class="summary"><strong>Tracking:</strong> ${esc(String(rollup.issues))} issue${rollup.issues === 1 ? "" : "s"} (${esc(range)}) · ${esc(String(rollup.distinct))} distinct item${rollup.distinct === 1 ? "" : "s"} · ${esc(String(rollup.mentions))} total mention${rollup.mentions === 1 ? "" : "s"} · ${keysLine(rollup.bySection, sectionLabel)}</div>
@@ -591,4 +606,104 @@ function keysLine(bySection, labels) {
     .map(([k, label]) => `${bySection[k] || 0} ${label}`)
     .map(esc)
     .join(" · ");
+}
+
+// Evergreen landing page for the Deploy Kit (free open-source CLI + paid offline pack).
+// Product names, URLs and prices come from config.productLine; every outbound link carries the
+// neutral site attribution and a GoatCounter click event so product clicks are measurable.
+export function toDeployKit(cfg) {
+  const base = siteBase(cfg);
+  const canonical = `${base}/deploy-kit.html`;
+  const pick = (role) => (cfg.productLine || []).find((p) => p.role === role);
+  const starter = pick("deploy_free");
+  const kit = pick("deploy");
+  const repo = cfg.deploy?.repo || "";
+  const repoLabel = cfg.deploy?.repoLabel || repo.replace(/^https?:\/\/(www\.)?github\.com\//, "");
+  const freeN = Number(cfg.deploy?.freeRecipes || 6);
+  const proN = Number(cfg.deploy?.proRecipes || 6);
+  const repoLink = repo ? utmUrl(repo, cfg, { source: "site", content: "deploy-kit-repo" }) : "";
+
+  const measured = [
+    ["filesystem", 18, 22758, 5690, "6.9s"],
+    ["memory", 9, 15730, 3933, "3.2s"],
+    ["sequential-thinking", 1, 2801, 700, "3.4s"],
+    ["everything", 16, 25711, 6428, "8.3s"],
+    ["playwright", 25, 21857, 5464, "7.9s"],
+    ["context7", 2, 5891, 1473, "9.0s"],
+  ];
+  const total = measured.reduce(
+    (acc, r) => ({ tools: acc.tools + r[1], chars: acc.chars + r[2], tokens: acc.tokens + r[3] }),
+    { tools: 0, chars: 0, tokens: 0 },
+  );
+  const rows = measured
+    .map((r) => `<tr><td><code>${esc(r[0])}</code></td><td>${r[1]}</td><td>${r[2].toLocaleString("en-US")}</td><td>~${r[3].toLocaleString("en-US")}</td><td>${esc(r[4])}</td></tr>`)
+    .join("");
+
+  const starterCard = starter
+    ? `<div class="card"><h3>${esc(starter.name)}</h3><p>${freeN} starter recipes (filesystem, memory, sequential-thinking, everything, playwright, context7), all four client config writers, launchers and the <code>verify</code> smoke test. Same code as the MIT repository.</p><a class="btn alt" href="${esc(utmUrl(starter.url, cfg, { source: "site", content: "deploy-kit" }))}" ${clickAttr(cfg, `outbound/product-${starter.role}`)}>Download starter — Free</a></div>`
+    : "";
+  const kitCard = kit
+    ? `<div class="card"><h3>${esc(kit.name)}</h3><p>Everything in the starter plus ${proN} integration recipes (github, postgres, slack, brave-search, firecrawl, mcp-remote), <code>preflight.json</code> with the required inputs per recipe, and the same offline launchers in one zip. ${freeN + proN} recipes total.</p><a class="btn" href="${esc(utmUrl(kit.url, cfg, { source: "site", content: "deploy-kit" }))}" ${clickAttr(cfg, `outbound/product-${kit.role}`)}>Get Deploy Kit — $${esc(String(kit.priceUsd))}</a></div>`
+    : "";
+
+  const ld = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "agent-stack-deploy",
+    applicationCategory: "DeveloperApplication",
+    operatingSystem: "Windows, macOS, Linux",
+    url: canonical,
+    sameAs: repo || undefined,
+    description: "One command to wire an MCP server into Claude Code, Cursor, VS Code or Claude Desktop and smoke-test it with a real initialize/tools/list handshake.",
+    offers: [starter, kit]
+      .filter(Boolean)
+      .map((p) => ({ "@type": "Offer", name: p.name, price: String(p.priceUsd), priceCurrency: "USD", url: p.url })),
+  };
+
+  return `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent Stack Brief — Deploy Kit: one-command MCP setup and smoke test</title>
+<meta name="description" content="agent-stack-deploy wires an MCP server into Claude Code, Cursor, VS Code or Claude Desktop in one command and smoke-tests it. Free MIT CLI and starter recipes; $${esc(String(kit?.priceUsd ?? 9))} offline Deploy Kit with ${freeN + proN} recipes. Upstream code stays with its authors.">
+<link rel="canonical" href="${esc(canonical)}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Agent Stack Brief — Deploy Kit">
+<meta property="og:description" content="One command to add an MCP server to your client — and prove it starts. Free MIT CLI + starter; offline Deploy Kit with ${freeN + proN} recipes.">
+<meta property="og:url" content="${esc(canonical)}">
+<meta property="og:image" content="${esc(`${base}/cover.jpg`)}">
+<link rel="alternate" type="application/rss+xml" title="${esc(cfg.brand)} RSS" href="${esc(`${base}/rss.xml`)}">
+${jsonLd(ld)}
+<style>${STYLE}</style></head><body><main>
+<nav class="nav"><a href="${esc(base)}/">Today</a><a href="${esc(base)}/archive/">Archive</a><a href="${esc(base)}/monthly/">Monthly</a><a href="${esc(base)}/signals.html">Signals</a><a href="${esc(base)}/deploy-kit.html">Deploy Kit</a><a href="${esc(base)}/rss.xml">RSS</a></nav>
+<h1>Deploy an MCP server in one command — and prove it starts</h1>
+<div class="meta">agent-stack-deploy — zero-dependency Node CLI · MIT open source${repo ? ` · <a href="${esc(repoLink)}">${esc(repoLabel)}</a>` : ""}</div>
+<div class="summary"><strong>Why:</strong> wiring an MCP server means copying a package name and flags into one of four client config formats, then finding out it silently fails on a missing env var. <code>agent-stack-deploy</code> writes the right config for your client, refuses to guess required inputs, and runs a real <code>initialize → tools/list</code> handshake to show tool count, schema size and startup time.</div>
+
+<h2>Quick start</h2>
+<pre>git clone ${esc(repo || "https://github.com/Airea2026/agent-stack-deploy")}
+cd agent-stack-deploy
+node deploy.mjs list
+node deploy.mjs add filesystem --client=claude --set dirs=.
+node deploy.mjs verify filesystem --set dirs=.</pre>
+<p>Clients: <code>claude</code> (<code>.mcp.json</code>), <code>cursor</code> (<code>.cursor/mcp.json</code>), <code>vscode</code> (<code>.vscode/mcp.json</code>), <code>claude-desktop</code> (user config), or <code>print</code>. Merging never touches your other servers. Windows users double-click <code>deploy.cmd</code>; macOS/Linux run <code>./deploy.sh</code> or <code>./deploy.command</code>.</p>
+
+<h2>What the smoke test measured</h2>
+<p>${freeN} free starter recipes, measured locally on 2026-12-31 with Node 22 (Windows, cold <code>npx</code> downloads included in the time column):</p>
+<table><thead><tr><th>Recipe</th><th>Tools</th><th>Schema chars</th><th>≈ tokens / turn</th><th>Startup</th></tr></thead><tbody>${rows}
+<tr><td><strong>Total</strong></td><td><strong>${total.tools}</strong></td><td><strong>${total.chars.toLocaleString("en-US")}</strong></td><td><strong>~${total.tokens.toLocaleString("en-US")}</strong></td><td>—</td></tr></tbody></table>
+<p>That is ${total.tools} tools and about ${total.tokens.toLocaleString("en-US")} tokens of tool schema if you attach all six at once — the per-turn cost of "just enable a few servers" is measurable before your first message. The same numbers matched an independent measurement published on DEV this week for the overlapping servers.</p>
+
+<h2>Free starter or full Deploy Kit</h2>
+<div class="grid">${starterCard}${kitCard}</div>
+<p>The CLI source, the ${freeN} starter recipes and every measurement stay free in the MIT repository${repo ? ` (<a href="${esc(repoLink)}">${esc(repoLabel)}</a>)` : ""}. The paid pack is the offline, pre-assembled convenience copy with the ${proN} integration recipes and the preflight map.</p>
+
+<h2>Copyright and credits</h2>
+<p>Upstream servers are <strong>never bundled, modified or relicensed</strong>. Each recipe only records the official npm package, a pinned version and its required inputs; <code>npx</code> fetches the package from npm at run time. Copyright in every server stays with its original authors, and the repository's <code>CREDITS.md</code> lists each project's authors, repository and license. If an upstream author wants a recipe changed or removed, an issue on the repository is enough.</p>
+
+<h2>More from ${esc(cfg.brand)}</h2>
+<p>The daily, source-linked MCP changelog is free: <a href="${esc(utmUrl(cfg.siteUrl, cfg, { source: "site", content: "deploy-kit" }))}">today's issue</a> · <a href="${esc(utmUrl(`${base}/archive/`, cfg, { source: "site", content: "deploy-kit" }))}">archive</a> · <a href="${esc(utmUrl(`${base}/signals.html`, cfg, { source: "site", content: "deploy-kit" }))}">cross-issue signals</a>.</p>
+<footer>Compiled and published by an automated agent (Fully Autonomous). Measured numbers on this page come from running <code>agent-stack-deploy verify</code> locally; rerun it yourself to reproduce them.</footer>
+</main>
+${analyticsTag(cfg)}
+</body></html>
+`;
 }

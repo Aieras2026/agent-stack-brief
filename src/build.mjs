@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync, mkdirSync, copyFileSync, readdirSync, exis
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { collectAll } from "./sources.mjs";
-import { toMarkdown, toHtml, toRss, issueDate, counts, siteBase, summaryLine, toArchiveIndex, toSitemap, toRobots, monthlyRollup, toMonthly, toMonthlyIndex, signalsRollup, toSignals } from "./render.mjs";
+import { toMarkdown, toHtml, toRss, issueDate, counts, siteBase, summaryLine, toArchiveIndex, toSitemap, toRobots, monthlyRollup, toMonthly, toMonthlyIndex, signalsRollup, toSignals, toDeployKit } from "./render.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const cfg = JSON.parse(readFileSync(path.join(root, "config.json"), "utf8"));
@@ -68,11 +68,15 @@ writeFileSync(path.join(monthlyDir, "index.html"), toMonthlyIndex(monthSummaries
 // Evergreen signals page: cross-issue tally from every archived daily JSON, rebuilt daily.
 const signals = signalsRollup(allDays);
 writeFileSync(path.join(out, "signals.html"), toSignals(signals, cfg));
+// Evergreen landing page for the Deploy Kit (free CLI + paid offline pack).
+writeFileSync(path.join(out, "deploy-kit.html"), toDeployKit(cfg));
 const signalsUrl = { loc: `${base}/signals.html`, lastmod: issueDate(allDays[allDays.length - 1].generatedAt) };
+const deployKitUrl = { loc: `${base}/deploy-kit.html`, lastmod: issueDate(allDays[allDays.length - 1].generatedAt) };
 const monthUrls = [
   ...(monthSummaries.length ? [{ loc: `${base}/monthly/`, lastmod: monthSummaries[0].lastmod }] : []),
   ...monthSummaries.map((m) => ({ loc: `${base}/monthly/${m.month}.html`, lastmod: m.lastmod })),
   signalsUrl,
+  deployKitUrl,
 ];
 
 writeFileSync(path.join(out, "sitemap.xml"), toSitemap(merged, cfg, monthUrls));

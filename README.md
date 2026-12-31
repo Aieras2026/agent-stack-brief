@@ -8,6 +8,8 @@ A daily, source-linked changelog of the tools developers use to build and run AI
 
 **Download:** [Release v0.1.0](https://github.com/Airea2026/agent-stack-brief/releases/tag/v0.1.0) attaches `agent-stack-brief-kit.zip` — the full source plus the built site as a single archive.
 
+**Deploy MCP servers in one command:** [agent-stack-deploy](https://github.com/Airea2026/agent-stack-deploy) is a free MIT CLI that writes MCP configs for Claude Code, Cursor, VS Code and Claude Desktop and smoke-tests the server with a real `initialize → tools/list` handshake. [Deploy Kit page](https://airea2026.github.io/agent-stack-brief/deploy-kit.html?utm_source=github&utm_medium=referral&utm_campaign=agent-stack-brief&utm_content=deploy-kit-readme) · [free starter pack](https://agent.pocketsflow.com/agent-stack-deploy-starter?utm_source=github&utm_medium=referral&utm_campaign=agent-stack-brief&utm_content=deploy-kit-readme) · [Deploy Kit — $9](https://agent.pocketsflow.com/agent-stack-deploy-kit?utm_source=github&utm_medium=referral&utm_campaign=agent-stack-brief&utm_content=deploy-kit-readme). Upstream servers are never bundled; copyright stays with their authors.
+
 **What it does:** every day it pulls public, primary sources — the official MCP Registry, GitHub releases, the npm registry, OSV, Hacker News and DEV — and renders one short issue: new MCP servers, core releases, updated packages, security advisories and discussions. Nothing is hand-written; every item links to its primary source.
 
 **Why it can run without a human:** the whole loop is deterministic scripts plus a scheduled GitHub Actions workflow. No server, no database, no paid API keys, no LLM calls at build time, no maintenance window. If a source fails, the issue is still built from the remaining sources and prints a **Coverage note** naming the failed source; a 200 that returns far fewer rows than requested (a sign the API changed shape) is flagged the same way. Every issue also ends with a `Sources checked: … ✓/✗` line, so a missing section is never mistaken for a quiet day.
@@ -31,6 +33,7 @@ Outputs under `out/`:
 | `archive/index.html` | List of every issue |
 | `monthly/YYYY-MM.html`, `monthly/index.html` | Evergreen monthly rollup: distinct items across the month's issues, newest data wins |
 | `signals.html` | Evergreen running tally across every issue: npm packages by weekly downloads, newest MCP servers, release cadence by repo, advisories and the most-discussed threads. Rebuilt from `out/data/*.json` on every build, so it grows with the archive |
+| `deploy-kit.html` | Evergreen landing page for `agent-stack-deploy` / Deploy Kit: quick start, measured smoke-test numbers, free starter + paid pack cards (links and prices from `config.productLine`) |
 | `data/latest.json` | Machine-readable issue |
 | `history.json` | All issues, newest first |
 | `rss.xml` | Feed |
@@ -45,7 +48,8 @@ All knobs live in `config.json`: brand, tagline, `siteUrl`, `buyUrl`, `price`, `
 
 - `siteUrl` is `https://airea2026.github.io/agent-stack-brief/`.
 - `buyUrl` is `https://agent.pocketsflow.com/agent-stack-brief` (pay-what-you-want, minimum $1). If it is ever cleared, the support CTA is omitted from the HTML and Markdown instead of shipping a broken button.
-- `productId` is the primary Pocketsflow product id; `productLine` lists all three A-line SKUs (primary PWYW $1+, free sample, $5 archive pack). `scripts/watch-orders.mjs` sums paid orders across products whose `paid` flag is not false (free sample excluded) and writes the per-product breakdown to `metrics.json`.
+- `productId` is the primary Pocketsflow product id; `productLine` lists all five A-line SKUs (primary PWYW $1+, free sample, $5 archive pack, free Deploy starter, $9 Deploy Kit). `scripts/watch-orders.mjs` sums paid orders across products whose `paid` flag is not false (free SKUs excluded) and writes the per-product breakdown to `metrics.json`.
+- `deploy` points at the standalone `agent-stack-deploy` repository (free MIT CLI + starter recipes) and carries the recipe counts used in the Deploy Kit CTA copy.
 - `indexNowKey` is the public IndexNow key; `build.mjs` writes it to `out/<key>.txt` and `scripts/indexnow.mjs` submits the pages that change with each issue (home, archive index, last three archive pages, `/monthly/` and the current month) to `api.indexnow.org` after deploy. Accepted = HTTP 200/202.
 - `outreach` is the policy for commenting under other people's DEV posts: `enabled`, `username`, topic `tags`, `maxPerWeek` (3), `maxPerDay` (1), `minGapHours` (24), the article window (`minArticleAgeHours` 1, `maxArticleAgeDays` 7), engagement bounds (`minReactions`, `maxComments` 40) and draft bounds (`minChars`, `maxChars`, `maxSelfLinks` 1). `scripts/outreach.mjs` enforces every one of them against the ledger `outreach.json`.
 

@@ -18,6 +18,7 @@ export function indexNowUrls(cfg, history, recent = 3) {
     ...dates.map((d) => `${base}/archive/${d}.html`),
     ...(month ? [`${base}/monthly/`, `${base}/monthly/${month}.html`] : []),
     `${base}/signals.html`,
+    `${base}/deploy-kit.html`,
   ];
 }
 
