@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { esc, toMarkdown, toHtml, toRss, counts, toArchiveIndex, toSitemap, toRobots, monthlyRollup, signalsRollup, toSignals, toMonthly, toMonthlyIndex } from "../src/render.mjs";
+import { esc, toMarkdown, toHtml, toRss, counts, toArchiveIndex, toSitemap, toRobots, monthlyRollup, signalsRollup, toSignals, toMonthly, toMonthlyIndex, toDeployKit } from "../src/render.mjs";
 import { utmUrl } from "../src/attribution.mjs";
 
 const root = new URL("../", import.meta.url);
@@ -58,6 +58,14 @@ test("issue and signals CTAs also surface the Deploy Kit landing page with a tra
   assert.ok(sig.includes(`href="${esc(deployUrl("signals"))}"`));
   assert.ok(sig.includes('data-goatcounter-click="cta/deploy-kit"'));
   assert.ok(!toHtml(digest, cfgNoBuy).includes("cta/deploy-kit"), "no CTA block at all when buyUrl is empty");
+});
+
+test("deploy kit page leads with the npm entry from config.deploy.npm, clone as fallback", () => {
+  const page = toDeployKit(cfgWithBuy);
+  const pkg = cfg.deploy.npm;
+  assert.ok(pkg, "config.deploy.npm must name the published package");
+  assert.ok(page.includes(`npx ${pkg} add filesystem --client=claude --set dirs=.`));
+  assert.ok(page.indexOf("npx ") < page.indexOf("git clone "), "npm one-liner must come before the clone fallback");
 });
 
 test("weekly dev post options drop the duplicate H1 and switch the summary label", () => {

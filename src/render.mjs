@@ -644,6 +644,7 @@ export function toDeployKit(cfg) {
   const freeN = Number(cfg.deploy?.freeRecipes || 6);
   const proN = Number(cfg.deploy?.proRecipes || 6);
   const repoLink = repo ? utmUrl(repo, cfg, { source: "site", content: "deploy-kit-repo" }) : "";
+  const npmPkg = cfg.deploy?.npm || "agent-stack-deploy";
 
   const measured = [
     ["filesystem", 18, 22758, 5690, "6.9s"],
@@ -701,12 +702,12 @@ ${jsonLd(ld)}
 <div class="summary"><strong>Why:</strong> wiring an MCP server means copying a package name and flags into one of four client config formats, then finding out it silently fails on a missing env var. <code>agent-stack-deploy</code> writes the right config for your client, refuses to guess required inputs, and runs a real <code>initialize → tools/list</code> handshake to show tool count, schema size and startup time.</div>
 
 <h2>Quick start</h2>
-<pre>git clone ${esc(repo || "https://github.com/Airea2026/agent-stack-deploy")}
-cd agent-stack-deploy
-node deploy.mjs list
-node deploy.mjs add filesystem --client=claude --set dirs=.
-node deploy.mjs verify filesystem --set dirs=.</pre>
-<p>Clients: <code>claude</code> (<code>.mcp.json</code>), <code>cursor</code> (<code>.cursor/mcp.json</code>), <code>vscode</code> (<code>.vscode/mcp.json</code>), <code>claude-desktop</code> (user config), or <code>print</code>. Merging never touches your other servers. Windows users double-click <code>deploy.cmd</code>; macOS/Linux run <code>./deploy.sh</code> or <code>./deploy.command</code>.</p>
+<p>Published on npm — no clone needed:</p>
+<pre>npx ${esc(npmPkg)} list
+npx ${esc(npmPkg)} add filesystem --client=claude --set dirs=.
+npx ${esc(npmPkg)} verify filesystem --set dirs=.</pre>
+<p>Or from a local clone: <code>git clone ${esc(repo || "https://github.com/Airea2026/agent-stack-deploy")}</code>, then <code>node deploy.mjs</code> with the same commands (or <code>deploy.cmd</code> on Windows, <code>./deploy.sh</code> / <code>./deploy.command</code> on macOS/Linux).</p>
+<p>Clients: <code>claude</code> (<code>.mcp.json</code>), <code>cursor</code> (<code>.cursor/mcp.json</code>), <code>vscode</code> (<code>.vscode/mcp.json</code>), <code>claude-desktop</code> (user config), or <code>print</code>. Merging never touches your other servers.</p>
 
 <h2>What the smoke test measured</h2>
 <p>${freeN} free starter recipes, measured locally on 2026-12-31 with Node 22 (Windows, cold <code>npx</code> downloads included in the time column):</p>

@@ -45,12 +45,12 @@ small.note{display:block;margin-top:8px;color:var(--muted);font-size:12px}
 <div class="summary"><strong>Why:</strong> wiring an MCP server means copying a package name and flags into one of four client config formats, then finding out it silently fails on a missing env var. <code>agent-stack-deploy</code> writes the right config for your client, refuses to guess required inputs, and runs a real <code>initialize → tools/list</code> handshake to show tool count, schema size and startup time.</div>
 
 <h2>Quick start</h2>
-<pre>git clone https://github.com/Airea2026/agent-stack-deploy
-cd agent-stack-deploy
-node deploy.mjs list
-node deploy.mjs add filesystem --client=claude --set dirs=.
-node deploy.mjs verify filesystem --set dirs=.</pre>
-<p>Clients: <code>claude</code> (<code>.mcp.json</code>), <code>cursor</code> (<code>.cursor/mcp.json</code>), <code>vscode</code> (<code>.vscode/mcp.json</code>), <code>claude-desktop</code> (user config), or <code>print</code>. Merging never touches your other servers. Windows users double-click <code>deploy.cmd</code>; macOS/Linux run <code>./deploy.sh</code> or <code>./deploy.command</code>.</p>
+<p>Published on npm — no clone needed:</p>
+<pre>npx agent-stack-deploy list
+npx agent-stack-deploy add filesystem --client=claude --set dirs=.
+npx agent-stack-deploy verify filesystem --set dirs=.</pre>
+<p>Or from a local clone: <code>git clone https://github.com/Airea2026/agent-stack-deploy</code>, then <code>node deploy.mjs</code> with the same commands (or <code>deploy.cmd</code> on Windows, <code>./deploy.sh</code> / <code>./deploy.command</code> on macOS/Linux).</p>
+<p>Clients: <code>claude</code> (<code>.mcp.json</code>), <code>cursor</code> (<code>.cursor/mcp.json</code>), <code>vscode</code> (<code>.vscode/mcp.json</code>), <code>claude-desktop</code> (user config), or <code>print</code>. Merging never touches your other servers.</p>
 
 <h2>What the smoke test measured</h2>
 <p>6 free starter recipes, measured locally on 2026-12-31 with Node 22 (Windows, cold <code>npx</code> downloads included in the time column):</p>

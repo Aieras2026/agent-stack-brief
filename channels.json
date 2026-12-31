@@ -52,13 +52,14 @@
       "name": "npm registry — agent-stack-deploy",
       "url": "https://www.npmjs.com/package/agent-stack-deploy",
       "utmSource": "npm",
-      "status": "needs_user",
-      "owner": "user",
+      "status": "active",
+      "owner": "ai",
       "reach": "high",
       "cost": "free",
-      "needsUser": "在本机执行 `npm login`（或提供有 publish 权限、可绕过 2FA 的 npm granular/automation token，存入本机 .workbuddy/npm_token.txt；不要入库）。耗时约 2–3 分钟。当前实测 `npm whoami` = ENEEDAUTH。",
-      "after": "我先 `npm publish --dry-run` 核对内容，再发 0.1.0；`npx agent-stack-deploy` 即成为一行安装入口；npm 搜索可发现；并解锁官方 MCP Registry / Smithery / Glama / mcp.so 的提交资格（目录只收 MCP server，需评估给 CLI 增加 `mcp` server 模式）。",
-      "next": "等待用户 npm 凭据（P0）。"
+      "needsUser": "已解决（2026-12-31 用户提供 granular publish token，存本机 .workbuddy/npm_token.txt，不入库，7 天过期；账号 aires2026）。",
+      "lastActionAt": "2026-12-31T04:33:00Z",
+      "after": "已发布 agent-stack-deploy@0.1.0 与 0.1.1（latest），`npx agent-stack-deploy list|add|verify` 实测可用；npm 搜索可发现；下一步评估只收 MCP server 的目录（官方 MCP Registry / mcp.so / Glama / Smithery）资格——需给 CLI 增加 `mcp` server 模式，不硬凑。",
+      "next": "观察 npm 回站（utm_source=npm）与 `npx` 入口；下个 12:00–23:59 外发窗口评估是否用 npx 入口做 1 次外发（每日 ≤1）。"
     },
     {
       "id": "bluesky",

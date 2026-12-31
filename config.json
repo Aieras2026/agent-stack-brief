@@ -64,6 +64,7 @@
   "deploy": {
     "repo": "https://github.com/Airea2026/agent-stack-deploy",
     "repoLabel": "Airea2026/agent-stack-deploy",
+    "npm": "agent-stack-deploy",
     "freeRecipes": 6,
     "proRecipes": 6
   },

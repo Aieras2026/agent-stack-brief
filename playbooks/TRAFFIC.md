@@ -56,7 +56,7 @@
 | 站内站点 + 归档 + RSS + sitemap + IndexNow | active | AI | 复利（2–6 周） | 保持 200；观察 GoatCounter 来源与落地页 |
 | dev.to（ai-era，4 篇 A 线） | active | AI | 快、量中 | 观察 5419241；原创 ≤2/周（下次 2027-01-04 月度帖）；outreach 下次 2027-01-04T23:46Z |
 | GitHub（agent-stack-brief + agent-stack-deploy） | active | AI | 慢、可信 | README/topics/Release 已就绪；可向明确收录 CLI/部署工具的清单提 1 个 PR（如 Dumbris/awesome-mcp-devtools） |
-| **npm（agent-stack-deploy）** | **needs_user（P0）** | 用户→AI | 高：`npx agent-stack-deploy` 一行安装 + npm 搜索 + 解锁 MCP 目录资格 | 用户 `npm login` 或给 publish token；AI 发布 0.1.0 |
+| **npm（agent-stack-deploy）** | **active（2026-12-31 已发布 0.1.1）** | AI | 高：`npx agent-stack-deploy` 一行安装 + npm 搜索 + 解锁 MCP 目录资格 | 观察 `utm_source=npm` 回站；评估给 CLI 加 `mcp` server 模式以符合只收 MCP server 的目录（不硬凑） |
 | **Bluesky** | **needs_user（P1）** | 用户→AI | 中：免费 API，可自动发新文/Release | 用户给 handle + app password（或授权注册） |
 | **Hashnode** | **needs_user（P1）** | 用户→AI | 中：开发者博客，canonical 跨站同步 | 用户给 PAT + publication host |
 | daily.dev | needs_user（P2） | 用户 | 中：直接发帖（250 rep 才可建议 source） | 用户注册并登录，AI 给文案 |
@@ -114,7 +114,7 @@
 | ~~P0~~ | ~~Google Search Console~~ | **已取消（2026-12-29）**：Google 全系不可达，用户也打不开 | —— | 不依赖 Google；收录靠 IndexNow（Bing），测量靠 GoatCounter |
 | ✓ | 站点统计 GoatCounter | **已完成（2026-12-29，AI 自行注册 `agentstackbrief`、改配置、自托管脚本上线、建只读 token）** | —— | 自动巡检用 `node scripts/analytics.mjs` 读当日/7 日访问与热门路径；凭据只存本机 `.workbuddy/goatcounter.txt` |
 | ✓ | Pocketsflow 店铺与门面 | **已完成（2026-12-29）**：A 线迁到新业务 `agent.pocketsflow.com`（账户名/品牌 `Agent Stack Brief`、品牌蓝配色、独立产品页、品牌头像已上传、显示模式已切 `branded` 去真名）；旧业务 aiera 的旧 A 产品已下架 | —— | 已复核产品页、结账页、线上 CTA、交付 zip 与前台顶栏 |
-| **P0（新增，2026-12-31）** | **npm 发布 `agent-stack-deploy`** | 本机执行 `npm login` 并在浏览器完成 2FA（约 2 分钟）；或到 npmjs.com → Access Tokens 建一个有 publish 权限的 granular/automation token，存到本机 `.workbuddy/npm_token.txt`（不入库） | 无需交我，留在本机即可；或把 token 内容放该文件 | 我 `npm publish --dry-run` 后发 0.1.0；`npx agent-stack-deploy` 一行可用；npm 搜索可发现；并解锁官方 MCP Registry / Glama / mcp.so 等目录的提交资格（需再给 CLI 加 `mcp` server 模式，另行评估） |
+| ✓ | **npm 发布 `agent-stack-deploy`** | **已完成（2026-12-31 12:33 CST）**：用户提供 granular publish token（本机 `.workbuddy/npm_token.txt`，不入库，7 天过期）；已发 `0.1.0` 与 `0.1.1`（latest），`npx agent-stack-deploy --help` / `list` 实测可用 | —— | 观察 npm 回站；只收 MCP server 的目录需先给 CLI 加 `mcp` server 模式，另行评估 |
 | P1（新增） | **Bluesky 项目号** | 有账号：bsky.app → Settings → App Passwords → 新建并给我 handle + app password（2 分钟）。没账号但同意我运营：告诉我一个可用邮箱并确认，我注册项目号（需你点邮件确认，约 2 分钟） | handle + app password（存 `.workbuddy/bluesky.txt`，不入库） | 我用 atproto API 自动发新一期 / Release / 数据帖（带 `utm_source=bluesky`），观察回站 |
 | P1（新增） | **Hashnode 跨站同步** | 登录 hashnode.com → Developer settings → Personal access token（2 分钟）；如无 publication 告诉我，我建议新建 | PAT + publication host（存 `.workbuddy/hashnode.txt`，不入库） | 我用 GraphQL API 把 4 篇 A 线文章 canonical 同步到 Hashnode，接新文自动同步，带 `utm_source=hashnode` |
 | P2（新增） | **daily.dev** | 注册并登录 daily.dev（约 3 分钟）；新号需 250 rep 才能建议 source，但可直接 New Post 分享 | 或给登录态（profile），不给也行 | 我起草短帖文案与链接（带 UTM），你粘贴或我操作 |
