@@ -76,6 +76,28 @@ test("site CTA surfaces every SKU from config.productLine with a per-role click 
   assert.ok(!toHtml(digest, cfgNoBuy).includes("outbound/product-archive"), "no SKU links when checkout is not configured");
 });
 
+test("issue pages carry an above-the-fold Deploy Kit strip with tracked store links", () => {
+  const html = toHtml(digest, cfgWithBuy);
+  const strip = html.indexOf('class="strip"');
+  const firstSection = html.indexOf("<section>");
+  assert.ok(strip > 0, "strip must render");
+  assert.ok(firstSection > strip, "strip must sit above the first content section");
+  assert.ok(html.includes('data-goatcounter-click="cta/deploy-kit-top"'));
+  for (const role of ["deploy_free", "deploy"]) {
+    const sku = cfgWithBuy.productLine.find((p) => p.role === role);
+    assert.ok(sku, `config.productLine must define role=${role}`);
+    assert.ok(html.includes(`href="${esc(utmUrl(sku.url, cfgWithBuy, { source: "site", content: "issue" }))}"`), `${role} store link missing or without site UTM`);
+    assert.ok(html.includes(`data-goatcounter-click="outbound/product-${role}"`), `${role} click event missing`);
+  }
+  const kit = cfgWithBuy.productLine.find((p) => p.role === "deploy");
+  assert.ok(html.includes(`$${kit.priceUsd}`), "strip price must come from config.productLine");
+  const archiveHtml = toHtml(digest, cfgWithBuy, { utmContent: "archive-2026-12-28" });
+  assert.ok(archiveHtml.includes(esc(utmUrl(kit.url, cfgWithBuy, { source: "site", content: "archive-2026-12-28" }))), "archive pages must attribute the strip to archive-<date>");
+  assert.ok(!toHtml(digest, cfgNoBuy).includes('class="strip"'), "no strip when checkout is not configured");
+  const noDeploy = { ...cfgWithBuy, productLine: cfgWithBuy.productLine.filter((p) => !["deploy_free", "deploy"].includes(p.role)) };
+  assert.ok(!toHtml(digest, noDeploy).includes('class="strip"'), "no strip when the deploy SKUs are absent from config");
+});
+
 test("deploy kit page leads with the npm entry from config.deploy.npm, clone as fallback", () => {
   const page = toDeployKit(cfgWithBuy);
   const pkg = cfg.deploy.npm;

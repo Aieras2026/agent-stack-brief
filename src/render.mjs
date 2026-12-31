@@ -62,6 +62,24 @@ export function moreSkusCta(cfg, content = "issue") {
   return `<p class="alt">More from the same data: ${parts.join(" · ")}.</p>`;
 }
 
+// Above-the-fold strip for issue/archive pages. The bottom CTA block sits after the whole issue,
+// so readers who leave from the first screen never see it (14 site visits in 7 days, 0 tracked
+// product clicks). One slim line under the summary links straight to the store's deploy SKUs
+// (direct product clicks, not a landing-page hop) and to the /deploy-kit.html explainer. Labels,
+// prices and URLs come from config.productLine; renders only when checkout is configured and the
+// deploy SKUs exist, and each link carries its own click event.
+export function topStrip(cfg, content = "issue") {
+  if (!hasBuyLink(cfg)) return "";
+  const pick = (role) => (cfg.productLine || []).find((p) => p.role === role);
+  const starter = pick("deploy_free");
+  const kit = pick("deploy");
+  if (!starter || !kit) return "";
+  const link = (p, price = "") =>
+    `<a href="${esc(utmUrl(p.url, cfg, { source: "site", content }))}"${clickAttr(cfg, `outbound/product-${p.role}`)}><strong>${esc(`${String(p.name || "").split("—").pop().trim() || p.slug || p.id}${price}`)}</strong></a>`;
+  const page = utmUrl(`${siteBase(cfg)}/deploy-kit.html`, cfg, { source: "site", content });
+  return `<div class="strip"><strong>New here?</strong> <a href="${esc(page)}"${clickAttr(cfg, "cta/deploy-kit-top")}>Deploy Kit</a> writes the MCP config for Claude Code, Cursor or VS Code and smoke-tests the server in one command — ${link(starter)} · ${link(kit, ` — $${Number(kit.priceUsd)}`)}.</div>`;
+}
+
 // One CTA block shared by issue/archive pages (toHtml) and the signals page, so the SKU ladder
 // cannot drift between templates. Empty when no checkout link is configured.
 export function supportCta(cfg, content = "issue") {
@@ -211,6 +229,8 @@ ul{list-style:none;margin:0;padding:0}li{padding:12px 0;border-bottom:1px solid 
 .row{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.tag{font-size:11px;padding:1px 6px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
 code{font:12.5px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--card);padding:1px 5px;border-radius:4px}
 .cta{margin:40px 0 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.strip{margin:10px 0 0;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;padding:9px 12px;font-size:13.5px;color:var(--muted)}
+.strip strong{color:var(--fg)}.strip a{font-weight:600}
 .cov{margin:14px 0 0;background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn-fg);border-radius:10px;padding:10px 14px;font-size:13.5px}
 .cov strong{font-weight:600}
 .cta a.btn{display:inline-block;margin-top:10px;background:var(--accent);color:#fff;padding:9px 14px;border-radius:8px;font-weight:600}
@@ -311,6 +331,7 @@ ${jsonLd(issueJsonLd(d, cfg, { canonical }))}
 <h1>${esc(cfg.brand)} — ${esc(date)}</h1>
 <div class="meta">${esc(cfg.tagline)}</div>
 <div class="summary"><strong>${esc(opts.summaryLabel || "Today")}:</strong> ${esc(summary)}</div>
+${topStrip(cfg, opts.utmContent || "issue")}
 ${coverageNote}
 ${body}
 ${cta}
