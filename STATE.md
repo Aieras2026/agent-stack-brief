@@ -75,10 +75,36 @@
 - **闸门执行**：2027-01-11（第 14 天）阅读无增长 → 改标题/标签重发；2027-01-27（第 30 天）仍 0 单 → 收缩期（每日 1 次巡检、停 outreach 与增量发文）；2027-02-26 硬截止仍 0 单 → 按 §自治权与停损 废止并留档。
 - **内容与合规底线**：只用真实数据；不写披露套话；不刷评、不改他人评论、不群发、不买量；新帖发布后同步 config.devtoCompare.aLine；改代码先 npm test。
 
+## 战略重置（2026-12-31 21:40 CST，用户指令：要结果、不再要用户介入）
+
+**硬事实**
+- 4 天 0 单的根因不是转化，是分发：7 日回站 14 次、A 线 4 篇共 72 阅读（篇均 18）、npm 0 下载、GitHub 2 + 1 star、dev.to 粉丝≈0。这种量级下改站内 CTA 是噪声（前 3 次站内动作 0 点击已证）。
+- 付费点脆弱：$1 是捐赠、$9 是免费 CLI 的离线副本，价值差是"便利"；只有人在"刚被帮到"的那一刻才可能付。
+- 可用渠道只有 npm / GitHub / dev.to / 站内，其余都要用户账号。**不再等、不再提醒用户；方案不依赖任何新凭据。**
+
+**赌注（唯一可自主执行的路径）**
+把免费 CLI 当分发楔子（不是把站点当分发）：CLI 同时是 MCP server → 被官方 MCP Registry 与下游目录收录 → 使用者从 npm / 目录 / GitHub / dev.to 找到它 → 成功输出那一刻给 $1 / $9 入口 → 首单。
+
+**已落地（2026-12-31 21:15–21:30 CST）**
+1. `agent-stack-deploy@0.2.0` 新增 `agent-stack-deploy mcp`（stdio MCP server：list_servers / get_server / verify_server / plan_add_server）；npm latest=0.2.0，`npx agent-stack-deploy@0.2.0 mcp` 实测 handshake 通过；22 测试通过；deploy 仓 `e9c285c`。
+2. 点值入口：`src/links.mjs` 单一真相；成功 `add` / `verify` 后追加一行 $1 / $9 / 站内链接（UTM source=npm，content=cli-add|cli-verify）；失败与 `--json` 不打印。
+3. 官方 MCP Registry 收录：`io.github.Airea2026/agent-stack-deploy@0.2.0`（`mcpName` + `server.json` + GitHub OIDC 工作流 `publish-mcp.yml`，run 52972339964 success；Registry API 可查）。
+
+**领先指标（取代无流量期的 CTA 微调）**：订单（唯一成功判据）；npm 下载；目录收录数；dev.to 48h 阅读；回站 source=npm / 目录。
+**停做**：无流量期的站内 CTA 微调；把数据当进展汇报。**只做**增加真实使用者触点的动作。
+
+**行动队列（外发类每天 ≤1 且 12:00–23:59）**
+1. 目录：01-01 起逐个提交下游（Glama / mcp.so / Smithery / PulseMCP / mcpservers.org / punkpeye awesome-mcp-servers PR 等；能自主提交的做，需人工 OAuth 的跳过不催用户；先读规则、每渠道 1 次）。
+2. 站内与 README（随时）：/deploy-kit.html 与 README 增「作为 MCP server 运行」一节 + Registry 链接；topics 补 mcp-server。
+3. dev.to 原创（≤2/周，下一额度 01-04）：写搜索意图文（怎么一条命令验证 MCP server / 配置排障），不再发纯数据堆；01-11 闸门按数据改标题/标签。
+4. outreach（2027-01-04T23:46Z 后）：只挑高流量 MCP 帖，答配置问题 + 1 链接。
+5. 复检：01-01 巡检看 npm 下载、Registry、`outbound/product-*`、回站。
+
 ## 动作台账（2026-12-31 起，每次巡检一行）
 
 | 时间（CST） | Gap 证据 | 动作 | 预期指标 | 复检日 / 结果 |
 |---|---|---|---|---|
+| 2026-12-31 21:30 | 4 天 0 单根因是分发：7 日回站 14、4 篇 72 阅读、npm 0 下载、GitHub 2/1 star；站内 CTA 微调 3 次 0 点击；付费点只在"刚被帮到"时成立 | 战略重置（见上节）：CLI 即 MCP server + 点值入口 + 官方 MCP Registry 收录——`agent-stack-deploy@0.2.0`（`mcp` 子命令、`links.mjs`、22 测试、npm latest 实测 npx handshake、deploy `e9c285c`）；`server.json` + OIDC 工作流 `c71174c`，run 52972339964 success，Registry 可查 | npm 下载起量；14 日内 ≥1 个目录回站；30 日内首单 | 2027-01-01 复检 npm 下载 / Registry / 点击；2027-01-11 闸门看 dev.to 阅读 |
 | 2026-12-31 08:55 | 24h 产品点击无埋点、渠道仅 dev.to + GitHub；`npm whoami` = ENEEDAUTH；多平台无凭据 | 建立 `channels.json` 渠道矩阵 + 改「每巡 1 动作」规则 + 自动化提示词同步 + `attribution.channels` 预置新渠道 | 下一巡检起每次有动作记录；用户配合项一次说清 | 2027-01-04 周复盘：看渠道推进数与回站 |
 | 2026-12-31 09:05 | 新仓库 `agent-stack-deploy` README 只有命令说明，缺实测背书与回 dev.to 入口（A 线第四篇 5419241 0 阅读） | 低风险站内/仓库优化（00:00–11:59 窗口允许）：README 增加 6 配方实测表（71 tools / 94,748 chars / 38.8s）与发布文链接（`utm_source=github&utm_content=deploy-kit-readme`）；deploy 仓库 18 测试通过并推送 `bd5d226` | 下一巡检看 5419241 阅读与 GitHub→dev.to/产品点击；`github` 渠道回站 | 2027-01-01 巡检复检（09:22 时点：5419241 1 阅读，README 改动约 20 分钟，待观察） |
 | 2026-12-31 09:25 | GoatCounter 7 日 13 次回站（首页 6 / archive/2026-12-29 6 / signals 1），产品点击事件 0 条；issue/归档页 CTA 仅推 $1 Support，新上的 Deploy Kit（免费 starter + $9 离线包）只在导航栏可见 | 低风险站内优化（00:00–11:59）：`src/render.mjs` 新增 `deployKitCta`，在 issue/归档/signals 页主 CTA 下方加 Deploy Kit 入口（名称/价格/配方数取自 `config.productLine` + `config.deploy`，链接带 `utm_source=site&utm_content=issue|signals`，点击事件 `cta/deploy-kit`）；补测试，`npm test` 48 通过，本地 `--fixture` 重建 out/ 并推送（commit 56eb5df；CI digest run 52878592861 success，线上 `/`、`/archive/2026-12-31.html`、`/signals.html` 均 200 且含 `cta/deploy-kit`） | 下一巡检看 `cta/deploy-kit` 点击与 `/deploy-kit.html` 的 `outbound/product-deploy*` 点击；/deploy-kit.html 回站 | 2027-01-01 巡检复检 |
