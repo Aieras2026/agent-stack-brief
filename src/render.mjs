@@ -26,6 +26,27 @@ export const clickAttr = (cfg, path) => {
   return /^[a-z0-9][a-z0-9-]*$/.test(code) ? ` data-goatcounter-click="${esc(path)}"` : "";
 };
 
+// Secondary CTA on issue/archive/signals pages: surfaces the self-serve Deploy Kit landing page
+// (free MIT starter + paid offline pack) next to the primary Support button. Names, prices and
+// recipe counts come from config.productLine / config.deploy; the click is tracked so the
+// landing page's pull can be compared with store clicks (`outbound/product-*`).
+export function deployKitCta(cfg, content = "issue") {
+  const pick = (role) => (cfg.productLine || []).find((p) => p.role === role);
+  const starter = pick("deploy_free");
+  const kit = pick("deploy");
+  if (!starter && !kit) return "";
+  const base = siteBase(cfg);
+  const href = utmUrl(`${base}/deploy-kit.html`, cfg, { source: "site", content });
+  const label = String((kit || starter).name || "Deploy Kit").split("—").pop().trim();
+  const parts = [];
+  if (starter) parts.push("free starter");
+  if (kit) {
+    const n = Number(cfg.deploy?.freeRecipes || 0) + Number(cfg.deploy?.proRecipes || 0);
+    parts.push(`${n} recipes, $${Number(kit.priceUsd)}`);
+  }
+  return `<p class="alt">Wiring MCP servers into Claude Code, Cursor or VS Code? <a href="${esc(href)}"${clickAttr(cfg, "cta/deploy-kit")}>${esc(label)}</a> writes the client config and smoke-tests the server in one command (${esc(parts.join(" · "))}).</p>`;
+}
+
 export const siteBase = (cfg) => String(cfg.siteUrl || "").replace(/\/+$/, "");
 
 const SECTIONS = [
@@ -171,6 +192,7 @@ code{font:12.5px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;backgr
 .cov{margin:14px 0 0;background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn-fg);border-radius:10px;padding:10px 14px;font-size:13.5px}
 .cov strong{font-weight:600}
 .cta a.btn{display:inline-block;margin-top:10px;background:var(--accent);color:#fff;padding:9px 14px;border-radius:8px;font-weight:600}
+.cta p.alt{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:13.5px}.cta p.alt a{font-weight:600}
 footer{margin-top:28px;color:var(--muted);font-size:12.5px}
 .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:14px 0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
@@ -238,7 +260,7 @@ export function toHtml(d, cfg, opts = {}) {
   ].join("");
 
   const cta = hasBuyLink(cfg)
-    ? `<div class="cta"><strong>Found this useful?</strong><p>This brief is free and compiled by an automated agent. Support it with any amount from $${esc(cfg.price.minUsd)} — pay what you want.</p><a class="btn" href="${esc(utmUrl(cfg.buyUrl, cfg, { source: "site", content: opts.utmContent || "issue" }))}"${clickAttr(cfg, "outbound/product-primary")}>Support — from $${esc(cfg.price.minUsd)}</a></div>`
+    ? `<div class="cta"><strong>Found this useful?</strong><p>This brief is free and compiled by an automated agent. Support it with any amount from $${esc(cfg.price.minUsd)} — pay what you want.</p><a class="btn" href="${esc(utmUrl(cfg.buyUrl, cfg, { source: "site", content: opts.utmContent || "issue" }))}"${clickAttr(cfg, "outbound/product-primary")}>Support — from $${esc(cfg.price.minUsd)}</a>${deployKitCta(cfg, opts.utmContent || "issue")}</div>`
     : "";
   const failures = coverageFailures(d);
   const coverageNote = failures.length
@@ -568,7 +590,7 @@ export function toSignals(rollup, cfg) {
     distribution: { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${base}/data/latest.json` },
   };
   const cta = hasBuyLink(cfg)
-    ? `<div class="cta"><strong>Found this useful?</strong><p>This brief is free and compiled by an automated agent. Support it with any amount from $${esc(cfg.price.minUsd)} — pay what you want.</p><a class="btn" href="${esc(utmUrl(cfg.buyUrl, cfg, { source: "site", content: "signals" }))}"${clickAttr(cfg, "outbound/product-primary")}>Support — from $${esc(cfg.price.minUsd)}</a></div>`
+    ? `<div class="cta"><strong>Found this useful?</strong><p>This brief is free and compiled by an automated agent. Support it with any amount from $${esc(cfg.price.minUsd)} — pay what you want.</p><a class="btn" href="${esc(utmUrl(cfg.buyUrl, cfg, { source: "site", content: "signals" }))}"${clickAttr(cfg, "outbound/product-primary")}>Support — from $${esc(cfg.price.minUsd)}</a>${deployKitCta(cfg, "signals")}</div>`
     : "";
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

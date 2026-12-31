@@ -47,6 +47,19 @@ test("html escapes hostile titles and keeps the layout contract", () => {
   assert.equal(html.split("<h2>New in the MCP Registry</h2>").length - 1, 1, "sections must render once");
 });
 
+test("issue and signals CTAs also surface the Deploy Kit landing page with a tracked, attributed link", () => {
+  const deployUrl = (content) => utmUrl("https://airea2026.github.io/agent-stack-brief/deploy-kit.html", cfgWithBuy, { source: "site", content });
+  const html = toHtml(digest, cfgWithBuy);
+  assert.ok(html.includes(`href="${esc(deployUrl("issue"))}"`));
+  assert.ok(html.includes('data-goatcounter-click="cta/deploy-kit"'));
+  assert.ok(html.includes(">Deploy Kit</a>"));
+  assert.ok(html.includes("12 recipes, $9"), "recipe count and price must come from config, not copy");
+  const sig = toSignals(signalsRollup([digest]), cfgWithBuy);
+  assert.ok(sig.includes(`href="${esc(deployUrl("signals"))}"`));
+  assert.ok(sig.includes('data-goatcounter-click="cta/deploy-kit"'));
+  assert.ok(!toHtml(digest, cfgNoBuy).includes("cta/deploy-kit"), "no CTA block at all when buyUrl is empty");
+});
+
 test("weekly dev post options drop the duplicate H1 and switch the summary label", () => {
   const md = toMarkdown(digest, cfgWithBuy, { includeTitle: false, summaryLabel: "This week" });
   assert.ok(!md.startsWith("# "));
