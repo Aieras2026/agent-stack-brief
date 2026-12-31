@@ -91,7 +91,7 @@ export function ctaMarkdown(cfg, { source, content, medium } = {}) {
   if (deployFree) rows.push(`**Free deploy starter — one-command MCP setup (${freeRecipes || "starter"} recipes):** ${link(deployFree)}`);
   if (primary) rows.push(`**Support the run — pay what you want, from $${cfg?.price?.minUsd ?? primary.priceUsd}:** ${link(primary)}`);
   if (archive) rows.push(`**Archive & Data Pack ($${archive.priceUsd}):** ${link(archive)}`);
-  if (deploy) rows.push(`**Deploy Kit — free \`doctor\` finds the problem; the kit's one-click \`up\`/\`fix\` scripts and ${proRecipes || "the"} integration recipes solve it ($${deploy.priceUsd}):** ${link(deploy)}`);
+  if (deploy) rows.push(`**Deploy Kit — free \`doctor\` finds the problem; the kit's \`SOLUTIONS.md\` + one-click \`preflight\`/\`fix\`/\`up\` scripts and ${proRecipes || "the"} integration recipes solve it ($${deploy.priceUsd}):** ${link(deploy)}`);
   if (!rows.length) return "";
   return `${CTA_MARKER}\n${rows.join("  \n")}`;
 }

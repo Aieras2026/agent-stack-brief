@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { toDeployKit } from "../src/render.mjs";
+import { toDeployKit, topStrip } from "../src/render.mjs";
 import { utmUrl } from "../src/attribution.mjs";
 import { esc } from "../src/render.mjs";
 
@@ -31,4 +31,15 @@ test("deploy-kit landing page is config-driven, attributed and measurable", () =
   assert.ok(html.includes(cfg.deploy.repo), "links the upstream repository");
   assert.ok(html.includes("CREDITS.md"), "states the attribution model");
   assert.ok(!/AI disclosure|Disclosure:/i.test(html), "no boilerplate disclosure copy");
+});
+
+test("deploy-kit page answers: what we can do, what you are missing, how it is solved", () => {
+  const html = toDeployKit(cfg);
+  for (const s of ["What we can do", "What are you missing", "preflight.mjs", "SOLUTIONS.md", "up.mjs", "fix.mjs", "one-click"]) {
+    assert.ok(html.includes(s), `landing page must include: ${s}`);
+  }
+  assert.ok(html.indexOf("<h2>What we can do</h2>") < html.indexOf("Step 1"), "problem-first sections come before the step-by-step");
+  assert.ok(html.indexOf("<h2>What are you missing?") < html.indexOf("Step 1"), "missing-inputs table comes before the step-by-step");
+  const strip = topStrip(cfg, "issue");
+  assert.ok(strip.includes("Missing a token"), "above-the-fold strip uses the what-are-you-missing framing");
 });

@@ -77,7 +77,7 @@ export function topStrip(cfg, content = "issue") {
   const link = (p, price = "") =>
     `<a href="${esc(utmUrl(p.url, cfg, { source: "site", content }))}"${clickAttr(cfg, `outbound/product-${p.role}`)}><strong>${esc(`${String(p.name || "").split("—").pop().trim() || p.slug || p.id}${price}`)}</strong></a>`;
   const page = utmUrl(`${siteBase(cfg)}/deploy-kit.html`, cfg, { source: "site", content });
-  return `<div class="strip"><strong>Broken MCP config?</strong> <a href="${esc(page)}"${clickAttr(cfg, "cta/deploy-kit-top")}>Deploy Kit</a> includes a free <code>doctor</code> that finds what is wrong, and a $${Number(kit.priceUsd)} kit that fixes it and deploys every server in one command — ${link(starter)} · ${link(kit, ` — $${Number(kit.priceUsd)}`)}.</div>`;
+  return `<div class="strip"><strong>Missing a token, a connection string or the right config key?</strong> <a href="${esc(page)}"${clickAttr(cfg, "cta/deploy-kit-top")}>Deploy Kit</a> starts with a free <code>doctor</code> that finds what is wrong, and a $${Number(kit.priceUsd)} kit that says what you are missing and solves it with three one-click scripts — ${link(starter)} · ${link(kit, ` — $${Number(kit.priceUsd)}`)}.</div>`;
 }
 
 // One CTA block shared by issue/archive pages (toHtml) and the signals page, so the SKU ladder
@@ -702,10 +702,10 @@ export function toDeployKit(cfg) {
     .join("");
 
   const starterCard = starter
-    ? `<div class="card"><h3>${esc(starter.name)}</h3><p><strong>Find the problem free:</strong> <code>npx agent-stack-deploy doctor</code> diagnoses your client configs (wrong key, missing token, duplicates, unpinned packages, <code>--live</code> handshakes), and ${freeN} starter recipes (filesystem, memory, sequential-thinking, everything, playwright, context7) install with <code>add</code> + <code>verify</code>. MIT source, all four client writers, MCP server mode.</p><a class="btn alt" href="${esc(utmUrl(starter.url, cfg, { source: "site", content: "deploy-kit" }))}" ${clickAttr(cfg, `outbound/product-${starter.role}`)}>Download starter zip — Free</a></div>`
+    ? `<div class="card"><h3>${esc(starter.name)}</h3><p><strong>Free basics — find the problem and wire one server:</strong> <code>npx agent-stack-deploy doctor</code> diagnoses your client configs (wrong root key, missing token, duplicates, unpinned packages, <code>--live</code> handshakes), and ${freeN} starter recipes (filesystem, memory, sequential-thinking, everything, playwright, context7) install with <code>add</code> + <code>verify</code>. MIT source, all four client writers, MCP server mode.</p><a class="btn alt" href="${esc(utmUrl(starter.url, cfg, { source: "site", content: "deploy-kit" }))}" ${clickAttr(cfg, `outbound/product-${starter.role}`)}>Download starter zip — Free</a></div>`
     : "";
   const kitCard = kit
-    ? `<div class="card"><h3>${esc(kit.name)}</h3><p><strong>Fix and deploy in one command:</strong> <code>kit/scripts/up.mjs</code> fetches every package in parallel, writes all chosen servers into your client config in one write (backup first) and handshakes each one — and <code>kit/scripts/fix.mjs</code> repairs the <code>doctor</code> findings that can be fixed mechanically. Includes ${proN} integration recipes (github, postgres, slack, brave-search, firecrawl, mcp-remote), <code>preflight.json</code> and offline docs. ${freeN + proN} recipes total.</p><a class="btn" href="${esc(utmUrl(kit.url, cfg, { source: "site", content: "deploy-kit" }))}" ${clickAttr(cfg, `outbound/product-${kit.role}`)}>Get Deploy Kit — $${esc(String(kit.priceUsd))}</a></div>`
+    ? `<div class="card"><h3>${esc(kit.name)}</h3><p><strong>Detailed solution + three one-click scripts:</strong> <code>kit/SOLUTIONS.md</code> walks through every integration (what you are missing, where to get it, verify, troubleshooting); <code>kit/scripts/preflight.mjs</code> tells you what you are missing right now; <code>kit/scripts/up.mjs</code> prefetches every package in parallel, writes all chosen servers in one write (backup first) and handshakes each one; <code>kit/scripts/fix.mjs</code> repairs the <code>doctor</code> findings that can be fixed mechanically. Includes ${proN} integration recipes (github, postgres, slack, brave-search, firecrawl, mcp-remote), <code>preflight.json</code> and offline docs. ${freeN + proN} recipes total.</p><a class="btn" href="${esc(utmUrl(kit.url, cfg, { source: "site", content: "deploy-kit" }))}" ${clickAttr(cfg, `outbound/product-${kit.role}`)}>Get Deploy Kit — $${esc(String(kit.priceUsd))}</a></div>`
     : "";
 
   const ld = {
@@ -724,21 +724,38 @@ export function toDeployKit(cfg) {
 
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Agent Stack Brief — MCP doctor &amp; Deploy Kit: diagnose free, deploy in one command</title>
-<meta name="description" content="agent-stack-deploy diagnoses your MCP client configs for free (wrong key, missing token, duplicates, unpinned packages, live handshake) and wires an MCP server into Claude Code, Cursor, VS Code or Claude Desktop in one command. Free MIT CLI and starter recipes; $${esc(String(kit?.priceUsd ?? 9))} Deploy Kit with one-click batch/fix scripts and ${proN} integration recipes. Upstream code stays with its authors.">
+<title>Agent Stack Brief — MCP doctor &amp; Deploy Kit: what's missing, and the one command that solves it</title>
+<meta name="description" content="agent-stack-deploy finds what is wrong with your MCP setup for free (wrong root key, invalid JSON, missing token, duplicates, unpinned packages, live handshake), tells you what is missing, and writes an MCP server into Claude Code, Cursor, VS Code or Claude Desktop in one command. Free MIT CLI and ${freeN} starter recipes; $${esc(String(kit?.priceUsd ?? 9))} Deploy Kit adds a detailed solution per integration and three one-click scripts (preflight, fix, up) for ${proN} integration recipes. Upstream code stays with its authors.">
 <link rel="canonical" href="${esc(canonical)}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Agent Stack Brief — MCP doctor &amp; Deploy Kit">
-<meta property="og:description" content="Diagnose a broken MCP setup for free, then deploy servers in one command. Free MIT CLI + starter; paid Deploy Kit adds one-click batch/fix scripts and ${proN} integration recipes.">
+<meta property="og:description" content="What can we do? Find what is wrong with your MCP setup free, tell you what is missing, and solve it in one command. Free MIT CLI + starter; the $${esc(String(kit?.priceUsd ?? 9))} Deploy Kit adds the detailed solution per integration and three one-click scripts.">
 <meta property="og:url" content="${esc(canonical)}">
 <meta property="og:image" content="${esc(`${base}/cover.jpg`)}">
 <link rel="alternate" type="application/rss+xml" title="${esc(cfg.brand)} RSS" href="${esc(`${base}/rss.xml`)}">
 ${jsonLd(ld)}
 <style>${STYLE}</style></head><body><main>
 <nav class="nav"><a href="${esc(base)}/">Today</a><a href="${esc(base)}/archive/">Archive</a><a href="${esc(base)}/monthly/">Monthly</a><a href="${esc(base)}/signals.html">Signals</a><a href="${esc(base)}/deploy-kit.html">Deploy Kit</a><a href="${esc(base)}/rss.xml">RSS</a></nav>
-<h1>Diagnose your MCP setup for free — deploy servers in one command</h1>
+<h1>What can we do? What are you missing? What does it take to deploy your MCP servers?</h1>
 <div class="meta">agent-stack-deploy — zero-dependency Node CLI · MIT open source${repo ? ` · <a href="${esc(repoLink)}">${esc(repoLabel)}</a>` : ""}</div>
-<div class="summary"><strong>Why:</strong> wiring an MCP server means copying a package name and flags into one of four client config formats, then finding out it silently fails on a missing env var. <code>agent-stack-deploy</code> writes the right config for your client, refuses to guess required inputs, and runs a real <code>initialize → tools/list</code> handshake to show tool count, schema size and startup time — and its free <code>doctor</code> tells you what is already broken before you touch anything.</div>
+<div class="summary"><strong>Short answer:</strong> we find what is wrong with your MCP setup for free, tell you exactly what is missing, and solve it in one command. Wiring an MCP server means copying a package name and flags into one of four client config formats, then finding out it silently fails on a missing env var. <code>agent-stack-deploy</code> writes the right config for your client, refuses to guess required inputs, and runs a real <code>initialize → tools/list</code> handshake to show tool count, schema size and startup time — and its free <code>doctor</code> tells you what is already broken before you touch anything.</div>
+
+<h2>What we can do</h2>
+<ul>
+<li><strong>Find what is broken — free.</strong> <code>npx ${esc(npmPkg)} doctor</code> reads your client configs (changes nothing, uploads nothing) and lists every problem: wrong root key for that client, invalid JSON, missing <code>command</code>/<code>args</code>, a required token that is missing, duplicate entries, unpinned packages. <code>--live</code> runs a real handshake on every configured server.</li>
+<li><strong>Wire one server correctly — free.</strong> <code>add</code> + <code>verify</code> for the ${freeN} starter recipes (filesystem, memory, sequential-thinking, everything, playwright, context7), four client writers and MCP server mode.</li>
+<li><strong>Solve the whole setup in one command — $${esc(String(kit?.priceUsd ?? 9))} kit.</strong> A detailed solution per integration, <code>preflight</code> (what you are missing), <code>fix</code> (auto-repair) and <code>up</code> (batch deploy + handshake) for ${proN} integration recipes.</li>
+</ul>
+
+<h2>What are you missing? — and how we solve it</h2>
+<table><thead><tr><th>What you are missing</th><th>What it looks like</th><th>Free: we find it</th><th>$${esc(String(kit?.priceUsd ?? 9))} kit: we solve it</th></tr></thead><tbody>
+<tr><td><strong>A token or API key</strong></td><td><code>GITHUB_PERSONAL_ACCESS_TOKEN</code>, <code>BRAVE_API_KEY</code>, <code>FIRECRAWL_API_KEY</code>, <code>SLACK_BOT_TOKEN</code>, <code>SLACK_TEAM_ID</code></td><td><code>doctor</code> flags the entry that has no value for a required input</td><td><code>preflight.mjs</code> names the missing input and where to get it; <code>up.mjs --set NAME=VALUE</code> writes it in one command; <code>SOLUTIONS.md</code> walks through it step by step</td></tr>
+<tr><td><strong>A connection string</strong></td><td><code>postgresql://user:pass@host:5432/dbname</code></td><td><code>doctor --live</code> shows the server failing to start</td><td><code>up.mjs --only=postgres --set connectionString=…</code> plus a read-only role checklist in <code>SOLUTIONS.md</code></td></tr>
+<tr><td><strong>A remote server URL</strong></td><td><code>https://example.com/mcp</code></td><td><code>doctor --live</code> handshake fails or never completes</td><td><code>up.mjs --only=mcp-remote --set url=…</code> bridges the remote server into your stdio-only client</td></tr>
+<tr><td><strong>The right config key for your client</strong></td><td><code>mcpServers</code> written into a VS Code config (VS Code ignores it)</td><td><code>doctor</code> reports a wrong root key and marks it fixable</td><td><code>fix.mjs</code> rewrites it in place after a <code>.bak-&lt;timestamp&gt;</code> backup</td></tr>
+<tr><td><strong>A clean config</strong></td><td>two names for the same server; <code>@latest</code> instead of a pinned version</td><td><code>doctor</code> flags duplicates and unpinned packages</td><td><code>fix.mjs</code> repairs them, then re-runs <code>doctor</code> to show what is left</td></tr>
+<tr><td><strong>All of it at once</strong></td><td>six or twelve servers to wire across clients</td><td>the free CLI handles one server at a time</td><td><code>up.mjs --all</code>: parallel fetch, one write with backup, handshake each server</td></tr>
+</tbody></table>
 
 <h2>Step 1 — find the problems for free</h2>
 <p><code>doctor</code> reads the client config files on your machine, changes nothing, uploads nothing, and prints a list of problems with the fix flag on the mechanical ones:</p>
@@ -752,7 +769,7 @@ npx ${esc(npmPkg)} doctor --json    # machine-readable report</pre>
 <li>duplicate entries (same command, args and env under two names)</li>
 <li>with <code>--live</code>: every configured server with tool count, schema size, ≈ tokens per turn and startup time</li>
 </ul>
-<p>If nothing is wrong it prints <code>No problems found.</code> and nothing else — no nagging. What <code>doctor</code> reports is free forever; the paid kit only adds the scripts that repair and batch-deploy.</p>
+<p>If nothing is wrong it prints <code>No problems found.</code> and nothing else — no nagging. Everything <code>doctor</code> reports is free forever; the paid kit adds the solution for what it finds.</p>
 
 <h2>Step 2 — deploy one server (free)</h2>
 <p>Published on npm — no clone needed:</p>
@@ -761,7 +778,19 @@ npx ${esc(npmPkg)} add filesystem --client=claude --set dirs=.
 npx ${esc(npmPkg)} verify filesystem --set dirs=.</pre>
 <p>Or from a local clone: <code>git clone ${esc(repo || "https://github.com/Airea2026/agent-stack-deploy")}</code>, then <code>node deploy.mjs</code> with the same commands (or <code>deploy.cmd</code> on Windows, <code>./deploy.sh</code> / <code>./deploy.command</code> on macOS/Linux).</p>
 <p>Clients: <code>claude</code> (<code>.mcp.json</code>), <code>cursor</code> (<code>.cursor/mcp.json</code>), <code>vscode</code> (<code>.vscode/mcp.json</code>), <code>claude-desktop</code> (user config), or <code>print</code>. Merging never touches your other servers.</p>
-<p><strong>Step 3 — fix everything and deploy the rest in one command (Deploy Kit, $${esc(String(kit?.priceUsd ?? 9))}):</strong> the kit adds <code>kit/scripts/up.mjs</code> (prefetch all packages in parallel, write all chosen servers in one write with a backup, handshake each) and <code>kit/scripts/fix.mjs</code> (repair the <code>doctor</code> findings that are mechanical, backup first), plus the ${proN} integration recipes. See the two cards below.</p>
+
+<h2>Step 3 — the detailed solution and three one-click scripts (Deploy Kit, $${esc(String(kit?.priceUsd ?? 9))})</h2>
+<p>Unzip the kit anywhere and run from the pack root. Nothing is guessed: a recipe whose required input is missing is skipped and named.</p>
+<pre>node kit/scripts/preflight.mjs                 # what are you missing? READY / MISSING + where to get it
+node kit/scripts/up.mjs --client=claude --all  # one-click batch deploy + handshake for each server
+node kit/scripts/fix.mjs                       # one-click repair of the mechanical doctor findings</pre>
+<ul>
+<li><code>kit/scripts/preflight.mjs</code> — <strong>what are you missing?</strong> Checks every integration recipe against your environment or <code>--set</code> values and prints <code>READY</code> or <code>MISSING</code> for each, with the name of the missing value and where to obtain it. Read-only; values are never printed. <code>--json</code> for tooling.</li>
+<li><code>kit/scripts/up.mjs</code> — <strong>one-click deploy.</strong> Prefetches every package in parallel with npm, writes all chosen servers into your client config in one write (existing file backed up first), then handshakes each one: tool count, ≈ tokens/turn, startup time. <code>--tier=free|pro|all</code>, <code>--only=github,postgres</code>, <code>--set NAME=VALUE</code>.</li>
+<li><code>kit/scripts/fix.mjs</code> — <strong>one-click repair.</strong> Fixes the <code>doctor</code> findings that are mechanical (wrong root key, identical duplicates, unpinned known recipe), writes a <code>.bak-&lt;timestamp&gt;</code> backup first and re-runs <code>doctor</code> to show what is left. <code>--dry-run</code> previews.</li>
+<li><code>kit/SOLUTIONS.md</code> — <strong>the detailed solution per integration</strong> for github, postgres, slack, brave-search, firecrawl and mcp-remote: what it gives your agent, what you are missing, where to get it, the exact command, how to verify and troubleshooting for the common failures.</li>
+<li><strong>${proN} integration recipes</strong> + <code>preflight.json</code> (required inputs with how-to-obtain hints and upstream credits) + offline docs.</li>
+</ul>
 
 <h2>What the smoke test measured</h2>
 <p>${freeN} free starter recipes, measured locally on 2026-12-31 with Node 22 (Windows, cold <code>npx</code> downloads included in the time column):</p>
@@ -769,9 +798,9 @@ npx ${esc(npmPkg)} verify filesystem --set dirs=.</pre>
 <tr><td><strong>Total</strong></td><td><strong>${total.tools}</strong></td><td><strong>${total.chars.toLocaleString("en-US")}</strong></td><td><strong>~${total.tokens.toLocaleString("en-US")}</strong></td><td>—</td></tr></tbody></table>
 <p>That is ${total.tools} tools and about ${total.tokens.toLocaleString("en-US")} tokens of tool schema if you attach all six at once — the per-turn cost of "just enable a few servers" is measurable before your first message. The same numbers matched an independent measurement published on DEV this week for the overlapping servers.</p>
 
-<h2>Free diagnosis, or the done-for-you kit</h2>
+<h2>Free basics, or the detailed solution + one-click scripts</h2>
 <div class="grid">${starterCard}${kitCard}</div>
-<p><strong>What is free:</strong> the CLI source, <code>doctor</code> (find the problems), <code>add</code>/<code>verify</code> for the ${freeN} starter recipes and every measurement — all in the MIT repository${repo ? ` (<a href="${esc(repoLink)}">${esc(repoLabel)}</a>)` : ""} and on npm. <strong>What costs $${esc(String(kit?.priceUsd ?? 9))}:</strong> the ${proN} integration recipes, the one-click <code>up.mjs</code> batch deploy and the <code>fix.mjs</code> auto-repair — time saved, not access withheld. The kit scripts are proprietary to Airea2026; buying the kit licenses them for your own machines and projects.</p>
+<p><strong>What is free (basics):</strong> the CLI source, <code>doctor</code> (find the problems), <code>add</code>/<code>verify</code> for the ${freeN} starter recipes and every measurement — all in the MIT repository${repo ? ` (<a href="${esc(repoLink)}">${esc(repoLabel)}</a>)` : ""} and on npm. <strong>What costs $${esc(String(kit?.priceUsd ?? 9))}:</strong> the detailed solution per integration (<code>SOLUTIONS.md</code>), the ${proN} integration recipes, and the three one-click scripts — <code>preflight.mjs</code> (what you are missing), <code>up.mjs</code> (batch deploy + handshake) and <code>fix.mjs</code> (auto-repair). Time saved, not access withheld. The kit scripts are proprietary to Airea2026; buying the kit licenses them for your own machines and projects.</p>
 
 <h2>Copyright and credits</h2>
 <p>Upstream servers are <strong>never bundled, modified or relicensed</strong>. Each recipe only records the official npm package, a pinned version and its required inputs; <code>npx</code> fetches the package from npm at run time. Copyright in every server stays with its original authors, and the repository's <code>CREDITS.md</code> plus the kit's <code>kit/CREDITS-KIT.md</code> list each project's authors, repository and license. The CLI and starter recipes are MIT; the kit's own scripts and integration recipes remain © Airea2026. If an upstream author wants a recipe changed or removed, an issue on the repository is enough.</p>

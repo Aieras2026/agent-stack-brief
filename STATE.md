@@ -118,10 +118,26 @@
 
 **未做 / 边界说明**：kit 授权是荣誉制（无 license key 校验；Pocketsflow 的 licenseKeys 可开但校验 API 未接入）；git 历史与已发布的 0.2.0 里仍有旧 pro 配方内容，收回不了；`fixable` 只覆盖机械问题（缺 token、JSON 损坏需人工）。
 
+## 定位重写 + 付费 kit 详细方案（2026-12-31 22:10–22:45 CST，用户方向：免费只给基础功能；讲清「我们能做什么 / 你缺什么 / 部署缺什么我们解决」；收费 = 详细解决方案 + 多种一键部署脚本）
+
+**复盘**：4 天 0 单、点击事件 0、分发≈0。两个说不清的问题：(1) 免费与付费的价值差（旧包是同一份 zip）；(2) 使用者看不出「我缺什么、你能不能解决」。本轮把这两点落到产品与页面，而不是再微调 CTA。
+
+**已落地**
+1. 付费 kit v0.4.0（`kit-src/kit`，新增 `kit/VERSION`，`preflight.json` 增 `kitVersion` 与每项必填输入的 `hint`）：
+   - 新增 `kit/SOLUTIONS.md`：6 个集成的详细解决方案（给 agent 什么 / 缺什么 / 哪里拿 / 一条命令 / 验证 / 排障）；
+   - 新增 `kit/scripts/preflight.mjs`：一键「你缺什么」——读配方 + 环境/`--set`，逐条 READY / MISSING + 获取提示，只读、不打印值，`--json`；`--tier=all` 含 6 个免费 starter；
+   - 一键脚本现为 3 个：`preflight.mjs` / `fix.mjs` / `up.mjs`；6 个 pro 配方补 `hint`；README 同步；
+   - 解包实测：preflight 0/6 missing、单条 `--set`、`--json`、`--tier=all` 12 条均正常；CLI `list` 正常。
+2. Pocketsflow $9 产品（`6b35a1620cf00ed072a15c34`）：`POST /products/update` multipart 换 zip（47,223 B、38 文件）+ 新 subtitle/description/checkoutText/thankYouText（脚本 `.workbuddy/tmp/update-kit-v04.mjs`）；CDN zip sha256 与本地一致（`48ab2694…`）。
+3. 站点 `/deploy-kit.html` 重写为「问题优先」：H1「What can we do? What are you missing? What does it take to deploy your MCP servers?」；`What we can do` 三条；`What are you missing?` 对照表（token / connection string / remote URL / 根键 / 整洁配置 / 一次全部 → 免费能找到 → kit 怎么解决）；Step 3 改为「详细方案 + 三个一键脚本」；卡片与免费/付费段同步。首屏条带改为「Missing a token, a connection string or the right config key?」；`attribution.mjs` Deploy Kit 行同步；新增测试，`npm test` 52 通过；本地 `--fixture` 重建 `out/deploy-kit.html`。
+
+**未做 / 边界**：kit 授权仍为荣誉制；CLI 的 `KIT_OFFER`（npm 0.3.0 输出行）仍是「6 integration recipes + one-click batch deploy & auto-fix scripts」，若要同步为「SOLUTIONS.md + 3 scripts」需发 npm 0.4.0 + Registry 再发一版（留待下次）。
+
 ## 动作台账（2026-12-31 起，每次巡检一行）
 
 | 时间（CST） | Gap 证据 | 动作 | 预期指标 | 复检日 / 结果 |
 |---|---|---|---|---|
+| 2026-12-31 22:45 | 用户方向「免费只给基础功能；讲清我们能做什么 / 你缺什么 / 缺什么我们解决；收费 = 详细方案 + 多种一键脚本」；复盘：4 天 0 单，免费/付费价值差与「我缺什么」都说不清 | 见上节：kit v0.4.0（SOLUTIONS.md + preflight.mjs + 配方 hint）→ Pocketsflow $9 换包与文案（CDN 一致）→ `/deploy-kit.html` 与首屏条带重写为 What we can do / What are you missing；`npm test` 52 通过 | `cli-doctor`/`cli-list`/`cli-up`/`cli-fix` 点值事件 ≥1/7 日；`/deploy-kit.html` 的 `outbound/product-deploy*` 点击 ≥1/7 日；首单 1 笔 | 2027-01-01 复检 npm 下载、产品点击、目录收录 |
 | 2026-12-31 22:05 | 用户方向「免费给问题、收费给方案」；旧边界塌陷（npm 0.2.0 含全部 12 配方，付费包 = 同一份 zip；Glama/mcp.so 仍未收录） | 边界重构：npm 0.3.0 只留 6 starter + 免费 `doctor`；付费 $9 = `up.mjs`（并发预取+一键写配置+备份+并发握手）/`fix.mjs`（自动修复机械问题+备份）+ 6 集成配方 + preflight（专有，见上节）；Pocketsflow $9 产品换新 zip 与文案；/deploy-kit.html 与首屏条带改两段式；Registry 0.3.0；deploy `09812ad`+`b9b34d7`，brief `abb1221` | `cli-doctor`/`cli-list`/`cli-up`/`cli-fix` 事件 ≥1/7 日；npm 下载 >0；首单 1 笔 | 2027-01-01 复检 npm 下载、doctor 事件、目录收录；2027-01-11 闸门看 dev.to 阅读 |
 | 2026-12-31 08:55 | 24h 产品点击无埋点、渠道仅 dev.to + GitHub；`npm whoami` = ENEEDAUTH；多平台无凭据 | 建立 `channels.json` 渠道矩阵 + 改「每巡 1 动作」规则 + 自动化提示词同步 + `attribution.channels` 预置新渠道 | 下一巡检起每次有动作记录；用户配合项一次说清 | 2027-01-04 周复盘：看渠道推进数与回站 |
 | 2026-12-31 09:05 | 新仓库 `agent-stack-deploy` README 只有命令说明，缺实测背书与回 dev.to 入口（A 线第四篇 5419241 0 阅读） | 低风险站内/仓库优化（00:00–11:59 窗口允许）：README 增加 6 配方实测表（71 tools / 94,748 chars / 38.8s）与发布文链接（`utm_source=github&utm_content=deploy-kit-readme`）；deploy 仓库 18 测试通过并推送 `bd5d226` | 下一巡检看 5419241 阅读与 GitHub→dev.to/产品点击；`github` 渠道回站 | 2027-01-01 巡检复检（09:22 时点：5419241 1 阅读，README 改动约 20 分钟，待观察） |
