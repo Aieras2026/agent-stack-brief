@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T14:30:00Z",
+  "updatedAt": "2026-12-31T14:40:00Z",
   "owner": "Agent Stack Brief (A 线)",
   "policy": {
     "zeroBudget": true,
@@ -59,8 +59,34 @@
       "cost": "free",
       "needsUser": "已解决（2026-12-31 用户提供 granular publish token，存本机 .workbuddy/npm_token.txt，不入库，7 天过期；账号 aires2026）。",
       "lastActionAt": "2026-12-31T14:30:00Z",
-      "after": "npm latest=0.4.0：CLI 输出的 kit 文案同步为「6 integration recipes + SOLUTIONS.md + 3 one-click scripts (preflight, fix, up)」（KIT_OFFER/help/README + 断言锁死，29 测试过）；官方 MCP Registry 已收录 0.4.0；kit v0.4.1（CLI 0.4.0）已重传 Pocketsflow，CDN 校验一致。",
-      "next": "观察 npm 下载与 cli-doctor / cli-list / cli-up / cli-fix 事件、utm_source=npm 回站；01-01 起每天最多 1 个下游目录提交（mcp.so → mcpservers.org → Glama → PulseMCP → Smithery；已核实 21:40 均未自动收录）；kit 改动用 kit-src/build-kit.mjs + Pocketsflow update 接口。"
+      "after": "npm latest=0.4.0：CLI 输出的 kit 文案同步为「6 integration recipes + SOLUTIONS.md + 3 one-click scripts (preflight, fix, up)」；官方 MCP Registry 收录 0.4.0；kit v0.4.2（README 增 3 条 utm_source=kit 链接）已重传 Pocketsflow，CDN sha256 一致。",
+      "next": "观察 npm 下载与 cli-doctor / cli-list / cli-up / cli-fix 事件、utm_source=npm 回站；每日最多 1 个下游目录提交：mcpservers.org 已提交待审（12-31），下一个 Glama（先查自动收录）→ PulseMCP → Smithery；mcp.so 已付费化跳过。kit 改动用 kit-src/build-kit.mjs + Pocketsflow update 接口。"
+    },
+    {
+      "id": "mcpso",
+      "name": "mcp.so — directory listing (now paid)",
+      "url": "https://mcp.so/submit",
+      "utmSource": "mcpso",
+      "status": "blocked",
+      "owner": "ai",
+      "reach": "high",
+      "cost": "paid",
+      "lastActionAt": "2026-12-31T14:33:00Z",
+      "after": "现场检查 mcp.so/submit：提交已改为付费套餐（Standard Listing $69 / Launch Boost $99，Pay and submit automatically），无免费提交入口 → 按「不花钱」原则不提交、不付费，渠道记为 blocked/paid。",
+      "next": "不再提交；除非官方重新开放免费提交或已自动收录（可站内搜 agent-stack-deploy 复核，只读）。"
+    },
+    {
+      "id": "mcpservers",
+      "name": "mcpservers.org (Awesome MCP Servers) — directory listing",
+      "url": "https://mcpservers.org/",
+      "utmSource": "mcpservers",
+      "status": "submitted",
+      "owner": "ai",
+      "reach": "medium",
+      "cost": "free",
+      "lastActionAt": "2026-12-31T14:36:00Z",
+      "after": "免费收录表单已提交成功（$0，2 周内审核）：name=agent-stack-deploy, category=development, registryName=io.github.Airea2026/agent-stack-deploy, url=/deploy-kit.html?utm_source=mcpservers&utm_content=dir-mcpservers, remote 未勾, 联系邮箱 airea2026@users.noreply.github.com；页面提示 Submission Successful，审核结果发邮件到该地址。",
+      "next": "2027-01-01 起复检是否上架（站内搜 agent-stack-deploy）；14 天内未出现则不重复提交；下一个目录 Glama（先查是否已自动收录）或 PulseMCP；每渠道只提 1 次。"
     },
     {
       "id": "bluesky",
