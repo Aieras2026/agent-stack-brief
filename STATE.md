@@ -100,6 +100,8 @@
 4. outreach（2027-01-04T23:46Z 后）：只挑高流量 MCP 帖，答配置问题 + 1 链接。
 5. 复检：01-01 巡检看 npm 下载、Registry、`outbound/product-*`、回站。
 
+**巡检工具（2026-12-31 21:30 CST 自建）**：用户 skill `agent-stack-patrol`（`E:/WebCode/.workbuddy/skills/agent-stack-patrol/`）—— 每次巡检先加载 skill、跑 `node <skill>/scripts/radar.mjs`（一条命令出订单/访问/产品点击事件/评论/benchmark/账号/Actions/npm/Registry/outreach/site + 闸门倒数）；规则与手册在 `references/runbook.md`、`references/channels-next.md`（下游目录已核实入口：mcp.so → mcpservers.org → Glama → PulseMCP → Smithery → punkpeye PR）。skill 目录在仓库外、不入库，单份存放。
+
 ## 动作台账（2026-12-31 起，每次巡检一行）
 
 | 时间（CST） | Gap 证据 | 动作 | 预期指标 | 复检日 / 结果 |
