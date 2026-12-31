@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T14:10:00Z",
+  "updatedAt": "2026-12-31T14:30:00Z",
   "owner": "Agent Stack Brief (A 线)",
   "policy": {
     "zeroBudget": true,
@@ -58,8 +58,8 @@
       "reach": "high",
       "cost": "free",
       "needsUser": "已解决（2026-12-31 用户提供 granular publish token，存本机 .workbuddy/npm_token.txt，不入库，7 天过期；账号 aires2026）。",
-      "lastActionAt": "2026-12-31T14:10:00Z",
-      "after": "已发布 0.3.0：npm 包只含 6 个 starter 配方 + 免费 doctor（只读诊断 4 种客户端配置，--live 真实握手，--json；无问题不推销）；pro 配方与 up/fix 脚本只在 $9 Deploy Kit（AGENT_STACK_KIT 加载）；MCP Registry 0.3.0 已收录。",
+      "lastActionAt": "2026-12-31T14:30:00Z",
+      "after": "npm latest=0.4.0：CLI 输出的 kit 文案同步为「6 integration recipes + SOLUTIONS.md + 3 one-click scripts (preflight, fix, up)」（KIT_OFFER/help/README + 断言锁死，29 测试过）；官方 MCP Registry 已收录 0.4.0；kit v0.4.1（CLI 0.4.0）已重传 Pocketsflow，CDN 校验一致。",
       "next": "观察 npm 下载与 cli-doctor / cli-list / cli-up / cli-fix 事件、utm_source=npm 回站；01-01 起每天最多 1 个下游目录提交（mcp.so → mcpservers.org → Glama → PulseMCP → Smithery；已核实 21:40 均未自动收录）；kit 改动用 kit-src/build-kit.mjs + Pocketsflow update 接口。"
     },
     {

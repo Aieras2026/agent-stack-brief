@@ -131,12 +131,18 @@
 2. Pocketsflow $9 产品（`6b35a1620cf00ed072a15c34`）：`POST /products/update` multipart 换 zip（47,223 B、38 文件）+ 新 subtitle/description/checkoutText/thankYouText（脚本 `.workbuddy/tmp/update-kit-v04.mjs`）；CDN zip sha256 与本地一致（`48ab2694…`）。
 3. 站点 `/deploy-kit.html` 重写为「问题优先」：H1「What can we do? What are you missing? What does it take to deploy your MCP servers?」；`What we can do` 三条；`What are you missing?` 对照表（token / connection string / remote URL / 根键 / 整洁配置 / 一次全部 → 免费能找到 → kit 怎么解决）；Step 3 改为「详细方案 + 三个一键脚本」；卡片与免费/付费段同步。首屏条带改为「Missing a token, a connection string or the right config key?」；`attribution.mjs` Deploy Kit 行同步；新增测试，`npm test` 52 通过；本地 `--fixture` 重建 `out/deploy-kit.html`。
 
-**未做 / 边界**：kit 授权仍为荣誉制；CLI 的 `KIT_OFFER`（npm 0.3.0 输出行）仍是「6 integration recipes + one-click batch deploy & auto-fix scripts」，若要同步为「SOLUTIONS.md + 3 scripts」需发 npm 0.4.0 + Registry 再发一版（留待下次）。
+**补做（22:20–22:30 CST，用户批准「把 CLI 输出里的 kit 文案同步成 SOLUTIONS.md」）**：
+- `src/links.mjs` `KIT_OFFER` → 「6 integration recipes + SOLUTIONS.md + 3 one-click scripts (preflight, fix, up)」；`src/cli.mjs` help 同步；README 增 `SOLUTIONS.md` / `preflight.mjs`；新增测试锁死（`KIT_OFFER` 与 help 必须含 SOLUTIONS.md、preflight、fix、up）；版本 0.3.0→0.4.0（`package.json`、`src/version.mjs`、`server.json`）；deploy 仓 `b51d650`，测试 29 通过。
+- npm `agent-stack-deploy@0.4.0` 已发布并成为 latest（`npx agent-stack-deploy@0.4.0 list` 实测输出新 offer，registry 200，约 2–3 分钟生效）；官方 MCP Registry 已收录 `io.github.Airea2026/agent-stack-deploy@0.4.0`（workflow 52980418066 success）。
+- kit 重建 v0.4.1（内含 CLI 0.4.0；38 文件、47,517 B；`preflight.json` cli 0.4.0 / kit 0.4.1）并重新上传 Pocketsflow $9 产品（CDN sha256 `d7887f04…` 与本地一致；文案写 CLI v0.4.0 / kit v0.4.1）。
+
+**未做 / 边界**：kit 授权仍为荣誉制（无 license key 校验）。
 
 ## 动作台账（2026-12-31 起，每次巡检一行）
 
 | 时间（CST） | Gap 证据 | 动作 | 预期指标 | 复检日 / 结果 |
 |---|---|---|---|---|
+| 2026-12-31 22:30 | 用户批准「把 CLI 输出里的 kit 文案同步成 SOLUTIONS.md」；npm 0.3.0 的输出行仍写旧 offer（无 SOLUTIONS.md / preflight） | CLI 0.4.0：`KIT_OFFER` + help + README 同步为「SOLUTIONS.md + 3 one-click scripts (preflight, fix, up)」，断言锁死；npm 0.4.0 latest；Registry 0.4.0（52980418066 success）；kit v0.4.1 重建并重传 Pocketsflow（CDN sha256 一致）；deploy `b51d650` | `cli-list`/`cli-doctor`/`cli-up`/`cli-fix` 点值事件 ≥1/7 日；首单 1 笔 | 2027-01-01 复检 |
 | 2026-12-31 22:45 | 用户方向「免费只给基础功能；讲清我们能做什么 / 你缺什么 / 缺什么我们解决；收费 = 详细方案 + 多种一键脚本」；复盘：4 天 0 单，免费/付费价值差与「我缺什么」都说不清 | 见上节：kit v0.4.0（SOLUTIONS.md + preflight.mjs + 配方 hint）→ Pocketsflow $9 换包与文案（CDN 一致）→ `/deploy-kit.html` 与首屏条带重写为 What we can do / What are you missing；`npm test` 52 通过 | `cli-doctor`/`cli-list`/`cli-up`/`cli-fix` 点值事件 ≥1/7 日；`/deploy-kit.html` 的 `outbound/product-deploy*` 点击 ≥1/7 日；首单 1 笔 | 2027-01-01 复检 npm 下载、产品点击、目录收录 |
 | 2026-12-31 22:05 | 用户方向「免费给问题、收费给方案」；旧边界塌陷（npm 0.2.0 含全部 12 配方，付费包 = 同一份 zip；Glama/mcp.so 仍未收录） | 边界重构：npm 0.3.0 只留 6 starter + 免费 `doctor`；付费 $9 = `up.mjs`（并发预取+一键写配置+备份+并发握手）/`fix.mjs`（自动修复机械问题+备份）+ 6 集成配方 + preflight（专有，见上节）；Pocketsflow $9 产品换新 zip 与文案；/deploy-kit.html 与首屏条带改两段式；Registry 0.3.0；deploy `09812ad`+`b9b34d7`，brief `abb1221` | `cli-doctor`/`cli-list`/`cli-up`/`cli-fix` 事件 ≥1/7 日；npm 下载 >0；首单 1 笔 | 2027-01-01 复检 npm 下载、doctor 事件、目录收录；2027-01-11 闸门看 dev.to 阅读 |
 | 2026-12-31 08:55 | 24h 产品点击无埋点、渠道仅 dev.to + GitHub；`npm whoami` = ENEEDAUTH；多平台无凭据 | 建立 `channels.json` 渠道矩阵 + 改「每巡 1 动作」规则 + 自动化提示词同步 + `attribution.channels` 预置新渠道 | 下一巡检起每次有动作记录；用户配合项一次说清 | 2027-01-04 周复盘：看渠道推进数与回站 |
