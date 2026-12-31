@@ -1,20 +1,28 @@
 {
   "brand": "Agent Stack Brief",
-  "generatedAt": "2026-12-30T10:41:29.169Z",
+  "generatedAt": "2026-12-31T00:30:06.749Z",
   "window": {
-    "since": "2026-12-29T10:41:29.169Z",
-    "until": "2026-12-30T10:41:29.169Z"
+    "since": "2026-12-30T00:30:06.749Z",
+    "until": "2026-12-31T00:30:06.749Z"
   },
   "sections": {
     "mcp": {
       "items": [
         {
-          "name": "ac.newscience/drugs-in-development",
-          "title": "Drug pipeline search: drugs in development",
-          "description": "Search every drug in company trials by disease, target, phase, company, FDA date or first trial.",
-          "version": "1.2.0",
+          "name": "ac.newscience/clinical-evidence",
+          "title": "NewScience",
+          "description": "Live DOI/arXiv paper evaluation, 8-discipline AI discovery lineage, trial results and FDA dates.",
+          "version": "1.15.0",
           "transport": "streamable-http",
-          "publishedAt": "2026-12-29T13:03:47.287201Z"
+          "publishedAt": "2026-12-30T22:33:10.291086Z"
+        },
+        {
+          "name": "ac.newscience/scientific-discovery-evaluator",
+          "title": "AI scientific discovery evaluator & 8-discipline lineage",
+          "description": "Evaluate any DOI or arXiv paper live (NDI v2.4) and trace 8-discipline AI discovery lineage.",
+          "version": "1.0.0",
+          "transport": "streamable-http",
+          "publishedAt": "2026-12-30T22:31:30.473168Z"
         }
       ],
       "warnings": []
@@ -22,35 +30,19 @@
     "npm": {
       "items": [
         {
-          "name": "ai",
-          "version": "7.1.23",
-          "description": "The TypeScript AI library by Vercel. Type-safe text, streaming, structured outputs, tool calling, agents, embeddings, images, audio, and…",
-          "updated": "2026-12-29T23:47:33.046Z",
-          "weekly": 44503018,
-          "url": "https://www.npmjs.com/package/ai"
-        },
-        {
-          "name": "@assistant-ui/react",
-          "version": "0.16.1",
-          "description": "Open-source TypeScript/React library for building production-grade AI chat experiences",
-          "updated": "2026-12-29T14:43:59.015Z",
-          "weekly": 3909083,
-          "url": "https://www.npmjs.com/package/@assistant-ui/react"
-        },
-        {
-          "name": "mcp-remote",
-          "version": "0.21.1",
-          "description": "Remote proxy for Model Context Protocol, allowing local-only clients to connect to remote servers using oAuth",
-          "updated": "2026-12-29T21:46:19.008Z",
-          "weekly": 3121819,
-          "url": "https://www.npmjs.com/package/mcp-remote"
+          "name": "fallow",
+          "version": "4.2.0",
+          "description": "Keep TypeScript and JavaScript codebases clean without reading every line. Catches dead code, duplication, architecture rule violations…",
+          "updated": "2026-12-30T21:57:51.736Z",
+          "weekly": 3067652,
+          "url": "https://www.npmjs.com/package/fallow"
         },
         {
           "name": "eve",
-          "version": "1.31.0",
+          "version": "1.32.0",
           "description": "Filesystem-first framework for durable backend AI agents. Run `eve init <name> --non-interactive` first to create a new project (scaffolds…",
-          "updated": "2026-12-30T02:01:51.748Z",
-          "weekly": 1949820,
+          "updated": "2026-12-30T19:43:25.803Z",
+          "weekly": 1849374,
           "url": "https://www.npmjs.com/package/eve"
         },
         {
@@ -62,12 +54,20 @@
           "url": "https://www.npmjs.com/package/@posthog/mcp"
         },
         {
-          "name": "@softeria/ms-365-mcp-server",
-          "version": "0.209.1",
-          "description": "A Model Context Protocol (MCP) server for interacting with Microsoft 365 and Office services through the Graph API",
-          "updated": "2026-12-30T00:05:37.289Z",
-          "weekly": 105768,
-          "url": "https://www.npmjs.com/package/@softeria/ms-365-mcp-server"
+          "name": "claude-mem",
+          "version": "18.3.1",
+          "description": "Persistent memory for AI coding agents: the next session starts where the last one left off. Works with Claude Code, Codex, Cursor…",
+          "updated": "2026-12-30T23:15:27.681Z",
+          "weekly": 306642,
+          "url": "https://www.npmjs.com/package/claude-mem"
+        },
+        {
+          "name": "@blaxel/core",
+          "version": "0.3.52",
+          "description": "Blaxel Core SDK for TypeScript",
+          "updated": "2026-12-30T20:36:12.380Z",
+          "weekly": 253977,
+          "url": "https://www.npmjs.com/package/@blaxel/core"
         }
       ],
       "warnings": []
@@ -76,17 +76,26 @@
       "items": [
         {
           "repo": "modelcontextprotocol/registry",
-          "tag": "v1.8.60",
-          "name": "v1.8.60",
-          "url": "https://github.com/modelcontextprotocol/registry/releases/tag/v1.8.60",
-          "publishedAt": "2026-12-30T09:38:39Z",
+          "tag": "v1.8.63",
+          "name": "v1.8.63",
+          "url": "https://github.com/modelcontextprotocol/registry/releases/tag/v1.8.63",
+          "publishedAt": "2026-12-30T19:35:27Z",
           "prerelease": false
         }
       ],
       "warnings": []
     },
     "hn": {
-      "items": [],
+      "items": [
+        {
+          "title": "Show HN: I indexed 200k UI components so Claude stops building its own",
+          "url": "https://github.com/mishafyi/OpenDesign-MCP",
+          "points": 5,
+          "comments": 0,
+          "hnUrl": "https://news.ycombinator.com/item?id=51123786",
+          "createdAt": "2026-12-30T20:18:17Z"
+        }
+      ],
       "warnings": []
     },
     "osv": {
@@ -99,33 +108,25 @@
           "title": "Pip Gets a Toolbelt: A Storybook Guide to AI Agent Tools, MCP and Permissions",
           "url": "https://dev.to/amananandrai/pip-gets-a-toolbelt-a-storybook-guide-to-ai-agent-tools-mcp-and-permissions-16jl",
           "author": "amananandrai",
-          "reactions": 12,
-          "comments": 6,
+          "reactions": 15,
+          "comments": 11,
           "publishedAt": "2026-12-30T02:15:00Z"
         },
         {
-          "title": "How to Debug a React Native Booking App with Measure.sh",
-          "url": "https://dev.to/kathank_raithatha_57bc426/how-to-debug-a-react-native-booking-app-with-measuresh-26kg",
-          "author": "Kathank Raithatha",
-          "reactions": 6,
-          "comments": 0,
-          "publishedAt": "2026-12-29T19:18:54Z"
+          "title": "I Went Looking for MCP Servers. The Real Surface Was Somewhere Else.",
+          "url": "https://dev.to/debashish_ghosal/i-went-looking-for-mcp-servers-the-real-surface-was-somewhere-else-2e43",
+          "author": "Debashish Ghosal",
+          "reactions": 15,
+          "comments": 15,
+          "publishedAt": "2026-12-30T16:00:00Z"
         },
         {
-          "title": "I broke 8 MCP servers on purpose. Claude Code gave me the same error 8 times.",
-          "url": "https://dev.to/jackhole/i-broke-8-mcp-servers-on-purpose-claude-code-gave-me-the-same-error-8-times-115g",
-          "author": "jackhole",
-          "reactions": 5,
-          "comments": 5,
-          "publishedAt": "2026-12-29T12:51:31Z"
-        },
-        {
-          "title": "I measured MCP tool schema overhead: 78 tools = ~21,494 tokens every turn",
-          "url": "https://dev.to/indexslate/i-measured-mcp-tool-schema-overhead-78-tools-21494-tokens-every-turn-57db",
-          "author": "IndexSlate",
+          "title": "Six bugs we hit building an MCP server that returns images",
+          "url": "https://dev.to/nestymee/six-bugs-we-hit-building-an-mcp-server-that-returns-images-366f",
+          "author": "Nadia Zueva",
           "reactions": 2,
-          "comments": 2,
-          "publishedAt": "2026-12-30T07:25:49Z"
+          "comments": 3,
+          "publishedAt": "2026-12-30T06:23:07Z"
         }
       ],
       "warnings": []
