@@ -346,6 +346,13 @@
 - 回复：`435ib`（ai-era，2026-12-31T09:54:53Z，1145 字符）——诚实答「没有」：6,813 是 registry API 元数据（`/v0.1/servers` 最新条目，自声明），未做 live `initialize` 探测，feed 无 last-seen / health 字段；补两条与其分发观点相邻的元数据：616 包中 MCPB 89 + OCI 21（最接近预构建产物）、419 包不声明任何必填输入（下界）、265 个 server 同时列 remote 与 package（端点故障时可本地兜底）；不编造在线率，未承诺推算；附 1 条回站链接 Signals（`utm_source=devto&utm_medium=referral&utm_campaign=agent-stack-brief&utm_content=reply-5409505`）。
 - 执行与复核：`comment-reply.mjs` 先 dry-run 再 `--apply`；公开 API `GET /api/comments?a_id=5409505` 复核 `4355f` 下新增 `435ib`（children=1），链接 UTM 完整。属评论回复，不计当日增量配额。
 
+### 回复 5409505 新评论 — 更正与可见性复核（2026-12-31 18:00–18:07 CST）
+
+- 问题：首条回复 `435ib`（09:54:53Z，含 Signals 外链 + UTM）虽被 API 返回、也出现在页面 JSON-LD 中，但**未在公开页面渲染**（`/ai-era/comment/435ib` 对未登录 404；文章页 DOM 无该节点；登录态亦不显示）→ 用户反馈「没有回复」属实。随后 `435ib` 从 API 消失（被 dev.to 自动处理），帖子下只剩 joloh 原评论。
+- 处理：去掉外链后重发（正文 953 字符，仅纯文本提及 Signals 页，不带任何 URL）→ 回复 `435jj`（10:02:47Z）。复核：`/ai-era/comment/435jj` 200；公开文章页 DOM 出现 `comment-node-1884525`（`comment--deep-1`，父节点 `4355f`），正文完整。**当前对 joloh 的可见回复为 `435jj` 一条。**
+- 连带发现（重要）：audit 本站全部 dev.to 评论可见性——outreach #1 `42dkf`（5266576）与 outreach #2 `42klj`（5405118）的 permalink 均 404、文章页（含登录态）不渲染、`42klj` 的回复子树被清空，仅 API 仍返回；而 outreach #3 `432kl`（5412496，自链指向本站 dev.to 文章）与 5409505 下的 `42ldc`（普通数据链接、无 UTM）仍 permalink 200 且页面可见。推断：**dev.to 反垃圾更倾向压制陌生帖评论里的外站链接（尤其带 UTM 的自链）**；站内（dev.to）链接与普通外链暂未受影响。
+- 规则调整（引流）：① 评论回复不回填外链 UTM，必要时只给 dev.to 站内文章链接；② outreach 自链一律指向本站 dev.to 文章（utm_content=outreach-<id> 保留在站内链上），不再把读者直接带出站；③ 已隐藏的 outreach #1/#2 不再重发（同帖不二次评论，避免判定刷评），仅在台账/渠道复盘记录到达受损。
+
 ## 决策日志
 
 - 2026-12-28：用户拍板「做可自主运营的，金额不限，有付费即成功」→ 自动简报方案。
