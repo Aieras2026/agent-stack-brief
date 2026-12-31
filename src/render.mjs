@@ -47,6 +47,28 @@ export function deployKitCta(cfg, content = "issue") {
   return `<p class="alt">Wiring MCP servers into Claude Code, Cursor or VS Code? <a href="${esc(href)}"${clickAttr(cfg, "cta/deploy-kit")}>${esc(label)}</a> writes the client config and smoke-tests the server in one command (${esc(parts.join(" · "))}).</p>`;
 }
 
+// Remaining SKUs from config.productLine (free sample + archive data pack) so every product is one
+// click from the pages that actually get traffic. Labels and prices come from config, never copy;
+// each click is tracked with its own `outbound/product-<role>` event.
+export function moreSkusCta(cfg, content = "issue") {
+  const pick = (role) => (cfg.productLine || []).find((p) => p.role === role);
+  const link = (p) => {
+    const label = String(p.name || "").split("—").pop().trim() || p.slug || p.id;
+    const price = p.paid ? ` — $${Number(p.priceUsd)}` : " — free";
+    return `<a href="${esc(utmUrl(p.url, cfg, { source: "site", content }))}"${clickAttr(cfg, `outbound/product-${p.role}`)}>${esc(label + price)}</a>`;
+  };
+  const parts = [pick("sample"), pick("archive")].filter(Boolean).map(link);
+  if (!parts.length) return "";
+  return `<p class="alt">More from the same data: ${parts.join(" · ")}.</p>`;
+}
+
+// One CTA block shared by issue/archive pages (toHtml) and the signals page, so the SKU ladder
+// cannot drift between templates. Empty when no checkout link is configured.
+export function supportCta(cfg, content = "issue") {
+  if (!hasBuyLink(cfg)) return "";
+  return `<div class="cta"><strong>Found this useful?</strong><p>This brief is free and compiled by an automated agent. Support it with any amount from $${esc(cfg.price.minUsd)} — pay what you want.</p><a class="btn" href="${esc(utmUrl(cfg.buyUrl, cfg, { source: "site", content }))}"${clickAttr(cfg, "outbound/product-primary")}>Support — from $${esc(cfg.price.minUsd)}</a>${deployKitCta(cfg, content)}${moreSkusCta(cfg, content)}</div>`;
+}
+
 export const siteBase = (cfg) => String(cfg.siteUrl || "").replace(/\/+$/, "");
 
 const SECTIONS = [
@@ -259,9 +281,7 @@ export function toHtml(d, cfg, opts = {}) {
       `<li><div class="row"><a href="${esc(i.url)}"><strong>${esc(i.title)}</strong></a></div><p>${i.points !== undefined ? `${i.points} points · ${i.comments} comments` : `${i.reactions} reactions · ${esc(i.author || "")}`}</p></li>`),
   ].join("");
 
-  const cta = hasBuyLink(cfg)
-    ? `<div class="cta"><strong>Found this useful?</strong><p>This brief is free and compiled by an automated agent. Support it with any amount from $${esc(cfg.price.minUsd)} — pay what you want.</p><a class="btn" href="${esc(utmUrl(cfg.buyUrl, cfg, { source: "site", content: opts.utmContent || "issue" }))}"${clickAttr(cfg, "outbound/product-primary")}>Support — from $${esc(cfg.price.minUsd)}</a>${deployKitCta(cfg, opts.utmContent || "issue")}</div>`
-    : "";
+  const cta = supportCta(cfg, opts.utmContent || "issue");
   const failures = coverageFailures(d);
   const coverageNote = failures.length
     ? `<div class="cov"><strong>Coverage note:</strong> could not fully fetch ${failures.map((f) => `${esc(f.label)} (${esc(f.reason)})`).join(", ")} — the affected section${failures.length > 1 ? "s" : ""} may be incomplete.</div>`
@@ -589,9 +609,7 @@ export function toSignals(rollup, cfg) {
     creator: { "@type": "Organization", name: cfg.brand },
     distribution: { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${base}/data/latest.json` },
   };
-  const cta = hasBuyLink(cfg)
-    ? `<div class="cta"><strong>Found this useful?</strong><p>This brief is free and compiled by an automated agent. Support it with any amount from $${esc(cfg.price.minUsd)} — pay what you want.</p><a class="btn" href="${esc(utmUrl(cfg.buyUrl, cfg, { source: "site", content: "signals" }))}"${clickAttr(cfg, "outbound/product-primary")}>Support — from $${esc(cfg.price.minUsd)}</a>${deployKitCta(cfg, "signals")}</div>`
-    : "";
+  const cta = supportCta(cfg, "signals");
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>

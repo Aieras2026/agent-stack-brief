@@ -60,6 +60,22 @@ test("issue and signals CTAs also surface the Deploy Kit landing page with a tra
   assert.ok(!toHtml(digest, cfgNoBuy).includes("cta/deploy-kit"), "no CTA block at all when buyUrl is empty");
 });
 
+test("site CTA surfaces every SKU from config.productLine with a per-role click event", () => {
+  const html = toHtml(digest, cfgWithBuy);
+  for (const role of ["sample", "archive"]) {
+    const sku = cfg.productLine.find((p) => p.role === role);
+    assert.ok(sku, `config.productLine must define role=${role}`);
+    assert.ok(html.includes(`href="${esc(utmUrl(sku.url, cfgWithBuy, { source: "site", content: "issue" }))}"`), `${role} link missing or without site UTM`);
+    assert.ok(html.includes(`data-goatcounter-click="outbound/product-${role}"`), `${role} click event missing`);
+  }
+  const archive = cfg.productLine.find((p) => p.role === "archive");
+  assert.ok(html.includes(`>Archive &amp; Data Pack — $${archive.priceUsd}</a>`), "label and price must come from config.productLine");
+  const sig = toSignals(signalsRollup([digest]), cfgWithBuy);
+  assert.ok(sig.includes(`data-goatcounter-click="outbound/product-archive"`));
+  assert.ok(sig.includes(esc(utmUrl(archive.url, cfgWithBuy, { source: "site", content: "signals" }))));
+  assert.ok(!toHtml(digest, cfgNoBuy).includes("outbound/product-archive"), "no SKU links when checkout is not configured");
+});
+
 test("deploy kit page leads with the npm entry from config.deploy.npm, clone as fallback", () => {
   const page = toDeployKit(cfgWithBuy);
   const pkg = cfg.deploy.npm;
