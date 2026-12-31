@@ -1,9 +1,9 @@
 {
   "brand": "Agent Stack Brief",
-  "generatedAt": "2026-12-31T13:11:26.466Z",
+  "generatedAt": "2026-12-31T13:55:35.059Z",
   "window": {
-    "since": "2026-12-30T13:11:26.466Z",
-    "until": "2026-12-31T13:11:26.466Z"
+    "since": "2026-12-30T13:55:35.059Z",
+    "until": "2026-12-31T13:55:35.059Z"
   },
   "sections": {
     "mcp": {
@@ -132,8 +132,8 @@
           "title": "I Went Looking for MCP Servers. The Real Surface Was Somewhere Else.",
           "url": "https://dev.to/debashish_ghosal/i-went-looking-for-mcp-servers-the-real-surface-was-somewhere-else-2e43",
           "author": "Debashish Ghosal",
-          "reactions": 24,
-          "comments": 19,
+          "reactions": 29,
+          "comments": 20,
           "publishedAt": "2026-12-30T16:00:00Z"
         },
         {
@@ -143,14 +143,6 @@
           "reactions": 2,
           "comments": 6,
           "publishedAt": "2026-12-30T20:58:12Z"
-        },
-        {
-          "title": "I put a presence check in front of every MCP server I run",
-          "url": "https://dev.to/niclydon/i-put-a-presence-check-in-front-of-every-mcp-server-i-run-4km7",
-          "author": "Nic Lydon",
-          "reactions": 1,
-          "comments": 2,
-          "publishedAt": "2026-12-30T19:34:55Z"
         }
       ],
       "warnings": []
