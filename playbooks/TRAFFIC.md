@@ -6,7 +6,7 @@
 
 ## 1. 目标与约束
 
-- 唯一成功判据：本产品（`6b330eb67c1bf84834553233`）出现 ≥1 笔 `paid` 订单。
+- 唯一成功判据：任一 A 线付费 SKU（primary `6b330eb67c1bf84834553233`、archive `6b3317e07c1bf84834583f3a`、deploy `6b35a1620cf00ed072a15c34`）出现 ≥1 笔 `paid` 订单；免费 SKU（sample / deploy_free）不计收入。
 - 零预算：不买广告、流量、工具或账号；不刷量、不群发、不拉票。
 - 外发只走已授权渠道：GitHub、dev.to；HN / Reddit 由用户本人写、本人发。
 - 只运营 A 线；不读、不写、不统计 C 线及其它项目。**唯一例外（2026-12-30 用户指示）**：每次巡检用 `node scripts/benchmark.mjs` 只读对比 C 线在 dev.to 的公开文章指标（阅读/反应/评论/标签/外链/UTM/主页门面）以找出 A 线引流差距；不查、不计 C 线订单与收入，不改动 C 线任何内容。
@@ -111,7 +111,8 @@
 - [x] 评论 #2（2026-12-29T23:52Z，文章 5405118 / id_code `42klj`，带官方 Registry 实测数据）
 - [x] 评论 #3（2026-12-31T00:08Z / 08:08 CST，用户指示「今日重点是引流」当日配额：文章 5412496 / `@indexslate` MCP tool schema overhead，id_code `432kl`，用 12-29 Registry 全量统计为其 11 个 stdio server 采样定标；自链 5409505 带 `utm_content=outreach-5412496`；滚动周 3/3，下次 2027-01-04T23:46Z）
 - [x] 原创数据帖 5409505（2026-12-29T23:54Z / 12-30 07:54 CST）：官方 MCP Registry 全量统计（6,813 active / 91% remote / 32% 本地包需必填值），tags mcp/ai/devtools/opensource，DEV 原创、canonical 自指
-- [ ] 12 月月度聚合帖 1 篇（12-31 或 01-01），canonical 指 `/monthly/2026-12.html`
+- [ ] 12 月月度聚合帖 1 篇（因 12-31 已发 Deploy Kit 发布文用掉本周第 2 篇原创额度，顺延到 2027-01-04 周一起，canonical 指 `/monthly/2026-12.html`）
+- [x] 2026-12-31 Deploy Kit 产品线 + 免费引流项目：免费开源 `Airea2026/agent-stack-deploy`（MIT，6 免费配方，Release v0.1.0）+ 免费 Starter SKU +  Deploy Kit SKU；站点 `/deploy-kit.html`、5 SKU CTA、GoatCounter 产品点击事件；dev.to 发布文 5419241（canonical `/deploy-kit.html`，纳入 aLine）；存量 3 篇 CTA 刷新为 5 SKU
 - [ ] GitHub：awesome-list 已核查——awesome-newsletters 只收有邮件订阅的 newsletter、两大 MCP awesome 清单只收 server/client/framework，均不符「明确接受 changelog/newsletter 栏目」的原则 → 本周不提 PR，不硬凑
 - [ ] 2027-01-04 周复盘写入 `STATE.md`
 - [x] 2026-12-30 A/C 线 dev.to 对比机制上线（`scripts/benchmark.mjs` + `config.devtoCompare`），每次巡检执行；首轮差距见 §2.1
