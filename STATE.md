@@ -142,6 +142,7 @@
 
 | 时间（CST） | Gap 证据 | 动作 | 预期指标 | 复检日 / 结果 |
 |---|---|---|---|---|
+| 2026-12-31 22:46 | 用户交接「后面你知道怎么运营了吧？可以你自己接手了，可以按需修正 skill」 | 自主运营交接：SKILL.md 增加「运营交接」授权段 + 「自主运营队列 Q0–Q6」（每次唤醒最短路径：订单→NEEDS-REPLY 评论→复检预期→队列取 1 项；不满足门槛则记「无合格动作」）；本轮实测 0 单 / VERDICT READY / 无新评论 / 外发日限与周限未解 → 无外发，仅 skill 修订 | 下一轮起不再逐次请示；Q1 Glama（01-01 12:00 CST 后）、Q2 PulseMCP、Q3 awesome PR、Q4 dev.to 排障文 | 2027-01-01 起每轮复检 |
 | 2026-12-31 22:40 | 用户指示「现在可以想办法引流了；每次引流前像人工一样先核查漏洞；巡检拆成 8 阶段（漏洞→数据→应用→引流→变现→迭代→修 bug→评论反馈），任务多就做成 skill」；此前引流前无机械自查，且 mcp.so 提交已改为付费、kit 文档无归因链接 | ① 巡检 skill 增阶段一 `scripts/audit.mjs`（6 组检查：边界泄漏 / 失实承诺 / 死链 / 归因缺口 / 发现面 / 外发门槛），首跑 4 FAIL + 1 WARN：修正 paid zip 的 preflight.json 路径断言、npmjs 403 视为可达、`config.attribution.channels` 补 7 键（mcpso/mcpservers/glama/pulsemcp/smithery/awesome/kit）、kit README 加 3 条 `utm_source=kit` 链接 → kit v0.4.2 重建重传 Pocketsflow（CDN sha256 一致）→ 复跑 18 PASS / 0 WARN / 0 FAIL；② 用户授权本轮外发：现场核查 mcp.so/submit 现为付费（Standard $69 / Boost $99）→ 跳过不用；改投 **mcpservers.org** 免费收录（$0、2 周内审核）：category=development、registryName=`io.github.Airea2026/agent-stack-deploy`、URL 用落地页带 `utm_source=mcpservers&utm_content=dir-mcpservers`、未勾远程、提交成功（页面提示 Submission Successful）；③ SKILL.md 改为 8 阶段循环 + `references/loopholes.md` | mcpservers.org 14 天内出现条目（站内搜 agent-stack-deploy）；回站 `utm_source=mcpservers` ≥1；`outbound/product-*` 点击 ≥1/7 日 | 2027-01-01 复检审核状态；2027-01-14 前看是否上架；下一目录 Glama（先查是否已自动收录） |
 | 2026-12-31 22:30 | 用户批准「把 CLI 输出里的 kit 文案同步成 SOLUTIONS.md」；npm 0.3.0 的输出行仍写旧 offer（无 SOLUTIONS.md / preflight） | CLI 0.4.0：`KIT_OFFER` + help + README 同步为「SOLUTIONS.md + 3 one-click scripts (preflight, fix, up)」，断言锁死；npm 0.4.0 latest；Registry 0.4.0（52980418066 success）；kit v0.4.1 重建并重传 Pocketsflow（CDN sha256 一致）；deploy `b51d650` | `cli-list`/`cli-doctor`/`cli-up`/`cli-fix` 点值事件 ≥1/7 日；首单 1 笔 | 2027-01-01 复检 |
 | 2026-12-31 22:45 | 用户方向「免费只给基础功能；讲清我们能做什么 / 你缺什么 / 缺什么我们解决；收费 = 详细方案 + 多种一键脚本」；复盘：4 天 0 单，免费/付费价值差与「我缺什么」都说不清 | 见上节：kit v0.4.0（SOLUTIONS.md + preflight.mjs + 配方 hint）→ Pocketsflow $9 换包与文案（CDN 一致）→ `/deploy-kit.html` 与首屏条带重写为 What we can do / What are you missing；`npm test` 52 通过 | `cli-doctor`/`cli-list`/`cli-up`/`cli-fix` 点值事件 ≥1/7 日；`/deploy-kit.html` 的 `outbound/product-deploy*` 点击 ≥1/7 日；首单 1 笔 | 2027-01-01 复检 npm 下载、产品点击、目录收录 |
@@ -438,6 +439,12 @@
 - 可见的 11 条外站链接评论：3 条一级均为非自链资源（codewithoutdogma 2×YouTube、rupertgermann 1× destroyallsoftware 演讲）；8 条为回复（depth≥1），含自链（如 effessdev 在自己文章楼层回 `github.com/effessdev/...`、`effessdev.github.io/esp-idf`、`akhourisystems.com`，joined 2026-05-15；divya2009 depth24 自 GitHub 资料链）。
 - 我们自己的对照：`42dkf` / `42klj` = 陌生帖**一级评论** + 外站自链（body_html 实际无 `utm_*` 参数）→ 404；`42dfe` / `42ldc` = 本站 5409505 楼层回复里的外站链接（无 UTM）→ 200 可见；`432kl` = 一级但链接为 dev.to 站内 → 200；`435ib` = 回复带外链+UTM → 已删（API 404），无链接的 `435jj` → 200。
 - 结论细化：压制不能单独归因于「外站自链」或 UTM，而是**一级评论 + 外站链接（自链/推广）**最易触发，且新号（joined 数日内）更常见；陌生帖一级评论里的外站自链风险最高；回复楼层内的外站自链多数存活（但带 UTM 的 `435ib` 被删，仍不应使用）。运营规则沿用 18:07 的三条，不重发已隐藏评论。
+
+## 运营交接（2026-12-31 22:45 CST）
+
+- 用户原话：「后面你知道怎么运营了吧？可以你自己接手了，可以按需修正 skill。」→ 后续运营由 agent 自主执行：每轮按 `agent-stack-patrol` 8 阶段走完并自行决定 1 个动作或无动作，**不再逐次请示**；needs_user 阻塞每周最多提醒 1 次。
+- skill 修订（本轮）：`SKILL.md` 顶部加「运营交接」授权段；新增「自主运营队列 Q0–Q6」——Q0 每轮复检（npm 周下载 / cli-* 事件 / product 点击 / utm_source=mcpservers 回站 / mcpservers.org 上架）；Q1 Glama（2027-01-01 12:00 CST 后，先查是否自动收录，登录墙即 blocked 并同轮改投 Q2）；Q2 PulseMCP（一次表单交互，不抓页面）；Q3 punkpeye/awesome PR 或 Smithery；Q4 dev.to 排障/doctor 原创（≥24h 间隔、周额度内）；Q5 闸门；Q6 站内迭代/修 bug。
+- 本轮实测（22:43 CST）：订单 0 / $0；GoatCounter today 2 / last7d 14；产品点击事件 0；A 线评论无 NEEDS-REPLY；outreach allowed=false（周 3/3、日 1/1，下次 2027-01-04T23:46Z）；audit --skip-network：PASS 10 / WARN 0 / FAIL 0 → VERDICT READY；外发窗口虽开但日限未解 → 无外发。
 
 ## 决策日志
 
