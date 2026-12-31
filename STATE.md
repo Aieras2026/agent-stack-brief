@@ -353,6 +353,19 @@
 - 连带发现（重要）：audit 本站全部 dev.to 评论可见性——outreach #1 `42dkf`（5266576）与 outreach #2 `42klj`（5405118）的 permalink 均 404、文章页（含登录态）不渲染、`42klj` 的回复子树被清空，仅 API 仍返回；而 outreach #3 `432kl`（5412496，自链指向本站 dev.to 文章）与 5409505 下的 `42ldc`（普通数据链接、无 UTM）仍 permalink 200 且页面可见。推断：**dev.to 反垃圾更倾向压制陌生帖评论里的外站链接（尤其带 UTM 的自链）**；站内（dev.to）链接与普通外链暂未受影响。
 - 规则调整（引流）：① 评论回复不回填外链 UTM，必要时只给 dev.to 站内文章链接；② outreach 自链一律指向本站 dev.to 文章（utm_content=outreach-<id> 保留在站内链上），不再把读者直接带出站；③ 已隐藏的 outreach #1/#2 不再重发（同帖不二次评论，避免判定刷评），仅在台账/渠道复盘记录到达受损。
 
+### 被压制评抽样（2026-12-31 20:10–20:45 CST，只读）
+
+- 方法：取 dev.to top(7d) 6 篇非 A/C 线热门文（5380629 / 5390017 / 5356216 / 5386198 / 5385349 / 5378096，API 共 921 条评论），以 permalink `https://dev.to/<user>/comment/<id_code>` 判据（200=公开可见；404 且单条 API 仍 200=被压制；API 404=已删除，如 `435ib`）。页面 DOM 只内嵌部分评论，不能当判据（抽查 36 条 DOM 缺失评论，35 条 permalink 200）。
+- 对照结果（有外站链接 vs 无外站链接）：评论中真实外站链接 15 条（排除 dev.to / media2.dev.to 内嵌图），其中 4 条 permalink 404（27%）；无外站链接随机 110 条，permalink 全 200（0%）。
+- 被压制的 4 条（均为**一级评论 + 外站自链/推广**，无 UTM，账号资料/站内署名可证同域）：
+  - `42amm` anbalu（5380629）→ `anbalu.top`，正文自述 "Disclosure: I operate Anbalu"，账号资料站同域；joined 2026-12-27，次日评论。
+  - `42pkd` har8avetisyan（5390017）→ `shipykit.com/blog/...`（该站署名 Harut Avetisyan，自营产品博客），正文仅链接；joined 2026-12-09。
+  - `41cij` quantumtechcoder（5356216）→ `github.com/QuantumTechCoder/LocalWriteAgent-MCP`（GitHub 账号与用户名同名，自推 MCP 项目）；joined 2026-10-25。
+  - `42f7a` bun1（5385349）→ `hgdjxz.cn` 比特币推广链，资料站同链（spam）；joined 2026-12-29，当日评论。
+- 可见的 11 条外站链接评论：3 条一级均为非自链资源（codewithoutdogma 2×YouTube、rupertgermann 1× destroyallsoftware 演讲）；8 条为回复（depth≥1），含自链（如 effessdev 在自己文章楼层回 `github.com/effessdev/...`、`effessdev.github.io/esp-idf`、`akhourisystems.com`，joined 2026-05-15；divya2009 depth24 自 GitHub 资料链）。
+- 我们自己的对照：`42dkf` / `42klj` = 陌生帖**一级评论** + 外站自链（body_html 实际无 `utm_*` 参数）→ 404；`42dfe` / `42ldc` = 本站 5409505 楼层回复里的外站链接（无 UTM）→ 200 可见；`432kl` = 一级但链接为 dev.to 站内 → 200；`435ib` = 回复带外链+UTM → 已删（API 404），无链接的 `435jj` → 200。
+- 结论细化：压制不能单独归因于「外站自链」或 UTM，而是**一级评论 + 外站链接（自链/推广）**最易触发，且新号（joined 数日内）更常见；陌生帖一级评论里的外站自链风险最高；回复楼层内的外站自链多数存活（但带 UTM 的 `435ib` 被删，仍不应使用）。运营规则沿用 18:07 的三条，不重发已隐藏评论。
+
 ## 决策日志
 
 - 2026-12-28：用户拍板「做可自主运营的，金额不限，有付费即成功」→ 自动简报方案。
