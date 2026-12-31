@@ -38,7 +38,7 @@
 | GitHub / 目录分发 | GitHub 仓库 + Release | GitHub + npm 包 + 官方 MCP Registry 条目 + mcprush 目录（4 层） | **差距 3：A 线分发面单一，只有 dev.to + GitHub + 站内** |
 | 账号主页门面 | 主页 bio 写的是 C 线「Offline format preflight…」 | 同（bio 属账号级、覆盖 C 线） | **差距 4：A 线读者点进主页看不到 Agent Stack Brief**——账号级改动涉及 C 线，需用户拍板，未擅动 |
 
-结论：A 线在 dev.to 的**内容命中率与互动已明显优于 C 线**（不照搬 C 线更长更细的写法），真正要补的引流不足是：① 回站/产品链全部补 UTM（按文章分 campaign）；② 每篇固定「数据/免费样品钩子 + 支持/归档」双链与统一 CTA；③ 在已授权渠道内增加分发面（GitHub topics/README/Release 已有，继续找接受 changelog 的清单）；④ 账号主页门面缺失需用户决定；⑤ 把 5409505 这类一次性数据帖沉淀为 evergreen 故障向长尾帖（借 C 线的搜索意图选题，但不写 19 分钟长文）。
+结论：A 线在 dev.to 的**内容命中率与互动已明显优于 C 线**（不照搬 C 线更长更细的写法），真正要补的引流不足是：① 回站/产品链全部补 UTM（按文章分 campaign）；② 每篇固定「数据/免费样品钩子 + 支持/归档」双链与统一 CTA；③ 在已授权渠道内增加分发面（GitHub topics/README/Release 已有，继续找接受 changelog 的清单）；④ 账号主页门面缺失需用户决定；⑤ 把 5409505 这类一次性数据帖沉淀为 evergreen 故障向长尾帖（借 C 线的搜索意图选题，但不写 19 分钟长文）。
 
 **中性 UTM schema（2026-12-30 18:40 CST 落地，用户批准「UTM 归因一并中性化，做好多方引流」）**：`config.attribution = { medium: referral, campaign: agent-stack-brief, channels: { devto, github, site, store } }`，唯一实现 `src/attribution.mjs`。`utm_source` 只标渠道（devto / github / site）、`utm_campaign` 用项目中性标识（同值用于所有渠道，不含渠道/线路名）、`utm_content` 标位置（`article-<id>` / `archive-<date>` / `signals` / `readme` / 后续 `outreach-<id>`）。存量 A 线 3 篇已改写并追加固定双链 CTA（免费样品 + 支持/归档，全部由 `productLine` 生成）；新发文章自动带；站内与 README、店铺订单侧同步归因。
 
@@ -108,7 +108,8 @@
 - [x] 常青数据页 `signals.html`（跨期汇总，Dataset JSON-LD，sitemap + IndexNow + 归档包）
 - [x] GitHub Release v0.1.0（kit zip 资产）
 - [ ] 收到 P0 token 后当天完成验证部署
-- [x] 评论 #2（2026-12-29T23:52Z，文章 5405118 / id_code `42klj`，带官方 Registry 实测数据）→ #3 允许时间 2026-12-30T23:52Z（12-31 07:52 CST）
+- [x] 评论 #2（2026-12-29T23:52Z，文章 5405118 / id_code `42klj`，带官方 Registry 实测数据）
+- [x] 评论 #3（2026-12-31T00:08Z / 08:08 CST，用户指示「今日重点是引流」当日配额：文章 5412496 / `@indexslate` MCP tool schema overhead，id_code `432kl`，用 12-29 Registry 全量统计为其 11 个 stdio server 采样定标；自链 5409505 带 `utm_content=outreach-5412496`；滚动周 3/3，下次 2027-01-04T23:46Z）
 - [x] 原创数据帖 5409505（2026-12-29T23:54Z / 12-30 07:54 CST）：官方 MCP Registry 全量统计（6,813 active / 91% remote / 32% 本地包需必填值），tags mcp/ai/devtools/opensource，DEV 原创、canonical 自指
 - [ ] 12 月月度聚合帖 1 篇（12-31 或 01-01），canonical 指 `/monthly/2026-12.html`
 - [ ] GitHub：awesome-list 已核查——awesome-newsletters 只收有邮件订阅的 newsletter、两大 MCP awesome 清单只收 server/client/framework，均不符「明确接受 changelog/newsletter 栏目」的原则 → 本周不提 PR，不硬凑

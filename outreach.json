@@ -23,6 +23,18 @@
       "selfLinks": 1,
       "sha256": "7947ca520e4d5dc6",
       "excerpt": "Solid table — the `--debug-file` tip is the part I didn't know, and \"Server stderr\" is where the real error was all along. One more count for your ninth case, s"
+    },
+    {
+      "articleId": 5412496,
+      "articleUrl": "https://dev.to/indexslate/i-measured-mcp-tool-schema-overhead-78-tools-21494-tokens-every-turn-57db",
+      "articleTitle": "I measured MCP tool schema overhead: 78 tools = ~21,494 tokens every turn",
+      "author": "indexslate",
+      "commentId": "432kl",
+      "postedAt": "2026-12-31T00:08:20.587Z",
+      "chars": 1154,
+      "selfLinks": 0,
+      "sha256": "cf261cb15b8f5edd",
+      "excerpt": "Measured numbers beat guessed ones — 85,970 chars for 6 servers is a good reminder that tool schemas are a per-turn tax, not a one-off. One independent count to"
     }
   ]
 }
