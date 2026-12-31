@@ -102,11 +102,27 @@
 
 **巡检工具（2026-12-31 21:30 CST 自建）**：用户 skill `agent-stack-patrol`（`E:/WebCode/.workbuddy/skills/agent-stack-patrol/`）—— 每次巡检先加载 skill、跑 `node <skill>/scripts/radar.mjs`（一条命令出订单/访问/产品点击事件/评论/benchmark/账号/Actions/npm/Registry/outreach/site + 闸门倒数）；规则与手册在 `references/runbook.md`、`references/channels-next.md`（下游目录已核实入口：mcp.so → mcpservers.org → Glama → PulseMCP → Smithery → punkpeye PR）。skill 目录在仓库外、不入库，单份存放。
 
+## 边界重构：免费诊断 / 收费方案（2026-12-31 21:40–22:10 CST，用户方向：免费给问题、收费给一键脚本；版权归原作者，脚本版权归我们）
+
+**用户方向**：免费 = 找出问题；收费 = 解决问题的方案（一键脚本，同时拉取所有项目、一键部署、省时省力）；上游代码版权归原作者，脚本版权归 Airea2026。
+
+**已落地并线上验证**
+1. 免费诊断 `doctor`（npm 0.3.0，MIT）：只读扫描 4 种客户端配置——JSON 无效 / 根键写错（`mcpServers`↔`servers`）/ 条目缺 command·args / 配方必填 env 缺失 / 未钉版本 / 重复条目；`--live` 并发真实握手（tool 数、schema 字符、≈tokens/轮、启动耗时）；`--json` 给工具读；`fixable` 标注；**无问题时不打印任何推销**（测试锁死）；只在存在可自动修问题时给 Deploy Kit 一行（`utm_content=cli-doctor`），已装 kit（`AGENT_STACK_KIT`）则直接给 fix 命令。`src/doctor.mjs`，新增 6 个 doctor 测试；deploy 仓 `09812ad`，npm latest=0.3.0，`npx agent-stack-deploy@0.3.0 doctor` 实测可用。
+2. 免费/付费边界收紧：npm 包与公开仓库只保留 6 个 starter 配方（pro 配方从 repo 删除，测试断言「公开包不得含 pro 配方」）；pro 配方只随付费 kit 出货（`AGENT_STACK_KIT=<kit>/recipes` 加载）。
+3. 付费 kit 重建（`kit-src/`，脚本为专有物）：`kit/scripts/up.mjs`（并发 `npm cache add` 预取所有包 → 一次写入全部所选 server（先备份）→ 并发真实握手；缺输入不猜、跳过并列 preflight 提示；`--client/--all/--tier/--only/--set/--no-verify/--yes`）；`kit/scripts/fix.mjs`（修 W_SHAPE / W_DUPLICATE / W_UNPINNED，改写前 `.bak-<ts>` 备份，再跑 doctor 报剩余项；`--dry-run`）；`kit/KIT-LICENSE.txt`（脚本专有，§仅限购买者自用）、`kit/CREDITS-KIT.md`（6 个上游作者/仓库/许可）、`kit/README.md`、`preflight.json`。实测：zip 解包后 `up.mjs --only=sequential-thinking,everything` 并发握手 OK；`--only=github,memory` 跳过 github 并提示缺 token；`fix.mjs` 修好坏 vscode 配置后 doctor 归零。
+4. 付费交付更新（Pocketsflow API 可写，关键发现）：`POST https://api.pocketsflow.com/products/update/{id}`（multipart，`file=@zip` + subtitle/description/checkoutText/thankYouText）成功；$9 产品 `6b35a1620cf00ed072a15c34` 已换新 zip（`https://cdn.pocketsflow.com/1798725353016_c123be37_d50484c6b1a7c279.zip`，40,044 B，与本地 kit zip 逐字节一致）与新文案；旧 zip（0.1.0 CLI）已被替换。改前快照 `.workbuddy/tmp/pf-prod-before.json`。
+5. 站点：`/deploy-kit.html` 重写为「免费诊断 → $9 一键修复/部署」两段式（含 doctor 命令、检查项清单、up/fix 说明、免费 vs 付费、专有脚本与上游归属）；首页/归档首屏条带改为「Broken MCP config? … free doctor … $9 kit」；`attribution.mjs` 的 Deploy Kit 行同步；`npm test` 51 通过；brief 仓 `abb1221`，CI digest 52976995603 success，线上 `/deploy-kit.html`、`/`、`/archive/2026-12-31.html` 200 且含新文案。
+6. 官方 MCP Registry：`server.json` 升 0.3.0（description 压到 ≤100 字符，第一次 422 已修），dispatch 52977333348 success，Registry 现有 0.2.0 与 0.3.0 两条。
+
+**日常操作**：改 kit → 改 `kit-src/` → `node .workbuddy/kit-src/build-kit.mjs`（产出 `kit-src/dist/` 与 brief 仓 `dist/agent-stack-deploy-kit.zip`）→ 用上面的 Pocketsflow update 接口上传 zip 与文案（记得先改 `--set`/文案变量，`.workbuddy/tmp/pf-texts.cjs` 是本次文案草稿）。kit-src 不入库（专有脚本 + pro 配方）；新会话如缺该目录需从旧 zip 与 repo 历史恢复。
+
+**未做 / 边界说明**：kit 授权是荣誉制（无 license key 校验；Pocketsflow 的 licenseKeys 可开但校验 API 未接入）；git 历史与已发布的 0.2.0 里仍有旧 pro 配方内容，收回不了；`fixable` 只覆盖机械问题（缺 token、JSON 损坏需人工）。
+
 ## 动作台账（2026-12-31 起，每次巡检一行）
 
 | 时间（CST） | Gap 证据 | 动作 | 预期指标 | 复检日 / 结果 |
 |---|---|---|---|---|
-| 2026-12-31 21:30 | 4 天 0 单根因是分发：7 日回站 14、4 篇 72 阅读、npm 0 下载、GitHub 2/1 star；站内 CTA 微调 3 次 0 点击；付费点只在"刚被帮到"时成立 | 战略重置（见上节）：CLI 即 MCP server + 点值入口 + 官方 MCP Registry 收录——`agent-stack-deploy@0.2.0`（`mcp` 子命令、`links.mjs`、22 测试、npm latest 实测 npx handshake、deploy `e9c285c`）；`server.json` + OIDC 工作流 `c71174c`，run 52972339964 success，Registry 可查 | npm 下载起量；14 日内 ≥1 个目录回站；30 日内首单 | 2027-01-01 复检 npm 下载 / Registry / 点击；2027-01-11 闸门看 dev.to 阅读 |
+| 2026-12-31 22:05 | 用户方向「免费给问题、收费给方案」；旧边界塌陷（npm 0.2.0 含全部 12 配方，付费包 = 同一份 zip；Glama/mcp.so 仍未收录） | 边界重构：npm 0.3.0 只留 6 starter + 免费 `doctor`；付费 $9 = `up.mjs`（并发预取+一键写配置+备份+并发握手）/`fix.mjs`（自动修复机械问题+备份）+ 6 集成配方 + preflight（专有，见上节）；Pocketsflow $9 产品换新 zip 与文案；/deploy-kit.html 与首屏条带改两段式；Registry 0.3.0；deploy `09812ad`+`b9b34d7`，brief `abb1221` | `cli-doctor`/`cli-list`/`cli-up`/`cli-fix` 事件 ≥1/7 日；npm 下载 >0；首单 1 笔 | 2027-01-01 复检 npm 下载、doctor 事件、目录收录；2027-01-11 闸门看 dev.to 阅读 |
 | 2026-12-31 08:55 | 24h 产品点击无埋点、渠道仅 dev.to + GitHub；`npm whoami` = ENEEDAUTH；多平台无凭据 | 建立 `channels.json` 渠道矩阵 + 改「每巡 1 动作」规则 + 自动化提示词同步 + `attribution.channels` 预置新渠道 | 下一巡检起每次有动作记录；用户配合项一次说清 | 2027-01-04 周复盘：看渠道推进数与回站 |
 | 2026-12-31 09:05 | 新仓库 `agent-stack-deploy` README 只有命令说明，缺实测背书与回 dev.to 入口（A 线第四篇 5419241 0 阅读） | 低风险站内/仓库优化（00:00–11:59 窗口允许）：README 增加 6 配方实测表（71 tools / 94,748 chars / 38.8s）与发布文链接（`utm_source=github&utm_content=deploy-kit-readme`）；deploy 仓库 18 测试通过并推送 `bd5d226` | 下一巡检看 5419241 阅读与 GitHub→dev.to/产品点击；`github` 渠道回站 | 2027-01-01 巡检复检（09:22 时点：5419241 1 阅读，README 改动约 20 分钟，待观察） |
 | 2026-12-31 09:25 | GoatCounter 7 日 13 次回站（首页 6 / archive/2026-12-29 6 / signals 1），产品点击事件 0 条；issue/归档页 CTA 仅推 $1 Support，新上的 Deploy Kit（免费 starter + $9 离线包）只在导航栏可见 | 低风险站内优化（00:00–11:59）：`src/render.mjs` 新增 `deployKitCta`，在 issue/归档/signals 页主 CTA 下方加 Deploy Kit 入口（名称/价格/配方数取自 `config.productLine` + `config.deploy`，链接带 `utm_source=site&utm_content=issue|signals`，点击事件 `cta/deploy-kit`）；补测试，`npm test` 48 通过，本地 `--fixture` 重建 out/ 并推送（commit 56eb5df；CI digest run 52878592861 success，线上 `/`、`/archive/2026-12-31.html`、`/signals.html` 均 200 且含 `cta/deploy-kit`） | 下一巡检看 `cta/deploy-kit` 点击与 `/deploy-kit.html` 的 `outbound/product-deploy*` 点击；/deploy-kit.html 回站 | 2027-01-01 巡检复检 |

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T13:35:00Z",
+  "updatedAt": "2026-12-31T14:10:00Z",
   "owner": "Agent Stack Brief (A 线)",
   "policy": {
     "zeroBudget": true,
@@ -21,7 +21,7 @@
       "owner": "ai",
       "reach": "compounding",
       "cost": "free",
-      "next": "每日 digest CI 自动部署并提交 IndexNow；保持 /、/deploy-kit.html、/signals.html、rss.xml、sitemap.xml 200；观察 GoatCounter 来源与落地页。"
+      "next": "每日 digest CI 自动部署并提交 IndexNow；/deploy-kit.html 已改为「免费 doctor → $9 up/fix 脚本 + 6 集成配方」；保持 /、/deploy-kit.html、/archive/、rss.xml 200；跟踪 outbound/product-deploy* 与 cta/deploy-kit-top。"
     },
     {
       "id": "devto",
@@ -44,8 +44,9 @@
       "owner": "ai",
       "reach": "medium",
       "cost": "free",
-      "next": "README 已加 MCP server 用法与 0.2.0；topics/描述补齐；候选清单 PR 与目录提交按每日 ≤1 外发配额推进；低价值清单（0 star、久未更新）不做。",
-      "lastActionAt": "2026-12-31T01:05:00Z"
+      "next": "README/仓库内链带 github UTM；候选清单 PR（先筛活跃、相关的）与目录提交按每日 ≤1 外发配额推进；低价值清单不做。",
+      "lastActionAt": "2026-12-31T14:10:00Z",
+      "after": "agent-stack-deploy 0.3.0 推送（doctor + 公开仓库移除 pro 配方，测试 28 通过）；README 重写免费诊断/付费一键脚本边界；官方 MCP Registry 0.3.0 发布（workflow 52977333348 success）。"
     },
     {
       "id": "npm",
@@ -57,9 +58,9 @@
       "reach": "high",
       "cost": "free",
       "needsUser": "已解决（2026-12-31 用户提供 granular publish token，存本机 .workbuddy/npm_token.txt，不入库，7 天过期；账号 aires2026）。",
-      "lastActionAt": "2026-12-31T13:30:00Z",
-      "after": "已发布 0.2.0（latest）：`agent-stack-deploy mcp` 可作 stdio MCP server 运行（list_servers / get_server / verify_server / plan_add_server），成功 add/verify 后输出 $1/$9 点值链接（source=npm, content=cli-add|cli-verify）；官方 MCP Registry 已收录 io.github.Airea2026/agent-stack-deploy@0.2.0。",
-      "next": "观察 npm 下载与 utm_source=npm 回站；01-01 起每天最多 1 个下游目录提交（Glama / mcp.so / Smithery / PulseMCP / mcpservers.org / awesome 清单 PR；先读规则；需人工 OAuth 的跳过，不催用户）。"
+      "lastActionAt": "2026-12-31T14:10:00Z",
+      "after": "已发布 0.3.0：npm 包只含 6 个 starter 配方 + 免费 doctor（只读诊断 4 种客户端配置，--live 真实握手，--json；无问题不推销）；pro 配方与 up/fix 脚本只在 $9 Deploy Kit（AGENT_STACK_KIT 加载）；MCP Registry 0.3.0 已收录。",
+      "next": "观察 npm 下载与 cli-doctor / cli-list / cli-up / cli-fix 事件、utm_source=npm 回站；01-01 起每天最多 1 个下游目录提交（mcp.so → mcpservers.org → Glama → PulseMCP → Smithery；已核实 21:40 均未自动收录）；kit 改动用 kit-src/build-kit.mjs + Pocketsflow update 接口。"
     },
     {
       "id": "bluesky",
