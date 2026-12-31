@@ -1,9 +1,9 @@
 {
   "brand": "Agent Stack Brief",
-  "generatedAt": "2026-12-31T01:26:43.305Z",
+  "generatedAt": "2026-12-31T04:35:24.424Z",
   "window": {
-    "since": "2026-12-30T01:26:43.305Z",
-    "until": "2026-12-31T01:26:43.305Z"
+    "since": "2026-12-30T04:35:24.424Z",
+    "until": "2026-12-31T04:35:24.424Z"
   },
   "sections": {
     "mcp": {
@@ -54,6 +54,14 @@
           "url": "https://www.npmjs.com/package/@posthog/mcp"
         },
         {
+          "name": "@oh-my-pi/pi-mnemopi",
+          "version": "19.9.1",
+          "description": "Local SQLite memory engine for omp agents",
+          "updated": "2026-12-30T21:54:52.348Z",
+          "weekly": 422781,
+          "url": "https://www.npmjs.com/package/@oh-my-pi/pi-mnemopi"
+        },
+        {
           "name": "claude-mem",
           "version": "18.4.0",
           "description": "Persistent memory for AI coding agents: the next session starts where the last one left off. Works with Claude Code, Codex, Cursor…",
@@ -68,14 +76,6 @@
           "updated": "2026-12-30T20:36:12.380Z",
           "weekly": 253977,
           "url": "https://www.npmjs.com/package/@blaxel/core"
-        },
-        {
-          "name": "@cargo-ai/cli",
-          "version": "1.0.170",
-          "description": "Cargo, the go-to-market platform, from your terminal or coding agent: find and verify work emails, enrich companies and contacts, score…",
-          "updated": "2026-12-31T01:16:56.447Z",
-          "weekly": 202352,
-          "url": "https://www.npmjs.com/package/@cargo-ai/cli"
         }
       ],
       "warnings": []
@@ -98,8 +98,8 @@
         {
           "title": "Show HN: I indexed 200k UI components so Claude stops building its own",
           "url": "https://github.com/mishafyi/OpenDesign-MCP",
-          "points": 7,
-          "comments": 0,
+          "points": 17,
+          "comments": 2,
           "hnUrl": "https://news.ycombinator.com/item?id=51123786",
           "createdAt": "2026-12-30T20:18:17Z"
         }
@@ -113,19 +113,11 @@
     "devto": {
       "items": [
         {
-          "title": "Pip Gets a Toolbelt: A Storybook Guide to AI Agent Tools, MCP and Permissions",
-          "url": "https://dev.to/amananandrai/pip-gets-a-toolbelt-a-storybook-guide-to-ai-agent-tools-mcp-and-permissions-16jl",
-          "author": "amananandrai",
-          "reactions": 15,
-          "comments": 11,
-          "publishedAt": "2026-12-30T02:15:00Z"
-        },
-        {
           "title": "I Went Looking for MCP Servers. The Real Surface Was Somewhere Else.",
           "url": "https://dev.to/debashish_ghosal/i-went-looking-for-mcp-servers-the-real-surface-was-somewhere-else-2e43",
           "author": "Debashish Ghosal",
-          "reactions": 15,
-          "comments": 15,
+          "reactions": 22,
+          "comments": 17,
           "publishedAt": "2026-12-30T16:00:00Z"
         },
         {
@@ -135,6 +127,22 @@
           "reactions": 2,
           "comments": 3,
           "publishedAt": "2026-12-30T06:23:07Z"
+        },
+        {
+          "title": "10 heuristics for AX: reviewing a product whose user is an agent",
+          "url": "https://dev.to/diegoprieri/10-heuristics-for-ax-reviewing-a-product-whose-user-is-an-agent-4ldj",
+          "author": "Diego Prieri",
+          "reactions": 2,
+          "comments": 4,
+          "publishedAt": "2026-12-30T20:58:12Z"
+        },
+        {
+          "title": "Tool Calling Was Just the Warm-Up: MCP in 2027 (Part 3)",
+          "url": "https://dev.to/infoxicator/tool-calling-was-just-the-warm-up-mcp-in-2027-part-3-2kb0",
+          "author": "Ruben Casas",
+          "reactions": 1,
+          "comments": 1,
+          "publishedAt": "2026-12-30T18:11:14Z"
         }
       ],
       "warnings": []
