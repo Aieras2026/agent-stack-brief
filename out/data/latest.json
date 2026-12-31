@@ -1,9 +1,9 @@
 {
   "brand": "Agent Stack Brief",
-  "generatedAt": "2026-12-31T07:07:19.673Z",
+  "generatedAt": "2026-12-31T13:11:26.466Z",
   "window": {
-    "since": "2026-12-30T07:07:19.673Z",
-    "until": "2026-12-31T07:07:19.673Z"
+    "since": "2026-12-30T13:11:26.466Z",
+    "until": "2026-12-31T13:11:26.466Z"
   },
   "sections": {
     "mcp": {
@@ -42,7 +42,7 @@
           "version": "4.2.0",
           "description": "Keep TypeScript and JavaScript codebases clean without reading every line. Catches dead code, duplication, architecture rule violations…",
           "updated": "2026-12-30T21:57:51.736Z",
-          "weekly": 3067652,
+          "weekly": 2955872,
           "url": "https://www.npmjs.com/package/fallow"
         },
         {
@@ -54,12 +54,12 @@
           "url": "https://www.npmjs.com/package/eve"
         },
         {
-          "name": "@posthog/mcp",
-          "version": "1.17.1",
-          "description": "PostHog SDK for Model Context Protocol (MCP) servers — tracks tool usage, intent, and identity",
-          "updated": "2026-12-30T07:26:01.198Z",
-          "weekly": 1146882,
-          "url": "https://www.npmjs.com/package/@posthog/mcp"
+          "name": "@upstash/context7-mcp",
+          "version": "4.9.22",
+          "description": "MCP server for Context7",
+          "updated": "2026-12-31T11:59:32.632Z",
+          "weekly": 984753,
+          "url": "https://www.npmjs.com/package/@upstash/context7-mcp"
         },
         {
           "name": "@oh-my-pi/pi-mnemopi",
@@ -82,7 +82,7 @@
           "version": "0.3.52",
           "description": "Blaxel Core SDK for TypeScript",
           "updated": "2026-12-30T20:36:12.380Z",
-          "weekly": 253977,
+          "weekly": 245602,
           "url": "https://www.npmjs.com/package/@blaxel/core"
         }
       ],
@@ -106,10 +106,18 @@
         {
           "title": "Show HN: I indexed 200k UI components so Claude stops building its own",
           "url": "https://github.com/mishafyi/OpenDesign-MCP",
-          "points": 18,
+          "points": 20,
           "comments": 2,
           "hnUrl": "https://news.ycombinator.com/item?id=51123786",
           "createdAt": "2026-12-30T20:18:17Z"
+        },
+        {
+          "title": "\"Go back to Win32\": An ex-Microsoft exec says C# \"killed\" Windows app dev",
+          "url": "https://www.windowslatest.com/2026/12/30/go-back-to-win32-an-ex-microsoft-exec-says-c-really-killed-windows-app-development-and-in-the-age-of-ai-coding-agents-the-old-api-can-do-it-all/",
+          "points": 5,
+          "comments": 2,
+          "hnUrl": "https://news.ycombinator.com/item?id=51130027",
+          "createdAt": "2026-12-31T08:25:14Z"
         }
       ],
       "warnings": []
@@ -124,8 +132,8 @@
           "title": "I Went Looking for MCP Servers. The Real Surface Was Somewhere Else.",
           "url": "https://dev.to/debashish_ghosal/i-went-looking-for-mcp-servers-the-real-surface-was-somewhere-else-2e43",
           "author": "Debashish Ghosal",
-          "reactions": 22,
-          "comments": 17,
+          "reactions": 24,
+          "comments": 19,
           "publishedAt": "2026-12-30T16:00:00Z"
         },
         {
@@ -133,16 +141,16 @@
           "url": "https://dev.to/diegoprieri/10-heuristics-for-ax-reviewing-a-product-whose-user-is-an-agent-4ldj",
           "author": "Diego Prieri",
           "reactions": 2,
-          "comments": 5,
+          "comments": 6,
           "publishedAt": "2026-12-30T20:58:12Z"
         },
         {
-          "title": "Tool Calling Was Just the Warm-Up: MCP in 2027 (Part 3)",
-          "url": "https://dev.to/infoxicator/tool-calling-was-just-the-warm-up-mcp-in-2027-part-3-2kb0",
-          "author": "Ruben Casas",
+          "title": "I put a presence check in front of every MCP server I run",
+          "url": "https://dev.to/niclydon/i-put-a-presence-check-in-front-of-every-mcp-server-i-run-4km7",
+          "author": "Nic Lydon",
           "reactions": 1,
-          "comments": 1,
-          "publishedAt": "2026-12-30T18:11:14Z"
+          "comments": 2,
+          "publishedAt": "2026-12-30T19:34:55Z"
         }
       ],
       "warnings": []
