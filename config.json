@@ -65,8 +65,67 @@
     "repo": "https://github.com/Airea2026/agent-stack-deploy",
     "repoLabel": "Airea2026/agent-stack-deploy",
     "npm": "agent-stack-deploy",
-    "freeRecipes": 6,
-    "proRecipes": 6
+    "freeRecipeIds": [
+      "filesystem",
+      "memory",
+      "sequential-thinking",
+      "everything",
+      "playwright",
+      "context7"
+    ],
+    "proRecipeIds": [
+      "postgres",
+      "slack",
+      "brave-search",
+      "firecrawl",
+      "mcp-remote"
+    ],
+    "measuredAt": "2027-01-02",
+    "measured": [
+      {
+        "id": "filesystem",
+        "tools": 18,
+        "chars": 23606,
+        "tokens": 5902,
+        "time": "5.0s"
+      },
+      {
+        "id": "memory",
+        "tools": 9,
+        "chars": 15730,
+        "tokens": 3933,
+        "time": "3.6s"
+      },
+      {
+        "id": "sequential-thinking",
+        "tools": 1,
+        "chars": 2801,
+        "tokens": 700,
+        "time": "2.2s"
+      },
+      {
+        "id": "everything",
+        "tools": 16,
+        "chars": 25711,
+        "tokens": 6428,
+        "time": "2.2s"
+      },
+      {
+        "id": "playwright",
+        "tools": 25,
+        "chars": 21857,
+        "tokens": 5464,
+        "time": "2.1s"
+      },
+      {
+        "id": "context7",
+        "tools": 2,
+        "chars": 6124,
+        "tokens": 1531,
+        "time": "7.7s"
+      }
+    ],
+    "kitVersion": "0.5.0"
   },
   "price": {
     "model": "pwyw",

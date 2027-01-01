@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "date": "2027-01-02",
+      "title": "Product fixes: audit what we ship, then fix what it finds",
+      "summary": "We audited the five deliverables against the public repository, the site and npm. Six things did not match what the listings promised; all six are fixed and a machine check now blocks the same drift before anything is uploaded.",
+      "items": [
+        "The $1 Support & Kit bundle was a four-day-old snapshot: two issues instead of five and twenty repository files missing, while the listing promised the same code as the public repository. It is now rebuilt from the current tree on every release and compared byte-for-byte before upload.",
+        "The free Deploy Starter download still shipped CLI v0.1.0 while npm already served 0.4.0 (no MCP server mode in the download). Both now ship the same build, v0.5.0.",
+        "Paid integration recipes no longer point at archived npm packages: postgres now uses DBHub, slack uses slack-mcp-server, brave-search uses Brave's official server. GitHub's official MCP server is remote, so it is documented as an mcp-remote recipe instead of being offered as a deprecated local package.",
+        "The free CLI now says where a recipe lives: add postgres explains it belongs to the Deploy Kit, add github explains the remote server route, and list names the Deploy Kit recipes instead of ending in an unknown-recipe dead end.",
+        "Issue pages no longer label the $9 Deploy Kit with the free-plus-paid recipe sum; the paid kit is described by what it actually adds.",
+        "New in the repository: npm run check:product (local) and its --live mode. 69 checks cover the five zip files, the site copy, every attached store file, the store copy and the npm deprecation status of every shipped recipe. The same check runs on every patrol."
+      ]
+    }
+  ]
+}

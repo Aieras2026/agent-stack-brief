@@ -1,0 +1,298 @@
+import { createHash } from "node:crypto";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { readZip } from "./zip.mjs";
+import { kitFiles } from "../src/kitfiles.mjs";
+import { issueDate } from "../src/render.mjs";
+
+// Product truth checker — "multi-angle product review" as a command.
+//
+//   node scripts/check-product.mjs            local checks (artifacts, copy, cross-artifact invariants)
+//   node scripts/check-product.mjs --live     also checks Pocketsflow (attached files, prices, copy) and npm
+//   node scripts/check-product.mjs --json     machine-readable report
+//
+// Local checks need only the working tree (dist/ zips must be rebuilt first: npm run pack:all).
+// Live checks need PF_API_KEY (or .workbuddy/pf_key.txt) and network. Exit code 1 on any FAIL.
+// Every check id is stable so STATE / CI logs can be diffed between patrols.
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+
+// role -> file in dist/ that must be attached to that SKU on Pocketsflow
+export const ROLE_ZIP = {
+  primary: "agent-stack-brief-kit.zip",
+  sample: "agent-stack-brief-sample.zip",
+  archive: "agent-stack-brief-archive.zip",
+  deploy_free: "agent-stack-deploy-starter.zip",
+  deploy: "agent-stack-deploy-kit.zip",
+};
+
+const sha256 = (buf) => createHash("sha256").update(buf).digest("hex");
+const json = (buf) => JSON.parse(buf.toString("utf8"));
+const pick = (cfg, role) => (cfg.productLine || []).find((p) => p.role === role);
+
+export function checkLocal({ rootDir = root, cfg } = {}) {
+  const results = [];
+  const add = (level, id, msg) => results.push({ level, id, msg });
+  const dist = (f) => path.join(rootDir, "dist", f);
+  const need = (f) => existsSync(dist(f));
+  const read = (f) => readZip(dist(f));
+
+  // --- artifacts exist -------------------------------------------------------
+  for (const f of Object.values(ROLE_ZIP)) {
+    if (need(f)) add("PASS", "zip.exists", `${f} (${readFileSync(dist(f)).length} bytes)`);
+    else add("FAIL", "zip.exists", `${f} is missing — run: npm run pack:all`);
+  }
+  if (results.some((r) => r.level === "FAIL")) return results;
+
+  const freeIds = cfg.deploy?.freeRecipeIds || [];
+  const proIds = cfg.deploy?.proRecipeIds || [];
+  const latest = json(readFileSync(path.join(rootDir, "out", "data", "latest.json")));
+  const latestDate = issueDate(latest.generatedAt);
+  const issueFiles = readdirSync(path.join(rootDir, "out", "data")).filter((n) => /^\d{4}-\d{2}-\d{2}\.json$/.test(n));
+
+  // --- sample -----------------------------------------------------------------
+  {
+    const z = read(ROLE_ZIP.sample);
+    const names = [...z.keys()];
+    const ok = names.length === 3 && names.includes("agent-stack-brief-sample/README.md") && names.includes("agent-stack-brief-sample/sample/latest-issue.md") && names.includes("agent-stack-brief-sample/sample/latest-issue.json");
+    if (!ok) add("FAIL", "sample.files", `expected README + sample/latest-issue.md/json, got: ${names.join(", ")}`);
+    else add("PASS", "sample.files", "README + latest-issue.md/json");
+    const packed = z.get("agent-stack-brief-sample/sample/latest-issue.json");
+    if (packed && json(packed).generatedAt === latest.generatedAt) add("PASS", "sample.latest", `carries the current latest issue (${latestDate})`);
+    else add("FAIL", "sample.latest", `bundled issue is stale — expected ${latestDate} (${latest.generatedAt})`);
+    const readme = z.get("agent-stack-brief-sample/README.md")?.toString("utf8") || "";
+    if (readme.includes(latestDate)) add("PASS", "sample.readme-date", `README names ${latestDate}`);
+    else add("FAIL", "sample.readme-date", `README does not name the latest issue date ${latestDate}`);
+  }
+
+  // --- archive ----------------------------------------------------------------
+  {
+    const z = read(ROLE_ZIP.archive);
+    const packedIssues = [...z.keys()].filter((n) => /^agent-stack-brief-archive\/data\/\d{4}-\d{2}-\d{2}\.json$/.test(n));
+    if (packedIssues.length === issueFiles.length) add("PASS", "archive.count", `${packedIssues.length} issues == site (${issueFiles.length})`);
+    else add("FAIL", "archive.count", `zip has ${packedIssues.length} issues, site has ${issueFiles.length}`);
+    const readme = z.get("agent-stack-brief-archive/README.md")?.toString("utf8") || "";
+    if (readme.includes(`(${issueFiles.length} issues)`) && readme.includes(latestDate)) add("PASS", "archive.readme", `README names (${issueFiles.length} issues) up to ${latestDate}`);
+    else add("FAIL", "archive.readme", `README must state "(${issueFiles.length} issues)" and the date ${latestDate}`);
+    const latestPacked = z.get("agent-stack-brief-archive/data/latest.json");
+    if (latestPacked && json(latestPacked).generatedAt === latest.generatedAt) add("PASS", "archive.latest", "latest.json matches the site's latest issue");
+    else add("FAIL", "archive.latest", "archive latest.json does not match out/data/latest.json");
+  }
+
+  // --- support kit: every file the repo says belongs in it, byte-identical ------
+  {
+    const z = read(ROLE_ZIP.primary);
+    const expected = kitFiles(rootDir);
+    const packed = new Map();
+    for (const [n, buf] of z) packed.set(n.replace(/^agent-stack-brief-kit\//, ""), buf);
+    const missing = expected.filter((f) => !packed.has(f));
+    const extra = [...packed.keys()].filter((f) => !expected.includes(f));
+    const different = expected.filter((f) => packed.has(f) && sha256(packed.get(f)) !== sha256(readFileSync(path.join(rootDir, f))));
+    if (!missing.length && !extra.length && !different.length) add("PASS", "kit.snapshot", `all ${expected.length} repo files present and byte-identical`);
+    else add("FAIL", "kit.snapshot", `stale bundle: missing ${missing.length} [${missing.slice(0, 6).join(", ")}], different ${different.length} [${different.slice(0, 6).join(", ")}], extra ${extra.length} [${extra.slice(0, 4).join(", ")}]`);
+  }
+
+  // --- free starter & paid deploy kit: versions, boundaries, pins ---------------
+  const recipePkgs = [];
+  let starterVersion = null;
+  {
+    const z = read(ROLE_ZIP.deploy_free);
+    const pkg = json(z.get("agent-stack-deploy-starter/package.json"));
+    const verSrc = z.get("agent-stack-deploy-starter/src/version.mjs")?.toString("utf8") || "";
+    starterVersion = pkg.version;
+    if (verSrc.includes(`"${pkg.version}"`)) add("PASS", "starter.version", `package.json == src/version.mjs == ${pkg.version}`);
+    else add("FAIL", "starter.version", `package.json ${pkg.version} != src/version.mjs (${verSrc.trim()})`);
+    const ids = [...z.keys()].filter((n) => /^agent-stack-deploy-starter\/recipes\/.*\.json$/.test(n)).map((n) => n.split("/").pop().replace(/\.json$/, "")).sort();
+    if (JSON.stringify(ids) === JSON.stringify([...freeIds].sort())) add("PASS", "starter.recipes", `${ids.length} recipes == config freeRecipeIds`);
+    else add("FAIL", "starter.recipes", `zip has [${ids.join(", ")}], config freeRecipeIds is [${freeIds.join(", ")}]`);
+    for (const n of z.keys()) if (/^agent-stack-deploy-starter\/recipes\/.*\.json$/.test(n)) {
+      const r = json(z.get(n));
+      recipePkgs.push({ tier: "free", id: r.id, spec: (r.args || []).find((a) => typeof a === "string" && !a.startsWith("-") && a.includes("@")) });
+    }
+  }
+  {
+    const z = read(ROLE_ZIP.deploy);
+    const pkg = json(z.get("agent-stack-deploy-kit/package.json"));
+    if (pkg.version === starterVersion) add("PASS", "kit.cli-version", `deploy kit CLI == starter CLI == ${pkg.version}`);
+    else add("FAIL", "kit.cli-version", `deploy kit CLI ${pkg.version} != starter CLI ${starterVersion}`);
+    const kv = z.get("agent-stack-deploy-kit/kit/VERSION")?.toString("utf8").trim();
+    if (kv && kv === String(cfg.deploy?.kitVersion || "")) add("PASS", "kit.version", `kit/VERSION == config.deploy.kitVersion == ${kv}`);
+    else add("FAIL", "kit.version", `kit/VERSION is "${kv}", config.deploy.kitVersion is "${cfg.deploy?.kitVersion}"`);
+    const pf = json(z.get("agent-stack-deploy-kit/preflight.json"));
+    const pfPro = Object.entries(pf.packages).filter(([, v]) => v.tier === "pro").map(([k]) => k).sort();
+    const pfFree = Object.entries(pf.packages).filter(([, v]) => v.tier === "free").map(([k]) => k).sort();
+    if (JSON.stringify(pfPro) === JSON.stringify([...proIds].sort())) add("PASS", "kit.preflight-pro", `preflight.json pro recipes == config (${pfPro.length})`);
+    else add("FAIL", "kit.preflight-pro", `preflight.json pro [${pfPro.join(", ")}] != config [${proIds.join(", ")}]`);
+    if (JSON.stringify(pfFree) === JSON.stringify([...freeIds].sort())) add("PASS", "kit.preflight-free", `preflight.json free recipes == config (${pfFree.length})`);
+    else add("FAIL", "kit.preflight-free", `preflight.json free [${pfFree.join(", ")}] != config [${freeIds.join(", ")}]`);
+    for (const f of ["kit/SOLUTIONS.md", "kit/scripts/preflight.mjs", "kit/scripts/up.mjs", "kit/scripts/fix.mjs", "kit/CREDITS-KIT.md"]) {
+      if (z.has(`agent-stack-deploy-kit/${f}`)) add("PASS", "kit.files", f);
+      else add("FAIL", "kit.files", `missing ${f}`);
+    }
+    for (const n of z.keys()) if (/^agent-stack-deploy-kit\/kit\/recipes\/.*\.json$/.test(n)) {
+      const r = json(z.get(n));
+      recipePkgs.push({ tier: "pro", id: r.id, spec: (r.args || []).find((a) => typeof a === "string" && !a.startsWith("-") && a.includes("@")) });
+    }
+    const deprecated = ["@modelcontextprotocol/server-github", "@modelcontextprotocol/server-postgres", "@modelcontextprotocol/server-slack", "@modelcontextprotocol/server-brave-search"];
+    const recipeSpecs = [...z.keys()].filter((n) => /^agent-stack-deploy-kit\/kit\/recipes\/.*\.json$/.test(n)).map((n) => json(z.get(n)));
+    const bad = recipeSpecs.filter((r) => (r.args || []).some((a) => deprecated.some((d) => String(a).startsWith(d)))).map((r) => r.id);
+    if (!bad.length) add("PASS", "kit.no-deprecated", `no integration recipe uses an archived upstream package (${recipeSpecs.length} recipes checked)`);
+    else add("FAIL", "kit.no-deprecated", `integration recipes still using deprecated packages: ${bad.join(", ")}`);
+  }
+
+  // --- every shipped recipe pins an explicit version -----------------------------
+  {
+    const bad = recipePkgs.filter((r) => !r.spec || !/@\d/.test(r.spec));
+    const total = recipePkgs.length;
+    if (total === freeIds.length + proIds.length && !bad.length) add("PASS", "recipes.pinned", `${total} recipes all pin an explicit package version`);
+    else add("FAIL", "recipes.pinned", `${total} recipes found (expected ${freeIds.length + proIds.length}); unpinned: ${bad.map((b) => b.id).join(", ") || "none"}`);
+  }
+
+  // --- site copy vs config -------------------------------------------------------
+  {
+    const idx = readFileSync(path.join(rootDir, "out", "index.html"), "utf8");
+    const dk = readFileSync(path.join(rootDir, "out", "deploy-kit.html"), "utf8");
+    const kit = pick(cfg, "deploy");
+    const label = `Deploy Kit: ${proIds.length} integration recipes + 3 scripts, $${kit.priceUsd}`;
+    if (idx.includes(label)) add("PASS", "copy.cta-count", `issue CTA labels the $${kit.priceUsd} kit with its own ${proIds.length} recipes`);
+    else add("FAIL", "copy.cta-count", `issue CTA must contain "${label}"`);
+    if (!/\b12 recipes/.test(idx)) add("PASS", "copy.no-summed-count", "issue page has no summed free+pro recipe label");
+    else add("FAIL", "copy.no-summed-count", "issue page labels the kit with a summed recipe count");
+    const missingIds = [...freeIds, ...proIds].filter((id) => !dk.includes(id));
+    if (!missingIds.length) add("PASS", "copy.recipe-ids", `deploy-kit.html names all ${freeIds.length + proIds.length} recipes from config`);
+    else add("FAIL", "copy.recipe-ids", `deploy-kit.html is missing recipe ids: ${missingIds.join(", ")}`);
+    if (dk.includes(`${freeIds.length + proIds.length} recipes total`)) add("PASS", "copy.total", `deploy-kit.html states ${freeIds.length + proIds.length} recipes total`);
+    else add("FAIL", "copy.total", `deploy-kit.html must state "${freeIds.length + proIds.length} recipes total"`);
+    const deprecatedCopy = ["server-github", "server-postgres", "server-slack", "server-brave-search", "6 integration recipes"].filter((s) => dk.includes(s) || idx.includes(s));
+    if (!deprecatedCopy.length) add("PASS", "copy.no-stale", "no deprecated package or old recipe count in the pages");
+    else add("FAIL", "copy.no-stale", `stale copy on the pages: ${deprecatedCopy.join(", ")}`);
+    const badUtm = [];
+    for (const [page, html] of [["index.html", idx], ["deploy-kit.html", dk]]) {
+      for (const m of html.matchAll(/href="(https:\/\/agent\.pocketsflow\.com[^"]+)"/g)) {
+        const u = new URL(m[1].replace(/&amp;/g, "&"));
+        if (u.searchParams.get("utm_source") !== "site" || u.searchParams.get("utm_medium") !== "referral" || u.searchParams.get("utm_campaign") !== "agent-stack-brief") badUtm.push(`${page}: ${m[1].slice(0, 90)}`);
+      }
+    }
+    if (!badUtm.length) add("PASS", "copy.utm", "every store link on the two pages carries site/referral/agent-stack-brief UTM");
+    else add("FAIL", "copy.utm", `store links missing neutral UTM: ${badUtm.slice(0, 3).join(" | ")}`);
+  }
+
+  // --- config sanity -------------------------------------------------------------
+  {
+    const roles = (cfg.productLine || []).map((p) => p.role).join(",");
+    if (roles === "primary,sample,archive,deploy_free,deploy") add("PASS", "config.skus", "5 SKUs: 3 paid + 2 free");
+    else add("FAIL", "config.skus", `unexpected productLine roles: ${roles}`);
+    const overlap = freeIds.filter((id) => proIds.includes(id));
+    if (freeIds.length && proIds.length && !overlap.length) add("PASS", "config.boundary", `${freeIds.length} free + ${proIds.length} pro recipes, no overlap`);
+    else add("FAIL", "config.boundary", `free/pro recipe ids overlap or are empty: ${overlap.join(", ")}`);
+  }
+
+  return results;
+}
+
+export async function checkLive({ rootDir = root, cfg, pfKey, fetchImpl = fetch } = {}) {
+  const results = [];
+  const add = (level, id, msg) => results.push({ level, id, msg });
+  if (!pfKey) { add("SKIP", "live.key", "no Pocketsflow key (PF_API_KEY / .workbuddy/pf_key.txt) — live checks skipped"); return results; }
+
+  const api = async (url, opts = {}) => {
+    const r = await fetchImpl(url, { ...opts, headers: { Authorization: `Bearer ${pfKey}`, ...(opts.headers || {}) }, signal: AbortSignal.timeout(45000) });
+    if (!r.ok) throw new Error(`HTTP ${r.status} for ${url}`);
+    return r;
+  };
+
+  // --- each SKU: price/name match config, attached file == local dist zip ---------
+  for (const [role, zipName] of Object.entries(ROLE_ZIP)) {
+    const sku = pick(cfg, role);
+    try {
+      const body = await (await api(`https://api.pocketsflow.com/products/${sku.id}`)).json();
+      const p = body.product || body;
+      const priceOk = Number(p.price) === Number(sku.priceUsd) && (sku.model !== "pwyw" || Number(p.minPrice) === Number(sku.priceUsd));
+      if (priceOk) add("PASS", "live.price", `${role}: $${p.price}${sku.model === "pwyw" ? ` (min $${p.minPrice})` : ""}`);
+      else add("FAIL", "live.price", `${role}: store price $${p.price} / min $${p.minPrice} != config $${sku.priceUsd}`);
+      const pname = String(p.name || "");
+      if (pname && pname === sku.name) add("PASS", "live.name", `${role}: ${pname}`);
+      else add("FAIL", "live.name", `${role}: store name "${pname}" != config "${sku.name}"`);
+      const fileUrl = typeof p.file === "string" ? p.file : p.file?.url;
+      if (!fileUrl) { add("FAIL", "live.file", `${role}: no attached file on the product`); continue; }
+      const local = readFileSync(path.join(rootDir, "dist", zipName));
+      const remote = Buffer.from(await (await fetchImpl(fileUrl, { signal: AbortSignal.timeout(90000) })).arrayBuffer());
+      if (sha256(remote) === sha256(local)) add("PASS", "live.file", `${role}: attached file sha256 == dist/${zipName}`);
+      else add("FAIL", "live.file", `${role}: attached file (${remote.length} B) differs from dist/${zipName} (${local.length} B) — re-upload needed`);
+      // Copy must not promise retired packages or old counts (checked on every text field).
+      const text = [p.subtitle, p.description, p.checkoutText, p.thankYouText].map((x) => String(x || "")).join("\n");
+      const stale = [];
+      if (/\b6 integration recipes\b/.test(text)) stale.push("6 integration recipes");
+      for (const dep of ["server-github", "server-postgres", "server-slack", "server-brave-search"]) if (text.includes(dep)) stale.push(dep);
+      for (const env of ["GITHUB_PERSONAL_ACCESS_TOKEN", "SLACK_BOT_TOKEN", "SLACK_TEAM_ID"]) if (text.includes(env)) stale.push(env);
+      if (!stale.length) add("PASS", "live.copy", `${role}: no retired package, env var or old count in the store copy`);
+      else add("FAIL", "live.copy", `${role}: store copy still mentions ${stale.join(", ")}`);
+    } catch (e) {
+      add("FAIL", "live.product", `${role}: ${e.message}`);
+    }
+  }
+
+  // --- store pages reachable ------------------------------------------------------
+  for (const sku of cfg.productLine || []) {
+    try {
+      const r = await fetchImpl(sku.url, { redirect: "follow", signal: AbortSignal.timeout(30000) });
+      if (r.ok) add("PASS", "live.url", `${sku.role} page ${r.status}`);
+      else add("FAIL", "live.url", `${sku.role} page ${r.status} (${sku.url})`);
+    } catch (e) { add("FAIL", "live.url", `${sku.role} page error: ${e.message}`); }
+  }
+
+  // --- npm health of every shipped recipe package ---------------------------------
+  const specs = new Map();
+  for (const [zipName, prefix] of [[ROLE_ZIP.deploy_free, "agent-stack-deploy-starter"], [ROLE_ZIP.deploy, "agent-stack-deploy-kit"]]) {
+    for (const [n, buf] of readZip(path.join(rootDir, "dist", zipName))) {
+      if (!n.startsWith(`${prefix}/recipes/`) && !n.startsWith(`${prefix}/kit/recipes/`)) continue;
+      const r = json(buf);
+      const spec = (r.args || []).find((a) => typeof a === "string" && !a.startsWith("-") && a.includes("@"));
+      if (spec) specs.set(`${r.id}`, spec);
+    }
+  }
+  for (const [id, spec] of specs) {
+    const at = spec.lastIndexOf("@");
+    const pkg = at > 0 ? spec.slice(0, at) : spec;
+    const pin = at > 0 ? spec.slice(at + 1) : "";
+    try {
+      const j = await (await fetchImpl("https://registry.npmjs.org/" + encodeURIComponent(pkg), { signal: AbortSignal.timeout(30000) })).json();
+      const latest = j["dist-tags"]?.latest;
+      const v = j.versions?.[latest] || {};
+      if (v.deprecated) { add("FAIL", "live.npm-deprecated", `${id}: ${pkg}@${latest} is deprecated — ${String(v.deprecated).slice(0, 80)}`); continue; }
+      if (latest === pin) add("PASS", "live.npm-pin", `${id}: ${pkg}@${pin} is latest and maintained`);
+      else add("WARN", "live.npm-drift", `${id}: pinned ${pin}, latest ${latest} (maintained, newer available)`);
+    } catch (e) { add("WARN", "live.npm", `${id}: registry lookup failed (${e.message})`); }
+  }
+
+  return results;
+}
+
+function report(results, { jsonMode = false } = {}) {
+  const counts = { PASS: 0, WARN: 0, FAIL: 0, SKIP: 0 };
+  for (const r of results) counts[r.level] = (counts[r.level] || 0) + 1;
+  if (jsonMode) { console.log(JSON.stringify({ counts, results }, null, 2)); }
+  else {
+    for (const r of results) console.log(`${r.level.padEnd(4)} ${r.id.padEnd(24)} ${r.msg}`);
+    console.log(`\n${counts.PASS} pass · ${counts.WARN} warn · ${counts.SKIP} skip · ${counts.FAIL} fail`);
+  }
+  return counts.FAIL ? 1 : 0;
+}
+
+async function main() {
+  const args = process.argv.slice(2);
+  const cfg = JSON.parse(readFileSync(path.join(root, "config.json"), "utf8"));
+  const results = checkLocal({ rootDir: root, cfg });
+  if (args.includes("--live")) {
+    let key = process.env.PF_API_KEY || "";
+    const keyFile = path.join(root, ".workbuddy", "pf_key.txt");
+    if (!key && existsSync(keyFile)) key = readFileSync(keyFile, "utf8").trim();
+    results.push(...(await checkLive({ rootDir: root, cfg, pfKey: key })));
+  }
+  process.exitCode = report(results, { jsonMode: args.includes("--json") });
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  await main();
+}

@@ -31,6 +31,8 @@
     "build": "node src/build.mjs",
     "test": "node --test \"test/*.test.mjs\"",
     "pack": "node scripts/pack-kit.mjs",
-    "pack:products": "node scripts/pack-products.mjs"
+    "pack:products": "node scripts/pack-products.mjs",
+    "pack:all": "node scripts/pack-kit.mjs && node scripts/pack-products.mjs",
+    "check:product": "node scripts/check-product.mjs"
   }
 }

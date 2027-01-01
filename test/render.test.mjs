@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { esc, toMarkdown, toHtml, toRss, counts, toArchiveIndex, toSitemap, toRobots, toLlmsTxt, monthlyRollup, signalsRollup, toSignals, toMonthly, toMonthlyIndex, toDeployKit, toHashnodeWidget } from "../src/render.mjs";
+import { esc, toMarkdown, toHtml, toRss, counts, toArchiveIndex, toSitemap, toRobots, toLlmsTxt, monthlyRollup, signalsRollup, toSignals, toMonthly, toMonthlyIndex, toDeployKit, toHashnodeWidget, toUpdates } from "../src/render.mjs";
 import { utmUrl } from "../src/attribution.mjs";
 
 const root = new URL("../", import.meta.url);
@@ -53,7 +53,9 @@ test("issue and signals CTAs also surface the Deploy Kit landing page with a tra
   assert.ok(html.includes(`href="${esc(deployUrl("issue"))}"`));
   assert.ok(html.includes('data-goatcounter-click="cta/deploy-kit"'));
   assert.ok(html.includes(">Deploy Kit</a>"));
-  assert.ok(html.includes("12 recipes, $9"), "recipe count and price must come from config, not copy");
+  const proN = cfgWithBuy.deploy.proRecipeIds.length;
+  assert.ok(html.includes(`Deploy Kit: ${proN} integration recipes + 3 scripts, $9`), "the $9 kit must be labelled with its own recipe count from config");
+  assert.ok(!html.includes("12 recipes, $9"), "reverse lock: the $9 kit must never be labelled with free+pro summed (free recipes are not part of the $9 offer)");
   const sig = toSignals(signalsRollup([digest]), cfgWithBuy);
   assert.ok(sig.includes(`href="${esc(deployUrl("signals"))}"`));
   assert.ok(sig.includes('data-goatcounter-click="cta/deploy-kit"'));
@@ -388,4 +390,15 @@ test("hashnode widget card is config-driven, attributes every link to hashnode a
   const bumped = toHashnodeWidget({ ...cfgWithBuy, productLine: cfg.productLine.map((p) => (p.role === "archive" ? { ...p, priceUsd: 7 } : p)) });
   assert.ok(bumped.includes("Archive &amp; Data Pack — $7") && !bumped.includes("Archive &amp; Data Pack — $5"), "no hardcoded price");
   assert.ok(toHashnodeWidget(cfgWithBuy) === toHashnodeWidget(cfgWithBuy), "deterministic");
+});
+
+test("toUpdates renders every entry from data, escapes html and links the nav", () => {
+  const html = toUpdates({ entries: [{ date: "2027-01-02", title: "Fix <b>x</b>", summary: "s", items: ["one <script>alert(1)</script>", "two"] }] }, cfgWithBuy);
+  assert.ok(html.includes("2027-01-02 — Fix &lt;b&gt;x&lt;/b&gt;"));
+  assert.ok(html.includes("one &lt;script&gt;alert(1)&lt;/script&gt;"));
+  assert.ok(!html.includes("<script>alert(1)</script>"));
+  assert.ok(html.includes('href="https://airea2026.github.io/agent-stack-brief/updates.html"'));
+  assert.ok(toUpdates({ entries: [] }, cfgWithBuy).includes("No updates yet."));
+  const shipped = JSON.parse(readFileSync(new URL("updates.json", root), "utf8"));
+  assert.ok(shipped.entries.length >= 1 && shipped.entries[0].items.length >= 1, "updates.json carries at least one dated entry");
 });

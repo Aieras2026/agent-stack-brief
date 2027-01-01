@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import zlib from "node:zlib";
 
@@ -25,6 +25,35 @@ export const crc32 = (buf) => {
 
 const dosTime = (d) => ((d.getHours() & 0x1f) << 11) | ((d.getMinutes() & 0x3f) << 5) | ((d.getSeconds() / 2) & 0x1f);
 const dosDate = (d) => (((d.getFullYear() - 1980) & 0x7f) << 9) | (((d.getMonth() + 1) & 0x0f) << 5) | (d.getDate() & 0x1f);
+
+// Minimal ZIP reader for audits: returns { name -> Buffer } using the central directory
+// (so it also reads archives written by other tools). Supports stored (0) and deflate (8).
+export function readZip(file) {
+  const b = readFileSync(file);
+  let e = b.length - 22;
+  while (e >= 0 && b.readUInt32LE(e) !== 0x06054b50) e--;
+  if (e < 0) throw new Error(`not a zip file: ${file}`);
+  const count = b.readUInt16LE(e + 10);
+  let off = b.readUInt32LE(e + 16);
+  const out = new Map();
+  for (let k = 0; k < count; k++) {
+    if (b.readUInt32LE(off) !== 0x02014b50) throw new Error(`bad central directory in ${file}`);
+    const method = b.readUInt16LE(off + 10);
+    const csize = b.readUInt32LE(off + 20);
+    const nl = b.readUInt16LE(off + 28);
+    const el = b.readUInt16LE(off + 30);
+    const cl = b.readUInt16LE(off + 32);
+    const local = b.readUInt32LE(off + 42);
+    const name = b.slice(off + 46, off + 46 + nl).toString("utf8");
+    const lnl = b.readUInt16LE(local + 26);
+    const lel = b.readUInt16LE(local + 28);
+    const start = local + 30 + lnl + lel;
+    const raw = b.slice(start, start + csize);
+    out.set(name, method === 8 ? zlib.inflateRawSync(raw) : raw);
+    off += 46 + nl + el + cl;
+  }
+  return out;
+}
 
 export function writeZip(entries, outFile) {
   const locals = [];

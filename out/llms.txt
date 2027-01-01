@@ -8,6 +8,7 @@
 - [Monthly rollups](https://airea2026.github.io/agent-stack-brief/monthly/): distinct items across each month's issues.
 - [Signals](https://airea2026.github.io/agent-stack-brief/signals.html): cross-issue tally of npm packages by weekly downloads, new MCP servers, release cadence and advisories.
 - [Latest issue as JSON](https://airea2026.github.io/agent-stack-brief/data/latest.json) and [history.json](https://airea2026.github.io/agent-stack-brief/history.json): the same data, machine-readable.
+- [Updates](https://airea2026.github.io/agent-stack-brief/updates.html): what changed in the product, the data and the site.
 - [RSS](https://airea2026.github.io/agent-stack-brief/rss.xml)
 
 ## Agent Stack Deploy — free CLI, also runs as an MCP server

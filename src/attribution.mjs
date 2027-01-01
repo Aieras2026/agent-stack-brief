@@ -85,8 +85,8 @@ export function ctaMarkdown(cfg, { source, content, medium } = {}) {
   const primary = pick("primary");
   const archive = pick("archive");
   const deploy = pick("deploy");
-  const freeRecipes = Number(cfg?.deploy?.freeRecipes || 0);
-  const proRecipes = Number(cfg?.deploy?.proRecipes || 0);
+  const freeRecipes = (cfg?.deploy?.freeRecipeIds || []).length;
+  const proRecipes = (cfg?.deploy?.proRecipeIds || []).length;
   if (sample) rows.push(`**Free sample (no purchase):** ${link(sample)}`);
   if (deployFree) rows.push(`**Free deploy starter — one-command MCP setup (${freeRecipes || "starter"} recipes):** ${link(deployFree)}`);
   if (primary) rows.push(`**Support the run — pay what you want, from $${cfg?.price?.minUsd ?? primary.priceUsd}:** ${link(primary)}`);
