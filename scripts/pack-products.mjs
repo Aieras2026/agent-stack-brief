@@ -2,6 +2,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync, readdirSy
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { writeZip } from "./zip.mjs";
+import { sampleGuide } from "../src/packs.mjs";
 
 // Builds the extra A-line deliverables:
 //   dist/agent-stack-brief-sample.zip   (free sample: latest issue as Markdown + JSON)
@@ -24,28 +25,9 @@ if (!issueDates.length) throw new Error("no issues in out/data — run `npm run 
 const latest = issueDates[issueDates.length - 1];
 
 // ---------- free sample ----------
-const sampleGuide = `# ${cfg.brand} — free sample
-
-This is a free sample of ${cfg.brand}: one full issue as readable Markdown and as machine-readable JSON,
-plus every place to follow the daily changelog for free.
-
-- Daily issue (free, every day): ${site}
-- Archive: ${site}archive/
-- Monthly rollups: ${site}monthly/
-- RSS: ${site}rss.xml
-- Latest JSON: ${site}data/latest.json
-
-Sample issue: ${latest}
-
-Files in this pack
-- sample/latest-issue.md
-- sample/latest-issue.json
-
-The daily brief stays free. If it saves you time, you can support the run from $1:
-https://agent.pocketsflow.com/agent-stack-brief
-`;
+// README is config-driven (productLine + attribution): free/paid boundary + next steps + neutral UTM.
 const sampleEntries = [
-  entry("agent-stack-brief-sample/README.md", sampleGuide),
+  entry("agent-stack-brief-sample/README.md", sampleGuide(cfg, latest)),
   entry(`agent-stack-brief-sample/sample/latest-issue.md`, read(`out/digest-${latest}.md`)),
   entry(`agent-stack-brief-sample/sample/latest-issue.json`, read(`out/data/${latest}.json`)),
 ];
