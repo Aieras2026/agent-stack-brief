@@ -1,22 +1,13 @@
 {
   "brand": "Agent Stack Brief",
-  "generatedAt": "2027-01-01T06:52:18.513Z",
+  "generatedAt": "2027-01-01T08:26:17.145Z",
   "window": {
-    "since": "2026-12-31T06:52:18.513Z",
-    "until": "2027-01-01T06:52:18.513Z"
+    "since": "2026-12-31T08:26:17.145Z",
+    "until": "2027-01-01T08:26:17.145Z"
   },
   "sections": {
     "mcp": {
-      "items": [
-        {
-          "name": "ac.compare/air-conditioners",
-          "title": "compare.ac: Live AC Sizing (BTU/kW, US/AU/NZ/EU), 2027 Rebates & HVAC Prices",
-          "description": "46 HVAC tools: live BTU/kW AC sizing (US/AU/NZ/EU), noise dB, 2027 rebates, quote check & prices.",
-          "version": "1.15.0",
-          "transport": "streamable-http",
-          "publishedAt": "2026-12-31T07:00:04.033546Z"
-        }
-      ],
+      "items": [],
       "warnings": []
     },
     "npm": {
@@ -42,7 +33,7 @@
           "version": "4.9.22",
           "description": "MCP server for Context7",
           "updated": "2026-12-31T11:59:32.632Z",
-          "weekly": 984753,
+          "weekly": 1061609,
           "url": "https://www.npmjs.com/package/@upstash/context7-mcp"
         },
         {
@@ -50,7 +41,7 @@
           "version": "1.6.0",
           "description": "Host-side Model Context Protocol client for TanStack AI: discover and run MCP server tools, resources, and prompts in any adapter's chat()…",
           "updated": "2026-12-31T18:29:30.783Z",
-          "weekly": 454759,
+          "weekly": 484725,
           "url": "https://www.npmjs.com/package/@tanstack/ai-mcp"
         }
       ],
@@ -70,16 +61,7 @@
       "warnings": []
     },
     "hn": {
-      "items": [
-        {
-          "title": "\"Go back to Win32\": An ex-Microsoft exec says C# \"killed\" Windows app dev",
-          "url": "https://www.windowslatest.com/2026/12/30/go-back-to-win32-an-ex-microsoft-exec-says-c-really-killed-windows-app-development-and-in-the-age-of-ai-coding-agents-the-old-api-can-do-it-all/",
-          "points": 5,
-          "comments": 2,
-          "hnUrl": "https://news.ycombinator.com/item?id=51130027",
-          "createdAt": "2026-12-31T08:25:14Z"
-        }
-      ],
+      "items": [],
       "warnings": []
     },
     "osv": {
@@ -95,6 +77,14 @@
           "reactions": 7,
           "comments": 4,
           "publishedAt": "2026-12-31T12:24:40Z"
+        },
+        {
+          "title": "I asked Claude for a status pill. I ended up fixing my MCP server.",
+          "url": "https://dev.to/khareapurv/i-asked-claude-for-a-status-pill-i-ended-up-fixing-my-mcp-server-28af",
+          "author": "Apurv Khare",
+          "reactions": 1,
+          "comments": 1,
+          "publishedAt": "2027-01-01T07:25:41Z"
         }
       ],
       "warnings": []
