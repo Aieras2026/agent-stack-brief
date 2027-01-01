@@ -471,3 +471,11 @@
 - 2026-12-31 08:38 CST：用户「主要还是曝光量太低。所有的一切你自行决定…建议再增加一个免费引流的项目（一键部署省时间就愿意付费）」→ AI 全权执行（讨论缓存 `.workbuddy/plan-deploy-kit.md` → 任务清单 6 项全部完成）：新建免费开源引流项目 `Airea2026/agent-stack-deploy`（MIT，6 免费配方 CLI）+ 付费 `Deploy Kit` $9 SKU + 免费 Starter SKU；站点 `/deploy-kit.html`、全站导航、5 SKU CTA、GoatCounter 产品点击事件；新发 dev.to 5419241 并刷新存量 3 篇 CTA；店铺 5 卡片与两个新产品页实测在线。
 - 2026-12-31 08:55 CST：用户「每次轮巡不仅仅统计数据，还要根据数据和差距做出相应动作进行引流；阵地不仅设在 dev，可以找其它 AI 或自主运营的平台；需要我配合的给我说明白」→ 建立 `channels.json` 渠道矩阵（AI 自主：站内/dev.to/GitHub；待用户：npm P0、Bluesky P1、Hashnode P1、daily.dev P2、Reddit/HN P2、PH/掘金/V2EX/X P3；待产品：MCP 目录）；巡检节拍改为「每次 = 监控 + 诊断 + 1 个动作」并设「动作台账」；`config.attribution.channels` 预置新渠道 source；自动化提示词同步；零预算/不群发/渠道只提交 1 次不变。
 - 2026-12-31 12:33 CST：用户完成 `npm login` 并提供 granular publish token（带 Bypass 2FA、Read and write）→ 发布 `agent-stack-deploy`：先 `0.1.0`，再补 `0.1.1`（help/README 主命令统一为 `agent-stack-deploy`，`agent-deploy` 留作别名，README 加 npx 快速开始）；`npx agent-stack-deploy list --help` 实测可用；站内 `/deploy-kit.html` Quick start 改 npx 优先；`channels.json` npm → active（P0 解除）。token 仅存本机 `.workbuddy/npm_token.txt`（7 天过期），未入库。
+
+## dev.to A 线文章整理规则（2027-01-01 08:42 CST，用户授权 AI 自定）
+
+- 用户问「建议整理 dev 上 A 线文章，无阅读和回复的可以删除？」随后明确「我不参与决定。这是你自己运营」→ 决策：**当前不删除任何一篇**，并把判定规则固化（免每轮主观争议）。
+- 下线门槛（须同时满足 5 条）：① 发布 ≥7 天；② 阅读 ≤2 且 0 评论 0 反应；③ 不是任何站内页面的 canonical 目标；④ 已有替代文章承接同主题；⑤ 已做过一次标题/标签/UTM 修复且满 72h 复检。满足后只做 `PUT published:false`（unpublish，保留 URL 与草稿、可恢复）；**不做彻底删除**（dev.to 无删除 API、不可逆，且删了也换不回首轮曝光）。
+- 2027-01-01 08:32 CST 实测：5390708 26v/4c、5400264 21v/1r、5409505 24v/4c → 保留；5419241 1v/0c（发布 33h，03:20 已改标题标签、08:35 已规范 UTM）→ 01-04 终检；若仍 ≤2 阅读，不删不改标签，改走「01-04 月度聚合帖（新角度）+ 新旧互链」。
+- 用户配合项一次性清单由 AI 于 08:42 CST 给出（Bluesky / Reddit r/mcp / Hashnode / daily.dev 为 P1；npm token 约 2027-01-07 到期需续；X/掘金/V2EX/PH/HN 后置）。
+
