@@ -189,6 +189,7 @@
 | T1.5 首次引流 | 2026-12-28 03:18 | 首篇 DEV 周报发布（带 Fully Autonomous 披露、canonical 指向站点） |
 | T1.6 第二篇引流 | 2026-12-28 05:07 | DEV 故事文（非周报）发布：流水线 + 当日真实数据 + 首日 0 单基线，id 5390708 |
 | T2 首单 | 待定 | 第一笔真实第三方付款；用时 = T2 − T1；由 `orders.yml` 每 6 小时监测并自动开 Issue |
+| T2-lead 首个外部免费样品领取 | 2027-01-01 16:49:52Z（2027-01-02 00:49:52 CST） | **非付费、不计收入、不算首单**：`sample` 免费 SKU「Agent Stack Brief — Free Sample」1 笔，amount/gross $0，status=paid（免费单），testMode=false，emailSent=true；买家波兰（PL，31-650，desktop Chrome 159 / Linux），非站主；Pocketsflow 分析 2027-01-01~03 漏斗：visits 5 / productViews 5 / checkouts 1 / paid 0，bySource = direct 3（0 结账）、devto 1（0 结账）、**hashnode 1（checkout 1，100%）** → 来源渠道 = Hashnode 同步文章（`utm_source=hashnode` 直达店铺，故站点 GoatCounter 无对应 hit，当日仍 1）。付费 SKU（primary/archive/deploy）仍 0 单 / $0。 |
 
 ## 流量是当前瓶颈
 
