@@ -1,9 +1,9 @@
 {
   "brand": "Agent Stack Brief",
-  "generatedAt": "2027-01-01T00:28:49.030Z",
+  "generatedAt": "2027-01-01T01:23:19.558Z",
   "window": {
-    "since": "2026-12-31T00:28:49.030Z",
-    "until": "2027-01-01T00:28:49.030Z"
+    "since": "2026-12-31T01:23:19.558Z",
+    "until": "2027-01-01T01:23:19.558Z"
   },
   "sections": {
     "mcp": {
@@ -15,14 +15,6 @@
           "version": "1.15.0",
           "transport": "streamable-http",
           "publishedAt": "2026-12-31T07:00:04.033546Z"
-        },
-        {
-          "name": "ac.newscience/scientific-discovery-evaluator",
-          "title": "AI scientific discovery & portfolio due-diligence evaluator",
-          "description": "Live DOI/arXiv & portfolio due diligence (NDI v2.5 + Retraction Watch) & 8-discipline lineage.",
-          "version": "1.1.0",
-          "transport": "streamable-http",
-          "publishedAt": "2026-12-31T01:12:25.762408Z"
         }
       ],
       "warnings": []
@@ -31,9 +23,9 @@
       "items": [
         {
           "name": "mcp-remote",
-          "version": "0.21.2",
+          "version": "0.21.3",
           "description": "Remote proxy for Model Context Protocol, allowing local-only clients to connect to remote servers using oAuth",
-          "updated": "2026-12-31T15:06:09.154Z",
+          "updated": "2027-01-01T01:14:57.847Z",
           "weekly": 2543628,
           "url": "https://www.npmjs.com/package/mcp-remote"
         },
@@ -54,14 +46,6 @@
           "url": "https://www.npmjs.com/package/@tanstack/ai-mcp"
         },
         {
-          "name": "claude-mem",
-          "version": "18.4.0",
-          "description": "Persistent memory for AI coding agents: the next session starts where the last one left off. Works with Claude Code, Codex, Cursor…",
-          "updated": "2026-12-31T01:00:11.212Z",
-          "weekly": 306642,
-          "url": "https://www.npmjs.com/package/claude-mem"
-        },
-        {
           "name": "@cargo-ai/cli",
           "version": "1.0.171",
           "description": "Cargo, the go-to-market platform, from your terminal or coding agent: find and verify work emails, enrich companies and contacts, score…",
@@ -76,10 +60,10 @@
       "items": [
         {
           "repo": "modelcontextprotocol/registry",
-          "tag": "v1.8.64",
-          "name": "v1.8.64",
-          "url": "https://github.com/modelcontextprotocol/registry/releases/tag/v1.8.64",
-          "publishedAt": "2026-12-31T22:50:39Z",
+          "tag": "v1.8.65",
+          "name": "v1.8.65",
+          "url": "https://github.com/modelcontextprotocol/registry/releases/tag/v1.8.65",
+          "publishedAt": "2027-01-01T01:21:54Z",
           "prerelease": false
         }
       ],
@@ -111,14 +95,6 @@
           "reactions": 7,
           "comments": 4,
           "publishedAt": "2026-12-31T12:24:40Z"
-        },
-        {
-          "title": "Our coding agent keeps what passed a test: 78 of 90 right, against 17 with document search",
-          "url": "https://dev.to/shivam9090/our-coding-agent-keeps-what-passed-a-test-78-of-90-right-against-17-with-document-search-459j",
-          "author": "Shivam Vaghani",
-          "reactions": 3,
-          "comments": 2,
-          "publishedAt": "2026-12-31T03:49:12Z"
         }
       ],
       "warnings": []
