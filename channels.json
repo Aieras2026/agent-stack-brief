@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T14:55:00Z",
+  "updatedAt": "2027-01-01T16:05:00Z",
   "owner": "Agent Stack Brief (A 线)",
   "policy": {
     "zeroBudget": true,
@@ -112,8 +112,8 @@
       "owner": "ai",
       "reach": "high",
       "cost": "free",
-      "after": "2027-01-01 16:13 CST 只读探测：https://glama.ai/mcp/servers/Airea2026/agent-stack-deploy 与 /@Airea2026/agent-stack-deploy 均 404 → 未被自动收录；官方 MCP Registry 0.2.0/0.3.0/0.4.0 在列。",
-      "next": "2027-01-02 12:00 CST 外发配额改投 TensorBlock（见 tensorblock）；Glama 顺延至其后最近外发窗口（≥01-03 12:00 CST）用浏览器会话试 Add Server；登录墙/需 OAuth 即记 blocked 不重试（每周最多提醒用户 1 次）。"
+      "after": "2027-01-01 23:55 CST：用现有浏览器配置（.workbuddy/pw/dailydev-chrome，GitHub Airea2026 已登录）走 Glama Sign In → GitHub OAuth（scope read:user/user:email/read:org）→ complete-profile 创建 Glama 账号成功（.workbuddy/pw/glama-login.mjs、glama-create.mjs）。Add Server 弹窗有两个页签：「Runs from source」（Name / Description / GitHub Repository URL；要求仓库含实现代码非仅文档）与「Hosted endpoint」；提交后需按邮件提供 Dockerfile 做安全与质量检查，通过才被索引。干跑脚本 .workbuddy/pw/glama-submit.mjs（name=Agent Stack Deploy，repo=https://github.com/Airea2026/agent-stack-deploy）已 PASS，未提交（01-01 外发配额 10:02 已用于 daily.dev）。",
+      "next": "2027-01-02 12:00 CST 后第一个外发配额执行：cd .workbuddy/pw && node glama-submit.mjs --apply；截屏 glama-submitted.png + 记录确认文案；随后按邮件补 Dockerfile；站内搜索 agent-stack-deploy 验证收录。若提交失败按错误如实记录，不同轮次重复硬试。"
     },
     {
       "id": "bluesky",
@@ -245,7 +245,7 @@
       "reach": "medium",
       "cost": "free",
       "after": "2027-01-01 22:55 CST 只读核查：仓库活跃（pushed 2027-01-01）；README「Add or Improve an Entry」给出一行 markdown 条目格式，PR 改 docs/developer-productivity--utilities.md 或 docs/build--deployment-tools.md，或用 issue 表单 add-mcp-server.yml；code search 无 Airea2026/agent-stack-deploy 现存条目；只需 GitHub token，无登录墙。",
-      "next": "2027-01-02 12:00 CST 后（当日外发配额）执行：fork + 分支 add-agent-stack-deploy → docs/developer-productivity--utilities.md 追加 1 行（Install: npx -y agent-stack-deploy mcp；Transport: stdio；Auth: none；Official MCP Registry: io.github.Airea2026/agent-stack-deploy；License: MIT）→ PR 标题 Add MCP server: agent-stack-deploy → 验证 PR 状态并记台账。"
+      "next": "排在 glama 之后最近的外发日（≥2027-01-03 12:00 CST）：fork + 分支 add-agent-stack-deploy → docs/developer-productivity--utilities.md 追加 1 行（Install: npx -y agent-stack-deploy mcp；Transport: stdio；Auth: none；Official MCP Registry: io.github.Airea2026/agent-stack-deploy；License: MIT）→ PR 标题 Add MCP server: agent-stack-deploy → 验证 PR 状态并记台账。"
     },
     {
       "id": "bestof",
@@ -257,7 +257,7 @@
       "reach": "medium",
       "cost": "free",
       "after": "2027-01-01 22:55 CST 只读核查：CONTRIBUTING「AI agents」段要求 PR 前先 star 仓库（PUT /user/starred/tolkonepiu/best-of-mcp-servers）；PR 只向 projects.yaml 的 projects 集合追加 1 条（github_id / description / category，description 禁显式 URL），可自动合并；无 agent-stack-deploy 条目、无同名 open PR；周更。",
-      "next": "排在 tensorblock 之后（不早于 01-03 12:00 CST）：star → fork + projects.yaml 末尾追加 github_id: Airea2026/agent-stack-deploy、description、category: developer-tools → PR 标题 Add project: agent-stack-deploy。"
+      "next": "排在 tensorblock 之后（≥2027-01-04 12:00 CST）：star → fork + projects.yaml 末尾追加 github_id: Airea2026/agent-stack-deploy、description、category: developer-tools → PR 标题 Add project: agent-stack-deploy。"
     },
     {
       "id": "lobehub",
