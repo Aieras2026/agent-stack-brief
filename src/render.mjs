@@ -858,3 +858,66 @@ ${analyticsTag(cfg)}
 </body></html>
 `;
 }
+
+// Embeddable CTA card rendered on every Hashnode article through a pinned Hashnode "widget"
+// (Hashnode widgets accept embed code and can be pinned to the end of all posts of a publication).
+// Self-contained dark card so it reads the same in Hashnode light and dark themes. Pageviews are
+// NOT counted (no_onload): the iframe loads on every article view, which would inflate site hits;
+// only real clicks send a GoatCounter event (`outbound/product-*`, `cta/daily-brief`) and every
+// link is attributed to the hashnode source via src/attribution.mjs so the store funnel can tie it back.
+export function toHashnodeWidget(cfg) {
+  const base = siteBase(cfg);
+  const content = "pub-widget";
+  const pick = (role) => (cfg.productLine || []).find((p) => p.role === role);
+  const code = String(cfg.analytics?.goatcounter || "").trim();
+  const gc = /^[a-z0-9][a-z0-9-]*$/.test(code)
+    ? `<script>window.goatcounter={no_onload:true}</script><script data-goatcounter="https://${esc(code)}.goatcounter.com/count" async src="${esc(base)}/goatcounter.js"></script>`
+    : "";
+  const links = [];
+  links.push(
+    `<a class="b" href="${esc(utmUrl(`${base}/`, cfg, { source: "hashnode", content }))}" target="_blank" rel="noopener"${clickAttr(cfg, "cta/daily-brief")}>Read today's issue</a>`
+  );
+  for (const role of ["sample", "primary", "archive", "deploy"]) {
+    const p = pick(role);
+    if (!p || !p.url) continue;
+    const label = String(p.name || "").replace(/^.*?—\s*/, "") || p.slug || p.id;
+    const price = p.paid ? ` — ${p.model === "pwyw" ? `from $${Number(cfg.price?.minUsd ?? p.priceUsd)}+` : `$${Number(p.priceUsd)}`}` : "";
+    links.push(
+      `<a href="${esc(utmUrl(p.url, cfg, { source: "hashnode", content }))}" target="_blank" rel="noopener"${clickAttr(cfg, `outbound/product-${p.role}`)}>${esc(label + price)}</a>`
+    );
+  }
+  const brand = esc(cfg.brand || "Agent Stack Brief");
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>${brand} — free to read, optional packs</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%;background:transparent;overflow:hidden}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.card{min-height:100%;display:flex;flex-direction:column;justify-content:center;background:#0b1220;color:#e6eeff;border:1px solid rgba(125,170,255,.28);border-radius:14px;padding:16px 18px}
+.top{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;letter-spacing:.2px}
+.dot{width:8px;height:8px;border-radius:50%;background:#38bdf8;display:inline-block}
+.tag{font-size:11px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:#8fb4ff;border:1px solid rgba(125,170,255,.3);border-radius:999px;padding:2px 8px}
+.sub{margin:7px 0 12px;font-size:13.5px;line-height:1.45;color:#b6c8e8}
+.sub b{color:#fff}
+.links{display:flex;flex-wrap:wrap;gap:7px}
+.links a{display:inline-block;text-decoration:none;color:#dbe8ff;border:1px solid rgba(125,170,255,.38);border-radius:999px;padding:6px 11px;font-size:12.5px;line-height:1.2;font-weight:600;white-space:nowrap}
+.links a.b{background:#2563eb;border-color:#2563eb;color:#fff}
+@media (max-width:370px){.card{padding:11px 13px}.sub{font-size:12px;line-height:1.4;margin:5px 0 8px}.links{gap:5px}.links a{font-size:11px;padding:5px 8px}.top{font-size:14px}}
+</style>
+</head>
+<body>
+<div class="card">
+<div class="top"><span class="dot"></span>${brand}<span class="tag">free to read</span></div>
+<p class="sub"><b>Free:</b> every issue, the archive and the raw data. <b>Paid:</b> optional offline packs that support the run — nothing on the site is gated.</p>
+<div class="links">${links.join("")}</div>
+</div>
+${gc}
+</body>
+</html>
+`;
+}

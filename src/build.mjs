@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync, mkdirSync, copyFileSync, readdirSync, exis
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { collectAll } from "./sources.mjs";
-import { toMarkdown, toHtml, toRss, issueDate, counts, siteBase, summaryLine, toArchiveIndex, toSitemap, toRobots, toLlmsTxt, monthlyRollup, toMonthly, toMonthlyIndex, signalsRollup, toSignals, toDeployKit } from "./render.mjs";
+import { toMarkdown, toHtml, toRss, issueDate, counts, siteBase, summaryLine, toArchiveIndex, toSitemap, toRobots, toLlmsTxt, monthlyRollup, toMonthly, toMonthlyIndex, signalsRollup, toSignals, toDeployKit, toHashnodeWidget } from "./render.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const cfg = JSON.parse(readFileSync(path.join(root, "config.json"), "utf8"));
@@ -70,6 +70,8 @@ const signals = signalsRollup(allDays);
 writeFileSync(path.join(out, "signals.html"), toSignals(signals, cfg));
 // Evergreen landing page for the Deploy Kit (free CLI + paid offline pack).
 writeFileSync(path.join(out, "deploy-kit.html"), toDeployKit(cfg));
+// Embeddable CTA card for the Hashnode publication (pinned widget on every cross-posted article).
+writeFileSync(path.join(out, "hashnode-widget.html"), toHashnodeWidget(cfg));
 const signalsUrl = { loc: `${base}/signals.html`, lastmod: issueDate(allDays[allDays.length - 1].generatedAt) };
 const deployKitUrl = { loc: `${base}/deploy-kit.html`, lastmod: issueDate(allDays[allDays.length - 1].generatedAt) };
 const monthUrls = [

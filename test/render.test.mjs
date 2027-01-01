@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { esc, toMarkdown, toHtml, toRss, counts, toArchiveIndex, toSitemap, toRobots, toLlmsTxt, monthlyRollup, signalsRollup, toSignals, toMonthly, toMonthlyIndex, toDeployKit } from "../src/render.mjs";
+import { esc, toMarkdown, toHtml, toRss, counts, toArchiveIndex, toSitemap, toRobots, toLlmsTxt, monthlyRollup, signalsRollup, toSignals, toMonthly, toMonthlyIndex, toDeployKit, toHashnodeWidget } from "../src/render.mjs";
 import { utmUrl } from "../src/attribution.mjs";
 
 const root = new URL("../", import.meta.url);
@@ -365,4 +365,27 @@ test("analytics tag ships on every page type only when a valid GoatCounter code 
   assert.ok(!toHtml(digest, hostile).includes("goatcounter"), "invalid code emits nothing");
   const none = { ...cfgWithBuy, analytics: undefined };
   assert.ok(!toHtml(digest, none).includes("goatcounter"), "unconfigured emits nothing");
+});
+
+test("hashnode widget card is config-driven, attributes every link to hashnode and never counts pageviews", () => {
+  const withGc = { ...cfgWithBuy, analytics: { goatcounter: "demo-code" } };
+  const html = toHashnodeWidget(withGc);
+  assert.ok(html.includes('name="robots" content="noindex, nofollow"'), "widget page is not an indexable site page");
+  assert.ok(html.includes("window.goatcounter={no_onload:true}"), "iframe pageviews must not inflate site hits");
+  assert.ok(html.includes('data-goatcounter="https://demo-code.goatcounter.com/count"'));
+  const sample = cfg.productLine.find((p) => p.role === "sample");
+  const archive = cfg.productLine.find((p) => p.role === "archive");
+  const deploy = cfg.productLine.find((p) => p.role === "deploy");
+  for (const p of [sample, archive, deploy]) {
+    const u = esc(utmUrl(p.url, cfgWithBuy, { source: "hashnode", content: "pub-widget" }));
+    assert.ok(html.includes(`href="${u}"`), `missing attributed link for ${p.role}`);
+    assert.ok(html.includes(`data-goatcounter-click="outbound/product-${p.role}"`), `missing click event for ${p.role}`);
+  }
+  assert.ok(html.includes(`href="${esc(utmUrl("https://airea2026.github.io/agent-stack-brief/", cfgWithBuy, { source: "hashnode", content: "pub-widget" }))}"`));
+  assert.ok(html.includes('data-goatcounter-click="cta/daily-brief"'));
+  assert.ok(html.includes(`Archive &amp; Data Pack — $${archive.priceUsd}`), "price comes from productLine");
+  assert.ok(html.includes("Support &amp; Kit — from $" + cfg.price.minUsd + "+"), "pwyw price comes from config.price.minUsd");
+  const bumped = toHashnodeWidget({ ...cfgWithBuy, productLine: cfg.productLine.map((p) => (p.role === "archive" ? { ...p, priceUsd: 7 } : p)) });
+  assert.ok(bumped.includes("Archive &amp; Data Pack — $7") && !bumped.includes("Archive &amp; Data Pack — $5"), "no hardcoded price");
+  assert.ok(toHashnodeWidget(cfgWithBuy) === toHashnodeWidget(cfgWithBuy), "deterministic");
 });
