@@ -33,8 +33,8 @@
       "reach": "high",
       "cost": "free",
       "quota": "原创数据帖 ≤2 篇/周；outreach 评论见 config.outreach",
-      "next": "5419241 已改标题+标签（mcp/claude/cursor/ai，2027-01-01 03:20 CST）；01-01 12:00 后首轮复检阅读与回站，01-04 终检；下次原创额度 2027-01-04（12 月月度聚合帖 canonical /monthly/2026-12.html）；outreach 配额下次 2027-01-04T23:46Z。",
-      "lastActionAt": "2026-12-31T19:20:00Z"
+      "next": "5419241 标题+标签已改（mcp/claude/cursor/ai），6 条链接 utm_content 已规范为 article-5419241；01-04 终检阅读（现 1）。下次原创额度 2027-01-04（12 月月度聚合帖 canonical /monthly/2026-12.html），新文 utm_content 自动用 article-<id>；outreach 配额下次 2027-01-04T23:46Z。",
+      "lastActionAt": "2027-01-01T00:28:00Z"
     },
     {
       "id": "github",

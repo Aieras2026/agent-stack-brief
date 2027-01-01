@@ -53,6 +53,26 @@ async function post(article) {
   }
   const created = await res.json();
   console.log(`[devto] published: ${created.url} (id ${created.id})`);
+  return created;
+}
+
+// The article id only exists after POST, so a freshly published post is first rendered with a
+// provisional slug-based utm_content and then rewritten to the canonical `article-<id>` placement
+// (the same value scripts/apply-utm.mjs uses for every other article).
+async function normalizeUtmContent(id, bodyWithoutH1) {
+  const content = `article-${id}`;
+  const md = ensureCta(attributeMarkdown(bodyWithoutH1, cfg, { source: "devto", content }), cfg, { source: "devto", content });
+  const res = await fetch(`https://dev.to/api/articles/${id}`, {
+    method: "PUT",
+    headers: { "api-key": key, "content-type": "application/json" },
+    body: JSON.stringify({ article: { body_markdown: md } }),
+  });
+  if (!res.ok) {
+    console.warn(`[devto] utm_content normalisation failed HTTP ${res.status}; links keep the provisional placement`);
+    return false;
+  }
+  console.log(`[devto] utm_content normalised -> ${content}`);
+  return true;
 }
 
 const articleFile = arg("article");
@@ -68,7 +88,8 @@ if (articleFile) {
   const bodyWithoutH1 = raw.replace(/^#\s+.+\r?\n+/, "");
   // Neutral UTM on every link back to the site or shop + the fixed free/paid CTA block.
   const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
-  const utmContent = arg("utm-content") || `article-${slug}`;
+  const explicitContent = arg("utm-content");
+  const utmContent = explicitContent || `article-${slug}`;
   const body = ensureCta(attributeMarkdown(bodyWithoutH1, cfg, { source: "devto", content: utmContent }), cfg, { source: "devto", content: utmContent });
   const firstParagraph =
     bodyWithoutH1
@@ -91,7 +112,8 @@ if (articleFile) {
   const canonical = arg("canonical");
   const payload = { title, body_markdown: body, description, tags };
   if (canonical !== "none") payload.canonical_url = canonical || cfg.siteUrl;
-  await post(payload);
+  const created = await post(payload);
+  if (!explicitContent && created?.id) await normalizeUtmContent(created.id, bodyWithoutH1);
 } else {
   const now = Date.now();
   const since = now - 7 * 24 * 3600 * 1000;

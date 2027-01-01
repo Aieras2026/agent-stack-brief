@@ -69,3 +69,9 @@ test("UTM parameter names are not hardcoded in rendering or publishing modules",
     assert.ok(!src.includes("utm_source="), `${f} must go through src/attribution.mjs`);
   }
 });
+
+test("new DEV posts use article-<id> as utm_content (normalised after creation)", () => {
+  const src = readFileSync(new URL("../scripts/publish-devto.mjs", import.meta.url), "utf8");
+  assert.ok(src.includes("`article-${created.id}`") || src.includes("article-${id}"), "must rewrite placement to article-<id> once the id exists");
+  assert.ok(src.includes("normalizeUtmContent(created.id"), "post() result must feed the normaliser");
+});
