@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T02:40:00Z",
+  "updatedAt": "2027-01-01T08:20:00Z",
   "owner": "Agent Stack Brief (A 线)",
   "policy": {
     "zeroBudget": true,
@@ -92,6 +92,30 @@
       "next": "2027-01-01 起复检是否上架（站内搜 agent-stack-deploy）；14 天内未出现则不重复提交；下一个目录 Glama（先查是否已自动收录）或 PulseMCP；每渠道只提 1 次。"
     },
     {
+      "id": "pulsemcp",
+      "name": "Pulse MCP — MCP servers directory",
+      "url": "https://www.pulsemcp.com/",
+      "utmSource": "pulsemcp",
+      "status": "pending",
+      "owner": "ai",
+      "reach": "medium",
+      "cost": "free",
+      "after": "2027-01-01 探测：/servers/agent-stack-deploy 返回 403（Cloudflare 拦 curl，需浏览器会话勘查，未确认是否已从官方 Registry 自动同步）。",
+      "next": "Q1 之后，或 Glama 被登录墙拦住时同轮改投（Q2）：只做一次表单交互（该站明确反自动抓取，不抓页面）；被登录 / 反自动化拦即记 blocked，不绕过。"
+    },
+    {
+      "id": "glama",
+      "name": "Glama — MCP servers directory",
+      "url": "https://glama.ai/mcp/servers",
+      "utmSource": "glama",
+      "status": "pending",
+      "owner": "ai",
+      "reach": "high",
+      "cost": "free",
+      "after": "2027-01-01 16:13 CST 只读探测：https://glama.ai/mcp/servers/Airea2026/agent-stack-deploy 与 /@Airea2026/agent-stack-deploy 均 404 → 未被自动收录；官方 MCP Registry 0.2.0/0.3.0/0.4.0 在列。",
+      "next": "2027-01-02 12:00 CST 后（外发窗口 + 日限解除）做 Q1：提交 agent-stack-deploy；登录墙 / 需 GitHub OAuth 提交即记 blocked 并在同轮改投 Q2 PulseMCP；每渠道只提 1 次。"
+    },
+    {
       "id": "bluesky",
       "name": "Bluesky — project account",
       "url": "https://bsky.app/",
@@ -155,8 +179,8 @@
       "reach": "medium",
       "cost": "free",
       "needsUser": "无（已由 AI 自主运营：会话在 .workbuddy/pw/dailydev-chrome，GitHub 登录，账号 Ai Era @aiera，不入库）。",
-      "after": "2027-01-01 10:02 CST 已发布第 1 帖（Free form，Everyone）：标题「I counted the official MCP registry: 6,813 servers, 91% remote, and a third of local packages need input」+ 正文数据点 + 回站链接（utm_source=dailydev&utm_content=dailydev-post-deploy-kit），帖子 https://daily.dev/posts/i-counted-the-official-mcp-registry-6-813-servers-91-remote-and-a-third-of-local-packages-need-i-udpk6jkmn （公开访问 200 且含链接）；脚本 .workbuddy/pw/dailydev-post.mjs（--apply 发布）；平台提示 AI 生成内容曝光有限，帖内如实说明数据来源。",
-      "next": "7 日内复核：帖子 views/upvotes/comments（登录态 Playwright 读）、GoatCounter utm_source=dailydev 回站与 outbound/product-* 点击；复检 2027-01-08；新原创/新文同步可复用 dailydev-post.mjs（每次新帖占当日外发配额 1）。",
+      "after": "2027-01-01 10:02 CST 已发布第 1 帖（Free form，Everyone）：标题「I counted the official MCP registry: 6,813 servers, 91% remote, and a third of local packages need input」+ 正文数据点 + 回站链接（utm_source=dailydev&utm_content=dailydev-post-deploy-kit），帖子 https://daily.dev/posts/i-counted-the-official-mcp-registry-6-813-servers-91-remote-and-a-third-of-local-packages-need-i-udpk6jkmn （公开访问 200 且含链接）；脚本 .workbuddy/pw/dailydev-post.mjs（--apply 发布）；平台提示 AI 生成内容曝光有限，帖内如实说明数据来源。 首日复检（2027-01-01 16:13 CST，发帖约 6h，登录态 playright 只读）：帖子 24 impressions / 0 评论 / 0 赞；GoatCounter campaigns 空、toprefs 无 daily.dev → 0 回站。",
+      "next": "7 日内复核（2027-01-08）：帖子 impressions / upvotes / 评论 + GoatCounter utm_source=dailydev 回站与 outbound/product-* 点击；首日 24 impressions 说明帖子有曝光但无点击，复检时若仍 0 回站则改帖内链接位置/文案（链接现只在正文末尾）。新帖复用 dailydev-post.mjs，每次新帖占当日外发配额 1。",
       "lastActionAt": "2027-01-01T02:05:00Z"
     },
     {
