@@ -1,9 +1,9 @@
 {
   "brand": "Agent Stack Brief",
-  "generatedAt": "2027-01-01T01:23:19.558Z",
+  "generatedAt": "2027-01-01T02:26:42.504Z",
   "window": {
-    "since": "2026-12-31T01:23:19.558Z",
-    "until": "2027-01-01T01:23:19.558Z"
+    "since": "2026-12-31T02:26:42.504Z",
+    "until": "2027-01-01T02:26:42.504Z"
   },
   "sections": {
     "mcp": {
@@ -23,11 +23,19 @@
       "items": [
         {
           "name": "mcp-remote",
-          "version": "0.21.3",
+          "version": "0.21.4",
           "description": "Remote proxy for Model Context Protocol, allowing local-only clients to connect to remote servers using oAuth",
-          "updated": "2027-01-01T01:14:57.847Z",
+          "updated": "2027-01-01T02:19:12.854Z",
           "weekly": 2543628,
           "url": "https://www.npmjs.com/package/mcp-remote"
+        },
+        {
+          "name": "eve",
+          "version": "1.33.0",
+          "description": "Filesystem-first framework for durable backend AI agents. Run `eve init <name> --non-interactive` first to create a new project (scaffolds…",
+          "updated": "2027-01-01T01:34:34.164Z",
+          "weekly": 1820734,
+          "url": "https://www.npmjs.com/package/eve"
         },
         {
           "name": "@upstash/context7-mcp",
