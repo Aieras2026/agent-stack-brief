@@ -523,3 +523,12 @@
 - **C 线边界**：C 线 11 篇的密度与模板问题不在 A 线权限内（不改、不删、不评）；本规则只约束 A 线自己的发布节奏与模板。
 - **2027-01-01 22:48 CST 用户确认「已经让 C 线自纠」**：账号级密集发布风险移交 C 线自行处理；A 线不再重复提醒此项，仅按 benchmark 只读观察 C 线公开指标。同刻公开 API 只读复核 `GET /api/articles?username=ai-era&per_page=30`：账号公开文章由 15 篇降为 **11 篇 = A 线 4 + C 线 7**（C 线 4 篇已由 C 线侧下架/删除，未触碰、未评、未查订单）；A 线 4 篇（5390708 / 5400264 / 5409505 / 5419241）均在列、指标未变。
 
+## 账号可自由操作审计（2027-01-01 23:55 CST，用户「有账号，但你们不能自由操作也不行。」）
+
+- **原则**：渠道只按「agent 能否不靠人自由操作」计数。有账号 ≠ 渠道；agent 没实际操作过的账号不计入渠道矩阵，不写进成功路径。
+- **实测（`.workbuddy/pw/accounts-check.mjs`，2027-01-01 23:52 CST）**：agent 侧 **9/9 全部可用、无需重新登录**——GitHub（git credential，`Airea2026`）、npm（token，`aires2026`）、dev.to API（api-key，`ai-era`）、GoatCounter（只读 token）、Pocketsflow（API key）、dev.to 评论/回复（browser `devto-profile`，/dashboard 已登录）、daily.dev（browser `dailydev-chrome`）、Hashnode 编辑器（browser `dailydev-chrome`，Drafts 0 / Published 4）、Glama（browser `dailydev-chrome`，Add Server 可见）。Actions 健康：主仓最近 digest success，deploy 仓 success。
+- **不能自由操作的 6 个（均为用户本人账号，本机无会话）**：`hn` / `reddit` / `x` / `producthunt` / `v2ex` / `juejin` —— `human-login.mjs --check` 全部 NO（no profile）。
+- **一次性授权通道（新增）**：`.workbuddy/pw/human-login.mjs`。用户在本机执行一次 `node .workbuddy/pw/human-login.mjs --channel=hn`（可换 reddit/x/producthunt/v2ex/juejin），在弹出的 Chrome 窗口自行登录，脚本检测到已登录后关闭，会话保存到 `.workbuddy/pw/<渠道>-profile`（仅本地、不入库、密码不经过 agent）；之后 `node .workbuddy/pw/human-login.mjs --channel=<渠道> --check` 返回 YES，即视为**凭据已就绪**，agent 可无头自由操作（`owner` 改 ai、channels.json 写 lastActionAt、按外发配额执行）。
+- **边界（不放松）**：HN 无发帖 API，发帖走网页表单，仍只在首单/强数据期发 1 次 Show HN；Reddit 优先用 OAuth API（用户建 script app 给 client id/secret）、先读 r/mcp 版规、每子版每周 ≤1 帖；X 优先免费档 API 凭据；不刷评、不群发、不绕过验证码/2FA，遇挑战即停记 blocked。
+- **渠道矩阵变化**：6 个用户账号渠道在 `channels.json` 增加 `loginHandoff` 字段与 `next` 一句（一条命令 + 约 1 分钟）；会话 provision 之前状态仍为 needs_user（跳过，每周最多提醒 1 次）。
+

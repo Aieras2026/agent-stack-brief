@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T16:05:00Z",
+  "updatedAt": "2027-01-01T16:00:00Z",
   "owner": "Agent Stack Brief (A 线)",
   "policy": {
     "zeroBudget": true,
@@ -154,7 +154,9 @@
       "cost": "free",
       "needsUser": "按之前约定由用户本人发帖（可给账号凭据则由我运营，但需先读版规、养号）。我可提供：可直接粘贴的帖子草稿、实测数据、回复素材。",
       "after": "发 1 篇「6 个免费 MCP server 实测 71 tools / 94,748 schema chars」或回答配置问题；每子版每周 ≤1 帖。",
-      "next": "等用户确认发帖时间或提供账号。"
+      "next": "若要启用：用户在本机执行 `node .workbuddy/pw/human-login.mjs --channel=reddit` 在弹出的 Chrome 窗口登录一次（约 1 分钟，密码不经过 agent）；会话仅存本地 .workbuddy/pw/ 不入库，之后 agent 可无头自由操作（--check 验证）。未 provision 前按 needs_user 跳过。 优先走 Reddit OAuth API（用户建 script app 后给 client id/secret，免费档 100 QPM）；网页会话发帖需先读 r/mcp 版规，每子版每周 ≤1 帖，不刷评。",
+      "loginHandoff": "node .workbuddy/pw/human-login.mjs --channel=reddit",
+      "loginHandoffNote": "user signs in once in the agent-managed profile (.workbuddy/pw/<id>-profile); then agent operates headless; cookies stay local"
     },
     {
       "id": "hn",
@@ -167,7 +169,9 @@
       "cost": "free",
       "needsUser": "用户本人账号发 Show HN（我写标题/正文/首评素材）；没有账号就先养号。",
       "after": "首单或达到强数据期时发 1 次 Show HN；不重复提交。",
-      "next": "等用户决定。"
+      "next": "若要启用：用户在本机执行 `node .workbuddy/pw/human-login.mjs --channel=hn` 在弹出的 Chrome 窗口登录一次（约 1 分钟，密码不经过 agent）；会话仅存本地 .workbuddy/pw/ 不入库，之后 agent 可无头自由操作（--check 验证）。未 provision 前按 needs_user 跳过。 HN 无发帖 API，发帖走网页表单（Show HN 文案与首评由 agent 写好）；仍只在首单/强数据期发 1 次，不重复提交。",
+      "loginHandoff": "node .workbuddy/pw/human-login.mjs --channel=hn",
+      "loginHandoffNote": "user signs in once in the agent-managed profile (.workbuddy/pw/<id>-profile); then agent operates headless; cookies stay local"
     },
     {
       "id": "dailydev",
@@ -194,7 +198,9 @@
       "cost": "free",
       "needsUser": "账号 + 安排上线日；我准备英文文案、5 张图与首评素材。",
       "after": "上线当天发 1 次，观察回站。",
-      "next": "候选（首单或有独立工具口碑后）。"
+      "next": "若要启用：用户在本机执行 `node .workbuddy/pw/human-login.mjs --channel=producthunt` 在弹出的 Chrome 窗口登录一次（约 1 分钟，密码不经过 agent）；会话仅存本地 .workbuddy/pw/ 不入库，之后 agent 可无头自由操作（--check 验证）。未 provision 前按 needs_user 跳过。 上线前 agent 备好英文文案、5 图与首评；上线当天只发 1 次。",
+      "loginHandoff": "node .workbuddy/pw/human-login.mjs --channel=producthunt",
+      "loginHandoffNote": "user signs in once in the agent-managed profile (.workbuddy/pw/<id>-profile); then agent operates headless; cookies stay local"
     },
     {
       "id": "juejin",
@@ -207,7 +213,9 @@
       "cost": "free",
       "needsUser": "账号 / 创作 token；我可出中文译文与实测数据帖。",
       "after": "同步 1–2 篇中文实测文，带 utm_source=juejin。",
-      "next": "等用户账号。"
+      "next": "若要启用：用户在本机执行 `node .workbuddy/pw/human-login.mjs --channel=juejin` 在弹出的 Chrome 窗口登录一次（约 1 分钟，密码不经过 agent）；会话仅存本地 .workbuddy/pw/ 不入库，之后 agent 可无头自由操作（--check 验证）。未 provision 前按 needs_user 跳过。 同步 1–2 篇中文实测帖，带 utm_source=juejin。",
+      "loginHandoff": "node .workbuddy/pw/human-login.mjs --channel=juejin",
+      "loginHandoffNote": "user signs in once in the agent-managed profile (.workbuddy/pw/<id>-profile); then agent operates headless; cookies stay local"
     },
     {
       "id": "v2ex",
@@ -220,7 +228,9 @@
       "cost": "free",
       "needsUser": "账号（新号限制多）；我出文案与数据。",
       "after": "分享 1 次开源 CLI，带 UTM；不刷帖。",
-      "next": "低优先。"
+      "next": "若要启用：用户在本机执行 `node .workbuddy/pw/human-login.mjs --channel=v2ex` 在弹出的 Chrome 窗口登录一次（约 1 分钟，密码不经过 agent）；会话仅存本地 .workbuddy/pw/ 不入库，之后 agent 可无头自由操作（--check 验证）。未 provision 前按 needs_user 跳过。 低优先；新号限制多，最多 1 次分享。",
+      "loginHandoff": "node .workbuddy/pw/human-login.mjs --channel=v2ex",
+      "loginHandoffNote": "user signs in once in the agent-managed profile (.workbuddy/pw/<id>-profile); then agent operates headless; cookies stay local"
     },
     {
       "id": "x",
@@ -233,7 +243,9 @@
       "cost": "free/paid",
       "needsUser": "X 账号；Pocketsflow 营销工作室目前 X 为 locked（free 计划不可用，需在后台连接且 PF 的 X 发布为付费能力——不买）。若用户有 X 账号可给 API 凭据（免费档可发帖）。",
       "after": "自动发 Release/新文短帖，带 utm_source=x。",
-      "next": "低优先（需用户账号；零预算不买 PF 付费计划）。"
+      "next": "若要启用（二选一）：① 用户给 X 免费档 API 凭据（可发帖，最合规）；② 用户在本机执行 `node .workbuddy/pw/human-login.mjs --channel=x` 在弹出的 Chrome 窗口登录一次（约 1 分钟，密码不经过 agent）；会话仅存本地 .workbuddy/pw/ 不入库，之后 agent 可无头自由操作（--check 验证）。未 provision 前按 needs_user 跳过。 仅发 Release/新文短帖，带 utm_source=x，不群发。",
+      "loginHandoff": "node .workbuddy/pw/human-login.mjs --channel=x",
+      "loginHandoffNote": "user signs in once in the agent-managed profile (.workbuddy/pw/<id>-profile); then agent operates headless; cookies stay local"
     },
     {
       "id": "tensorblock",
