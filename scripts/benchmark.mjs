@@ -5,6 +5,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { median, peerStats, topTags } from "../src/peerbaseline.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const cfg = JSON.parse(readFileSync(path.join(root, "config.json"), "utf8"));
@@ -117,7 +118,31 @@ function agg(line) {
   };
 }
 
-const out = { checkedAt: new Date().toISOString(), lineA: agg("A"), lineC: agg("C"), rows };
+// Absolute peer baseline: what a tag's top-7-day feed actually looks like, so "A vs C" can never
+// again be read as progress (both sit near zero). Read-only public API; network failure -> null.
+async function fetchPeer(tags) {
+  const seen = new Set();
+  const pooled = [];
+  const byTag = {};
+  for (const tag of tags) {
+    try {
+      const list = await getJson(`https://dev.to/api/articles?tag=${encodeURIComponent(tag)}&top=7&per_page=30`);
+      const fresh = (Array.isArray(list) ? list : []).filter((x) => x && x.id && !seen.has(x.id));
+      fresh.forEach((x) => seen.add(x.id));
+      byTag[tag] = peerStats(fresh);
+      pooled.push(...fresh);
+    } catch (e) {
+      byTag[tag] = { error: String(e.message || e) };
+    }
+  }
+  return { tags, byTag, pooled: peerStats(pooled) };
+}
+
+const peerTags = topTags(rows.filter((r) => r.line === "A").map((r) => r.tags), 3);
+const peer = peerTags.length ? await fetchPeer(peerTags) : { tags: [], byTag: {}, pooled: peerStats([]) };
+const aMedianReactions = median(rows.filter((r) => r.line === "A").map((r) => r.reactions));
+
+const out = { checkedAt: new Date().toISOString(), lineA: agg("A"), lineC: agg("C"), peer, rows };
 
 if (process.argv.includes("--json")) {
   console.log(JSON.stringify(out, null, 2));
@@ -128,6 +153,14 @@ if (process.argv.includes("--json")) {
   console.log(`  A: ${a.posts} posts | views ${a.views} (avg ${a.viewsPerPost}) | reactions ${a.reactions} | comments ${a.comments} | reading median ${a.medianReadingMin}m | ${a.postsPerDay}/day | UTM own-links ${a.utmOwnLinks}/${a.ownLinks} (${a.utmPosts}/${a.posts} posts) | self-canonical ${a.selfCanonicalPosts}/${a.posts} | extLinks/post ${a.avgExtLinks}`);
   console.log(`  C: ${c.posts} posts | views ${c.views} (avg ${c.viewsPerPost}) | reactions ${c.reactions} | comments ${c.comments} | reading median ${c.medianReadingMin}m | ${c.postsPerDay}/day | UTM own-links ${c.utmOwnLinks}/${c.ownLinks} (${c.utmPosts}/${c.posts} posts) | self-canonical ${c.selfCanonicalPosts}/${c.posts} | extLinks/post ${c.avgExtLinks}`);
   console.log(`  views ratio A/C: ${c.viewsPerPost ? (a.viewsPerPost / c.viewsPerPost).toFixed(1) : "n/a"}x per post`);
+  const pp = peer.pooled;
+  if (pp.n) {
+    const gap = pp.medianReactions ? (aMedianReactions / pp.medianReactions).toFixed(2) : "n/a";
+    console.log(`  peer baseline: tags ${peer.tags.join("/")} top-7d n=${pp.n} | median reactions ${pp.medianReactions} | median comments ${pp.medianComments} | ${Math.round((pp.zeroReactionShare || 0) * 100)}% of peer posts have 0 reactions`);
+    console.log(`  peer gap: A median reactions ${aMedianReactions} = ${gap}x of peer median (the A/C ratio above is diagnostic only - both lines sit far below peer)`);
+  } else {
+    console.log(`  peer baseline: unavailable (network or empty feed) - A vs C ratio is NOT a growth signal`);
+  }
   for (const r of rows.sort((x, y) => x.line.localeCompare(y.line) || new Date(x.publishedAt) - new Date(y.publishedAt))) {
     console.log(`  [${r.line}] ${r.id} ${String(r.views ?? "?").padStart(3)}v ${r.reactions}r ${r.comments}c ${r.readingMin}m utm=${r.utmOwnLinks}/${r.ownLinks} selfCanon=${r.canonicalSelf ? "y" : "n"} links=${r.extLinks} | ${r.title.slice(0, 78)}`);
   }

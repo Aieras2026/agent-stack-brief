@@ -138,6 +138,19 @@
 
 **未做 / 边界**：kit 授权仍为荣誉制（无 license key 校验）。
 
+## 反自欺规则修正（2027-01-01 16:22 CST，用户「你自己找问题并修正问题」）
+
+**复盘事实（4.24 天：16 轮巡检、148 commit、490 行 STATE；0 单、0 UTM 点击、产品文 5419241 发 32h 仅 1 阅读、7 日 16 回站中 14 direct）**：根因不是渠道少 / 曝光少 / CTA 差，而是「把可控动作当有效动作」+「没有需求证据 + 不在场」。规则改如下（与 `playbooks/TRAFFIC.md` §4 反自欺闸门同步）：
+
+1. **动作必须带可证伪假设 + 市场指标**（回站 / 结账 / 付费订单 / benchmark `peer gap` 四选一），写明阈值与观察窗；禁止用「自查通过」「文档上线」「元数据补齐」当预期指标。
+2. **零访客动作不算动作**：README / llms.txt / CTA 措辞 / 修自查脚本 / 审计项只在有阻塞证据时做，记「维护」，不占配额，不得用来填「本轮动作」。
+3. **无可证伪假设 → 记「本轮无动作：无新假设」**，不硬凑。
+4. **A/C 对比不作成绩**：`benchmark.mjs` 先看 `peer gap`（A 线中位反应 vs 同标签 top-7d 中位。01-01 首测：tags ai/mcp/devtools，n=87，peer 中位反应 3 / 评论 6，A 线中位反应 0）；A/C 6.0x 仅诊断。连续 7 天 peer gap 无改善 → 换渠道或换选题，不改文案。
+5. **选题只从需求侧来**：先有真实提问 / 报错 / 搜索词（dev.to 评论、GitHub issue、tag 榜），再写文章；不再写「我统计了 X」式自供帖。
+6. **单渠道在场优先于多平台各发一次**：渠道动作前先看该渠道最近一次是否带来 ≥1 回站，没有就换场，不叠加新平台。
+
+**暂不执行（需用户拍板，属商业决定）**：产品线收缩——停 $1 PWYW 支持档、只保留 $1→$9 的单一付费提供。本轮只做规则、测量与 01-02 需求侧动作准备。
+
 ## 动作台账（2026-12-31 起，每次巡检一行）
 
 | 时间（CST） | Gap 证据 | 动作 | 预期指标 | 复检日 / 结果 |
@@ -161,6 +174,7 @@
 | 2027-01-01 10:35 | 用户「我给你 api，你自己操作」：Hashnode API 已 301 停用（gql.hashnode.com → 公告，读写均需 Pro），gql-beta.hashnode.com 可 introspection 但 publishPost 返回 FORBIDDEN（Publication does not have an active Pro plan）；免费只有网页编辑器可用 | ① 写 `scripts/hashnode-sync.mjs`（token 读 `.workbuddy/hashnode.txt`；`--check` → me = Ai Era / 1 个 publication `agent-stack-brief`；body 用 `attributeMarkdown` 把自链改为 utm_source=hashnode&utm_content=article-<id>，canonical=dev.to 原文）与 `test/hashnode.test.mjs`（`npm test` 59 通过）；② 改用已登录 Chrome 会话（`.workbuddy/pw/dailydev-chrome`，headless）走网页编辑器：`.workbuddy/pw/hashnode-publish.mjs` 新建草稿 → 标题 / 副标题 / Markdown 正文 / 4 标签 / SEO 描述 / Canonical（填后 Tab 等 2s 才提交；首篇因未等导致 canonical 丢失，已 Update 补写并复核）→ Publish；③ A 线 4 篇全部发布到 aieras.hashnode.dev：5409505（edit cmycd212q000002mp1uw936xf）、5390708（cmycdaujg000002p3789l3rg7）、5400264（cmycdcdvp000008lb3w8edc59）、5419241（cmycddsa7000102qsgaqqgvn6），逐篇重开 Update → Discovery 复核 canonical 为 dev.to 原文 | 7 日内 `utm_source=hashnode` 回站 ≥1 或 `outbound/product-*` 点击 ≥1；Hashnode 帖被引用/外链 | 2027-01-08 |
 | 2027-01-01 10:36 | 渠道矩阵：hashnode 由 needs_user → active（owner ai，网页编辑器路径）；`*.hashnode.dev` 本网络 TLS 重置，无法本机 curl 公开页，已由 hashnode.com/drafts「Published 4」+ 每篇 canonical 字段复核；API 路径（hashnode-sync.mjs）保留待 Pro。今日累计外发配额 1 已在 10:02 daily.dev 用掉，本次是存量 4 篇跨站同步（不新增原创），不占新帖名额；Glama / PulseMCP 仍顺延 01-02 12:00 CST。 |
 | 2027-01-01 16:16 | 阶段 1 `audit.mjs` 误报 BLOCKED：3 个 FAIL 全为本机 Node fetch 无响应（api.github.com / github.com），其中 `discovery/github-repo` 把「拿不到响应」报成「missing topics + homepage=null」，而 curl 只读复核 deploy 仓 10 个 topics 含 mcp / mcp-server / model-context-protocol、homepage=/deploy-kit.html 均已设置；不清掉误报，01-02 12:00 Glama/PulseMCP 目录提交会被 gate 假 FAIL 拦住。同期数据：npm 下载 12-31=1103 但 6 个版本均匀分布（0.0.0-stage 168 / 0.1.0 161 / 0.1.1 151 / 0.2.0 208 / 0.3.0 208 / 0.4.0 207）且 01-01=0、无 utm_source=npm 回站 → 镜像/爬虫拉取，非真实使用者；daily.dev 帖 6h 24 impressions / 0 评论 / 0 回站 | 阶段 7 bug 修复（skill `agent-stack-patrol/scripts/audit.mjs`，低风险、非外发）：① links 段 `must-exist` 与 `clickable-links` 把「无响应（status 0）」由 FAIL 改 WARN（未验证 ≠ 死链），仅 HTTP ≥400 判 FAIL；② `discovery/github-repo` 仅 HTTP 200 且返回仓库对象（有 full_name）时才判缺失，非 200 / 无 payload / 有 message 一律 WARN；复跑全量 audit：PASS 15 / WARN 3 / FAIL 0 → VERDICT READY；`--skip-network`：PASS 10 / WARN 0 / FAIL 0；回归核对：404→仍 FAIL、status 0→WARN | 01-02 12:00 CST 目录提交前 audit 直接 READY、无假 FAIL 阻塞；真实 HTTP 4xx/5xx 死链仍被拦；npm 下载改按「非自然流量」口径记录，不再当 traction | 2027-01-02 12:00 CST 提交前复跑 audit；01-02 起看 npm 下载是否回落至个位（回落=镜像爬虫，持续=真实） |
+| 2027-01-01 16:22 | 用户质询「访问量越来越差了，有深刻反思没有」→ 4.24 天 16 轮 148 commit / 0 单 / 0 UTM 点击；产品文 5419241 发 32h 仅 1 阅读；A/C 6.0x 是「两个失败比大小」；benchmark 首测 peer baseline：ai/mcp/devtools top-7d n=87 中位反应 3、A 线 0 | 规则与测量修正（非外发；零访客动作不计动作）：① `src/peerbaseline.mjs` + `benchmark.mjs` 输出 `peer gap`、A/C 标 `diagnostic only`，含反向断言测试；② STATE / TRAFFIC §4 写入反自欺闸门 6 条；③ 01-02 需求侧动作准备（`.workbuddy/demand-2027-01-01.md`） | 01-02 起台账只允许出现「假设→市场指标→阈值→窗口」的动作；README/llms.txt/自查修复类充数动作 = 0 条 | 复检 2027-01-11（D14，按 peer gap 是否改善决定换渠道/换选题） |
 
 ## 首单计时
 
@@ -425,6 +439,7 @@
 | 2027-01-01 00:19 UTC | 0 | 0 | 08:19 CST 巡检（00:00–11:59 窗口，监控 + 归因修复）：付费 SKU 实时 paid=0 / $0（checked 00:19:12Z），首单未出现；未到闸门（D14 01-11 / D30 01-27 / 硬截止 02-26）。**零引入根因核查**：GoatCounter 最后命中 12-31 15:00Z → 9.3h 为 0；7 日 15 次＝13 直接+1 Google+1 dev.to，campaigns 0、无 github/npm 引荐；Pocketsflow 6 日 22 访问/22 浏览/1 结账/0 支付（direct 21、devto 1；Support 8 访 1 结账、Sample 7、Starter 5、Deploy Kit 5、Archive 4）；GitHub traffic brief 8 浏览/1 unique、deploy 0/0；dev.to A 线 4 篇 72 阅读 24h 零增长，5419241 33h 仅 1 阅读（mcp 7 日榜 #749、claude #802、cursor #27）；npm 下载未索引；评论无新增（NEEDS-REPLY 无）；动作见「动作台账」2027-01-01 08:35 行 |
 | 2027-01-01 01:20 UTC | 0 | 0 | 09:20 CST 巡检（00:00–11:59 窗口，监控 + 1 个低风险发现面动作）：付费 SKU 实时 paid=0 / $0（watch-orders，metrics checkedAt 2027-01-01T01:19:34Z），首单未出现；未到闸门（day 4；D14 01-11 / D30 01-27 / 硬截止 02-26）；主仓最近 8 次 Actions 全 success；deploy 仓最近 8 次 1 次 failure 为 12-31 13:56Z 的 0.3.0 首推 Registry 422（13:57Z 起已修复，0.4.0 run success），无需处理；A 线 4 篇无新评论（5390708 4 停 42dfe；5400264 0；5409505 4 停我方 435jj；5419241 0），账号未映射 5 篇均属 C 线未触碰；**GoatCounter today=0 / last7d=15**（/agent-stack-brief 7、archive/2026-12-29 6、archive/2026-12-28 1、signals 1；12-31 收 3，01-01 至今 0）；**产品点击事件 0 条**（埋点起 total=0）；npm latest=0.4.0、downloads 仍 n/a；官方 Registry 0.2–0.4 在列；mcpservers.org 未上架（404，审核中）；audit：本地检查全 PASS，2 个 FAIL 均为本机拉 github.com/registry release 超时（非真实死链，上轮同样）；benchmark：A 4 篇 72 阅读（26/21/24/1）/1 反应/8 评论/UTM 29/29；C 4 篇 12 阅读（0/0/10/2）/1 反应/2 评论/UTM 8/8；views 比 6.0x；outreach allowed=false（周 3/3、日 0/1，下次 2027-01-04T23:46Z）；动作见「动作台账」2027-01-01 09:20 行（out/llms.txt） |
 | 2027-01-01 08:16 UTC | 0 | 0 | 16:13 CST 巡检（12:00–23:59 窗口，今日外发配额已由 10:02 daily.dev 用掉 → 只做低风险动作）：付费 SKU 实时 paid=0 / $0（watch-orders 08:13:02Z），首单未出现；未到闸门（day 5；D14 01-11 / D30 01-27 / 硬截止 02-26）；Actions：主仓近 8 次全 success（heartbeat 53108377924 07:42Z / orders 53108184000 07:40Z / digest 53103175940 06:52Z）；deploy 仓近 10 次仅 12-31 13:56Z Registry 422 一次 failure，已修复（0.4.0 52980418066 success），无待修；A 线 4 篇无新评论（5390708 4 停 42dfe；5400264 0；5409505 4 停我方 435jj；5419241 0），未映射 5428293 等 6 篇均 C 线未触碰；**GoatCounter today=1 / last7d=16**（total_events=0；toprefs = 14 direct + 1 Google + 1 dev.to；campaigns 空 → 所有 UTM 链 0 点击）；**产品点击事件 0**；Pocketsflow 漏斗：12-31 11 访 / 0 结账（direct），01-01 1 访（direct）/ 0 结账，7 日 23 访 / 0 单；**npm downloads 2026-12-31=1103（6 个版本均匀 151–208，含 0.0.0-stage）→ 镜像/爬虫，非真实用户**，01-01=0，无 utm_source=npm 回站；官方 Registry 0.2/0.3/0.4 在列，Glama 404（未自动收录，两种 URL 形式均试）、mcpservers.org / PulseMCP 403（bot 拦截，需浏览器勘查）；daily.dev 帖 6h：24 impressions / 0 评论 / 0 回站；benchmark：A 4 篇 72 阅读（26/21/24/1）/ 1 反应 / 8 评论 / UTM 29/29 vs C 4 篇 12 阅读（0/0/10/2）/ UTM 8/8，6.0x（无变化）；outreach allowed=false（周 3/3，下次 2027-01-04T23:46Z）；audit 误报修复后 PASS 15 / WARN 3 / FAIL 0 → READY；动作见「动作台账」2027-01-01 16:16 行 |
+| 2027-01-01 08:24 UTC | 0 | 0 | 16:22 CST 用户质询后修正（非外发）：订单未变（0 / $0，30 分钟前 watch-orders 复核）；`benchmark.mjs` 新增 peer baseline：A 线 4 篇 72 阅读 / 中位反应 0 / 评论 8 vs 同标签 top-7d n=87 中位反应 3 / 评论 6 → peer gap 0.00x；A/C 6.0x 改标 diagnostic only；反自欺闸门入 STATE + TRAFFIC §4 + SKILL；01-02 12:00 CST 外发额度留给需求侧动作（不做 Glama） |
 
 ### 回复 5409505 新评论（2026-12-31 17:53–17:57 CST）
 
