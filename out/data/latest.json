@@ -1,9 +1,9 @@
 {
   "brand": "Agent Stack Brief",
-  "generatedAt": "2027-01-01T17:25:24.503Z",
+  "generatedAt": "2027-01-01T19:13:20.866Z",
   "window": {
-    "since": "2026-12-31T17:25:24.503Z",
-    "until": "2027-01-01T17:25:24.503Z"
+    "since": "2026-12-31T19:13:20.866Z",
+    "until": "2027-01-01T19:13:20.866Z"
   },
   "sections": {
     "mcp": {
@@ -30,10 +30,10 @@
         },
         {
           "name": "eve",
-          "version": "1.33.0",
+          "version": "1.34.0",
           "description": "Filesystem-first framework for durable backend AI agents. Run `eve init <name> --non-interactive` first to create a new project (scaffolds…",
-          "updated": "2027-01-01T01:34:34.164Z",
-          "weekly": 1820734,
+          "updated": "2027-01-01T17:36:33.193Z",
+          "weekly": 1844297,
           "url": "https://www.npmjs.com/package/eve"
         },
         {
@@ -43,14 +43,6 @@
           "updated": "2027-01-01T12:51:03.259Z",
           "weekly": 1744365,
           "url": "https://www.npmjs.com/package/agent-device"
-        },
-        {
-          "name": "@tanstack/ai-mcp",
-          "version": "1.6.0",
-          "description": "Host-side Model Context Protocol client for TanStack AI: discover and run MCP server tools, resources, and prompts in any adapter's chat()…",
-          "updated": "2026-12-31T18:29:30.783Z",
-          "weekly": 484725,
-          "url": "https://www.npmjs.com/package/@tanstack/ai-mcp"
         }
       ],
       "warnings": []
@@ -59,26 +51,17 @@
       "items": [
         {
           "repo": "modelcontextprotocol/registry",
-          "tag": "v1.8.68",
-          "name": "v1.8.68",
-          "url": "https://github.com/modelcontextprotocol/registry/releases/tag/v1.8.68",
-          "publishedAt": "2027-01-01T13:59:53Z",
+          "tag": "v1.8.69",
+          "name": "v1.8.69",
+          "url": "https://github.com/modelcontextprotocol/registry/releases/tag/v1.8.69",
+          "publishedAt": "2027-01-01T18:24:58Z",
           "prerelease": false
         }
       ],
       "warnings": []
     },
     "hn": {
-      "items": [
-        {
-          "title": "Show HN: Helios ADE, all your coding agents in single chat, across machines",
-          "url": "https://github.com/viditvidit/helios-ade",
-          "points": 5,
-          "comments": 0,
-          "hnUrl": "https://news.ycombinator.com/item?id=51135972",
-          "createdAt": "2026-12-31T17:36:35Z"
-        }
-      ],
+      "items": [],
       "warnings": []
     },
     "osv": {
@@ -92,7 +75,7 @@
           "url": "https://dev.to/aaryanrwt/devto-reviewers-kept-breaking-my-ai-coding-agent-guardrail-so-i-shipped-everything-they-caught-in-37in",
           "author": "Aaryan Rawat",
           "reactions": 6,
-          "comments": 5,
+          "comments": 8,
           "publishedAt": "2027-01-01T16:32:45Z"
         },
         {
@@ -108,15 +91,15 @@
           "url": "https://dev.to/smartkamel/i-measured-the-per-turn-token-tax-and-schema-stability-of-9-popular-mcp-servers-dnf",
           "author": "Aryan",
           "reactions": 5,
-          "comments": 11,
+          "comments": 12,
           "publishedAt": "2027-01-01T11:57:38Z"
         },
         {
           "title": "I asked Claude for a status pill. I ended up fixing my MCP server.",
           "url": "https://dev.to/khareapurv/i-asked-claude-for-a-status-pill-i-ended-up-fixing-my-mcp-server-28af",
           "author": "Apurv Khare",
-          "reactions": 2,
-          "comments": 3,
+          "reactions": 3,
+          "comments": 9,
           "publishedAt": "2027-01-01T07:25:41Z"
         }
       ],
