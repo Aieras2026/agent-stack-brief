@@ -394,6 +394,51 @@ export function toRobots(cfg) {
   return `User-agent: *\nAllow: /\n\nSitemap: ${siteBase(cfg)}/sitemap.xml\n`;
 }
 
+// llms.txt (llmstxt.org): a plain-Markdown map for AI crawlers and assistants that summarise or
+// recommend developer tools. Every page URL, product name, price and package name comes from
+// config so this file can never drift from the site or the store; no UTM here because the links
+// are read by machines, not clicked by humans.
+export function toLlmsTxt(cfg) {
+  const base = siteBase(cfg);
+  const brand = cfg.brand || "Agent Stack Brief";
+  const lines = [`# ${brand}`, "", `> ${cfg.tagline || ""}`, ""];
+  lines.push(
+    "## Daily issue",
+    `- [Today's issue](${base}/): one short, source-linked daily digest — new MCP servers, core releases, updated npm packages, advisories and discussions; every item links to its primary source.`,
+    `- [Archive](${base}/archive/): every past issue, one permanent page per day.`,
+    `- [Monthly rollups](${base}/monthly/): distinct items across each month's issues.`,
+    `- [Signals](${base}/signals.html): cross-issue tally of npm packages by weekly downloads, new MCP servers, release cadence and advisories.`,
+    `- [Latest issue as JSON](${base}/data/latest.json) and [history.json](${base}/history.json): the same data, machine-readable.`,
+    `- [RSS](${base}/rss.xml)`,
+    ""
+  );
+  const npm = String(cfg.deploy?.npm || "").trim();
+  if (npm) {
+    const registry = cfg.deploy?.repoLabel ? `io.github.${cfg.deploy.repoLabel}` : "";
+    lines.push(
+      "## Agent Stack Deploy — free CLI, also runs as an MCP server",
+      `- [Deploy Kit page](${base}/deploy-kit.html): what the tool does, measured smoke-test numbers, and the free-vs-paid split.`,
+      `- Run it as a stdio MCP server: \`npx -y ${npm} mcp\`; CLI: \`npx ${npm} list | add | verify | doctor\`.`,
+      ...(cfg.deploy?.repo ? [`- [Source code](${cfg.deploy.repo}) — MIT; upstream servers are never bundled, copyright stays with their authors.`] : []),
+      ...(registry ? [`- Official MCP Registry name: \`${registry}\``] : []),
+      ""
+    );
+  }
+  const skus = (cfg.productLine || []).filter((p) => p && p.url);
+  if (skus.length) {
+    lines.push("## Support and offline packs (all reading is free)");
+    for (const p of skus) {
+      const price = p.paid ? `$${Number(p.priceUsd)}${p.model === "pwyw" ? "+" : ""}` : "free";
+      lines.push(`- [${p.name || p.slug || p.id}](${p.url}) — ${price}`);
+    }
+    lines.push("");
+  }
+  if (cfg.buyUrl) {
+    lines.push("## Optional", `- [Support the run](${cfg.buyUrl}): pay what you want, from $${Number(cfg.price?.minUsd ?? 1)}.`, "");
+  }
+  return `${lines.join("\n").trimEnd()}\n`;
+}
+
 // Evergreen monthly rollup: distinct items seen across every issue in a month, so search traffic
 // lands on a page that grows over time instead of a single dated issue.
 const MONTH_SECTIONS = [

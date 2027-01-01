@@ -1,0 +1,27 @@
+# Agent Stack Brief
+
+> A daily, source-linked changelog of the tools developers use to build and run AI agents.
+
+## Daily issue
+- [Today's issue](https://airea2026.github.io/agent-stack-brief/): one short, source-linked daily digest — new MCP servers, core releases, updated npm packages, advisories and discussions; every item links to its primary source.
+- [Archive](https://airea2026.github.io/agent-stack-brief/archive/): every past issue, one permanent page per day.
+- [Monthly rollups](https://airea2026.github.io/agent-stack-brief/monthly/): distinct items across each month's issues.
+- [Signals](https://airea2026.github.io/agent-stack-brief/signals.html): cross-issue tally of npm packages by weekly downloads, new MCP servers, release cadence and advisories.
+- [Latest issue as JSON](https://airea2026.github.io/agent-stack-brief/data/latest.json) and [history.json](https://airea2026.github.io/agent-stack-brief/history.json): the same data, machine-readable.
+- [RSS](https://airea2026.github.io/agent-stack-brief/rss.xml)
+
+## Agent Stack Deploy — free CLI, also runs as an MCP server
+- [Deploy Kit page](https://airea2026.github.io/agent-stack-brief/deploy-kit.html): what the tool does, measured smoke-test numbers, and the free-vs-paid split.
+- Run it as a stdio MCP server: `npx -y agent-stack-deploy mcp`; CLI: `npx agent-stack-deploy list | add | verify | doctor`.
+- [Source code](https://github.com/Airea2026/agent-stack-deploy) — MIT; upstream servers are never bundled, copyright stays with their authors.
+- Official MCP Registry name: `io.github.Airea2026/agent-stack-deploy`
+
+## Support and offline packs (all reading is free)
+- [Agent Stack Brief — Support & Kit](https://agent.pocketsflow.com/agent-stack-brief) — $1+
+- [Agent Stack Brief — Free Sample](https://agent.pocketsflow.com/agent-stack-brief-sample) — free
+- [Agent Stack Brief — Archive & Data Pack](https://agent.pocketsflow.com/agent-stack-brief-archive) — $5
+- [Agent Stack Deploy — Free Starter Kit](https://agent.pocketsflow.com/agent-stack-deploy-starter) — free
+- [Agent Stack Brief — Deploy Kit](https://agent.pocketsflow.com/agent-stack-deploy-kit) — $9
+
+## Optional
+- [Support the run](https://agent.pocketsflow.com/agent-stack-brief): pay what you want, from $1.

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { esc, toMarkdown, toHtml, toRss, counts, toArchiveIndex, toSitemap, toRobots, monthlyRollup, signalsRollup, toSignals, toMonthly, toMonthlyIndex, toDeployKit } from "../src/render.mjs";
+import { esc, toMarkdown, toHtml, toRss, counts, toArchiveIndex, toSitemap, toRobots, toLlmsTxt, monthlyRollup, signalsRollup, toSignals, toMonthly, toMonthlyIndex, toDeployKit } from "../src/render.mjs";
 import { utmUrl } from "../src/attribution.mjs";
 
 const root = new URL("../", import.meta.url);
@@ -168,6 +168,28 @@ test("archive index, sitemap and robots list every issue", () => {
 
   const rb = toRobots(cfg);
   assert.ok(rb.includes("Sitemap: https://airea2026.github.io/agent-stack-brief/sitemap.xml"));
+});
+
+test("llms.txt is an llmstxt.org map built from config: pages, free CLI/MCP server, every SKU", () => {
+  const txt = toLlmsTxt(cfg);
+  assert.ok(txt.startsWith(`# ${cfg.brand}\n\n> ${cfg.tagline}\n`), "h1 + blockquote summary");
+  const base = cfg.siteUrl.replace(/\/$/, "");
+  for (const page of ["/", "/archive/", "/monthly/", "/signals.html", "/data/latest.json", "/deploy-kit.html", "/rss.xml"]) {
+    assert.ok(txt.includes(`](${base}${page})`), `missing site page: ${page}`);
+  }
+  assert.ok(txt.includes(`npx -y ${cfg.deploy.npm} mcp`), "free MCP server command comes from config.deploy.npm");
+  assert.ok(txt.includes(`io.github.${cfg.deploy.repoLabel}`), "registry name derived from deploy.repoLabel");
+  for (const p of cfg.productLine) assert.ok(txt.includes(`](${p.url})`), `missing product: ${p.role}`);
+  const kit = cfg.productLine.find((p) => p.role === "deploy");
+  assert.ok(txt.includes(`](${kit.url}) — $${kit.priceUsd}`), "paid kit price comes from productLine");
+  assert.ok(!/utm_/.test(txt), "machine-readable file carries no tracking parameters");
+});
+
+test("llms.txt drops the CLI section when no npm package is configured and stays free of stale handles", () => {
+  const txt = toLlmsTxt({ ...cfg, deploy: { ...cfg.deploy, npm: "" } });
+  assert.ok(!txt.includes("stdio MCP server"));
+  assert.ok(txt.includes("## Support and offline packs"));
+  assert.ok(toLlmsTxt(cfg) === toLlmsTxt(cfg), "deterministic");
 });
 
 test("a clean issue reports every source as checked and carries no coverage warning", () => {

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T14:40:00Z",
+  "updatedAt": "2027-01-01T01:25:00Z",
   "owner": "Agent Stack Brief (A 线)",
   "policy": {
     "zeroBudget": true,
@@ -21,7 +21,9 @@
       "owner": "ai",
       "reach": "compounding",
       "cost": "free",
-      "next": "每日 digest CI 自动部署并提交 IndexNow；/deploy-kit.html 已改为「免费 doctor → $9 up/fix 脚本 + 6 集成配方」；保持 /、/deploy-kit.html、/archive/、rss.xml 200；跟踪 outbound/product-deploy* 与 cta/deploy-kit-top。"
+      "next": "每日 digest CI 自动部署；/llms.txt 与 6 页保持 200 并复核内容与 config 一致；跟踪 outbound/product-*、cta/deploy-kit-top 与 7 日内 AI 助手/LLM 回站；12:00 CST 后按队列 Q1 Glama → Q2 PulseMCP 做目录提交。",
+      "lastActionAt": "2027-01-01T01:20:00Z",
+      "after": "新增 /llms.txt（llmstxt.org 格式，由 config 生成：页面、免费 CLI/MCP server、5 个 SKU 与价格）；npm test 55 通过。"
     },
     {
       "id": "devto",

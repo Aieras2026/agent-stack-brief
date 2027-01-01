@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync, mkdirSync, copyFileSync, readdirSync, exis
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { collectAll } from "./sources.mjs";
-import { toMarkdown, toHtml, toRss, issueDate, counts, siteBase, summaryLine, toArchiveIndex, toSitemap, toRobots, monthlyRollup, toMonthly, toMonthlyIndex, signalsRollup, toSignals, toDeployKit } from "./render.mjs";
+import { toMarkdown, toHtml, toRss, issueDate, counts, siteBase, summaryLine, toArchiveIndex, toSitemap, toRobots, toLlmsTxt, monthlyRollup, toMonthly, toMonthlyIndex, signalsRollup, toSignals, toDeployKit } from "./render.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const cfg = JSON.parse(readFileSync(path.join(root, "config.json"), "utf8"));
@@ -81,6 +81,7 @@ const monthUrls = [
 
 writeFileSync(path.join(out, "sitemap.xml"), toSitemap(merged, cfg, monthUrls));
 writeFileSync(path.join(out, "robots.txt"), toRobots(cfg));
+writeFileSync(path.join(out, "llms.txt"), toLlmsTxt(cfg));
 writeFileSync(path.join(out, "rss.xml"), toRss(merged.map((h) => ({ ...h, title: `${cfg.brand} — ${h.date}` })), cfg));
 if (cfg.indexNowKey) writeFileSync(path.join(out, `${cfg.indexNowKey}.txt`), cfg.indexNowKey);
 const assetsDir = path.join(root, "assets");
@@ -98,5 +99,5 @@ for (const [k, sec] of Object.entries(digest.sections)) {
   if (sec.warnings?.length) console.warn(`[warn] ${k}: ${sec.warnings.join(" | ")}`);
 }
 console.log(
-  `[build] wrote out/digest-${date}.md, out/index.html, out/archive/${date}.html, out/archive/index.html, out/signals.html, out/data/latest.json, out/history.json, out/rss.xml, out/sitemap.xml, out/robots.txt`,
+  `[build] wrote out/digest-${date}.md, out/index.html, out/archive/${date}.html, out/archive/index.html, out/signals.html, out/data/latest.json, out/history.json, out/rss.xml, out/sitemap.xml, out/robots.txt, out/llms.txt`,
 );

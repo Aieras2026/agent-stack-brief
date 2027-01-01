@@ -38,6 +38,7 @@ Outputs under `out/`:
 | `history.json` | All issues, newest first |
 | `rss.xml` | Feed |
 | `sitemap.xml`, `robots.txt` | Crawler discovery for the archive and monthly rollups |
+| `llms.txt` | Plain-Markdown site map for AI crawlers and assistants (llmstxt.org): pages, the free CLI / MCP server, and the optional support packs; every name, price and URL comes from `config.json` |
 | `<indexNowKey>.txt` | IndexNow key file served at the site root (the key is public by design) |
 
 SEO metadata: issue pages carry schema.org `Article` JSON-LD and an RSS autodiscovery link; the archive and monthly pages carry `CollectionPage` JSON-LD; the signals page carries `Dataset` JSON-LD and points at `data/latest.json` as its data download.
