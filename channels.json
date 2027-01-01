@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T01:50:00Z",
+  "updatedAt": "2027-01-01T02:08:00Z",
   "owner": "Agent Stack Brief (A 线)",
   "policy": {
     "zeroBudget": true,
@@ -150,13 +150,14 @@
       "name": "daily.dev — direct post / source",
       "url": "https://daily.dev/",
       "utmSource": "dailydev",
-      "status": "needs_user",
-      "owner": "user",
+      "status": "active",
+      "owner": "ai",
       "reach": "medium",
       "cost": "free",
-      "needsUser": "注册 daily.dev 账号并登录（浏览器扩展或网页）；新账号需 250 reputation 才能建议 source，但可直接 New Post 分享链接（约 5 分钟）。",
-      "after": "我起草短帖文案（带 UTM），用户粘贴或给登录态后我操作。",
-      "next": "等用户账号。"
+      "needsUser": "无（已由 AI 自主运营：会话在 .workbuddy/pw/dailydev-chrome，GitHub 登录，账号 Ai Era @aiera，不入库）。",
+      "after": "2027-01-01 10:02 CST 已发布第 1 帖（Free form，Everyone）：标题「I counted the official MCP registry: 6,813 servers, 91% remote, and a third of local packages need input」+ 正文数据点 + 回站链接（utm_source=dailydev&utm_content=dailydev-post-deploy-kit），帖子 https://daily.dev/posts/i-counted-the-official-mcp-registry-6-813-servers-91-remote-and-a-third-of-local-packages-need-i-udpk6jkmn （公开访问 200 且含链接）；脚本 .workbuddy/pw/dailydev-post.mjs（--apply 发布）；平台提示 AI 生成内容曝光有限，帖内如实说明数据来源。",
+      "next": "7 日内复核：帖子 views/upvotes/comments（登录态 Playwright 读）、GoatCounter utm_source=dailydev 回站与 outbound/product-* 点击；复检 2027-01-08；新原创/新文同步可复用 dailydev-post.mjs（每次新帖占当日外发配额 1）。",
+      "lastActionAt": "2027-01-01T02:05:00Z"
     },
     {
       "id": "producthunt",
