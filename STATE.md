@@ -70,7 +70,7 @@
   - 动作优先级：a) 新评论即回；b) 有访问无点击 → 改首屏/文内 CTA/置顶产品链接/落地页文案；c) 有点击无订单 → 查定价/信任/结账与产品页；d) 高阅读低 UTM 点击 → 改该文标题/摘要/标签；e) 渠道单一或某渠道 3 次无回站 → 推进 `channels.json` 下一个 pending 渠道的一步；f) outreach（配额开放时）；g) 站内/README/仓库小优化。
   - 配额：外发类（新原创帖 / outreach / 新平台或清单提交）每日合计 ≤1 且仅 12:00–23:59 CST；原创 ≤2 篇/周；outreach 按 `config.outreach`；同一渠道提交 1 次即止；低风险站内/仓库优化 00:00–11:59 可做、同一改动不重复；没有合格动作就记「无合格动作 + 原因」，不硬凑。
   - 每次动作记入下方「动作台账」；每周一复盘同步更新 `channels.json` 状态与 §5 判定。
-- **渠道矩阵**（单一真相 `channels.json`、`playbooks/TRAFFIC.md` §3.1）：自主运营 = 站内 + dev.to + GitHub + **npm（2026-12-31 已发布 `agent-stack-deploy@0.1.1`，`npx` 入口可用）**；待用户 = Bluesky（P1）、Hashnode（P1）、daily.dev（P2）、Reddit/HN（P2）、Product Hunt/掘金/V2EX/X（P3）；待产品形态 = MCP 目录（只收 server，需评估给 CLI 加 `mcp` server 模式，不硬凑）。`utm_source` 取值以 `config.attribution.channels` 为准。
+- **渠道矩阵**（单一真相 `channels.json`、`playbooks/TRAFFIC.md` §3.1）：自主运营 = 站内 + dev.to + GitHub + **npm（2026-12-31 已发布 `agent-stack-deploy@0.1.1`，`npx` 入口可用）**；待用户 = ~~Bluesky（P1）~~（2027-01-01 实测本网络不可达 → blocked）、Hashnode（P1，免费仅手动粘贴+canonical，API 需 Pro $5/月不开通）、daily.dev（P2）、Reddit/HN（P2）、Product Hunt/掘金/V2EX/X（P3）；待产品形态 = MCP 目录（只收 server，需评估给 CLI 加 `mcp` server 模式，不硬凑）。`utm_source` 取值以 `config.attribution.channels` 为准。
 - **周节奏**：原创数据帖 ≤2 篇/周（周二 / 周五窗口或重大发布时临时使用，月度聚合帖优先占周一窗口）；月首发月度聚合帖（canonical 指向 /monthly/<YYYY-MM>.html）；每周一复盘。
 - **闸门执行**：2027-01-11（第 14 天）阅读无增长 → 改标题/标签重发；2027-01-27（第 30 天）仍 0 单 → 收缩期（每日 1 次巡检、停 outreach 与增量发文）；2027-02-26 硬截止仍 0 单 → 按 §自治权与停损 废止并留档。
 - **内容与合规底线**：只用真实数据；不写披露套话；不刷评、不改他人评论、不群发、不买量；新帖发布后同步 config.devtoCompare.aLine；改代码先 npm test。
@@ -480,4 +480,5 @@
 - 下线门槛（须同时满足 5 条）：① 发布 ≥7 天；② 阅读 ≤2 且 0 评论 0 反应；③ 不是任何站内页面的 canonical 目标；④ 已有替代文章承接同主题；⑤ 已做过一次标题/标签/UTM 修复且满 72h 复检。满足后只做 `PUT published:false`（unpublish，保留 URL 与草稿、可恢复）；**不做彻底删除**（dev.to 无删除 API、不可逆，且删了也换不回首轮曝光）。
 - 2027-01-01 08:32 CST 实测：5390708 26v/4c、5400264 21v/1r、5409505 24v/4c → 保留；5419241 1v/0c（发布 33h，03:20 已改标题标签、08:35 已规范 UTM）→ 01-04 终检；若仍 ≤2 阅读，不删不改标签，改走「01-04 月度聚合帖（新角度）+ 新旧互链」。
 - 用户配合项一次性清单由 AI 于 08:42 CST 给出（Bluesky / Reddit r/mcp / Hashnode / daily.dev 为 P1；npm token 约 2027-01-07 到期需续；X/掘金/V2EX/PH/HN 后置）。
+- 2027-01-01 09:45 CST：用户反馈 bsky.app 打不开，并给出 Hashnode 后台现状（publication `agent-stack-brief`，`aieras.hashnode.dev`，导航有 Upgrade / Dashboard）。核查结论：① Bluesky 全系 `bsky.app` / `api.bsky.app` / `public.api.bsky.app` / `bsky.social` 本网络全部超时（000，12s）→ `channels.json` bluesky 置 blocked/network，不再索取凭据；② Hashnode 免费 GraphQL API 已停用（`gql.hashnode.com` 301 → 公告《GraphQL API is moving to a paid offering》，读写均需 Pro $5/月）→ 按不花钱原则不开 Pro，免费路径改为用户手动粘贴 + 文章设置填「Originally published at」canonical（每篇约 3 分钟，无自动同步）；③ `*.hashnode.dev` 在本网络 TLS 被重置（ECONNRESET，多域名对照），发布后复核走 hashnode.com 帖子页或用户回传 URL；④ 已生成首篇待粘贴稿 `.workbuddy/hashnode/5409505-paste.md`（Registry 数据帖，9 条自链改为 `utm_source=hashnode&utm_content=article-5409505`，canonical=dev.to 原文），等用户粘贴发布后回传 URL，记 `channels.json` hashnode=submitted 并看 7 日内回站。
 

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T01:25:00Z",
+  "updatedAt": "2027-01-01T01:50:00Z",
   "owner": "Agent Stack Brief (A 线)",
   "policy": {
     "zeroBudget": true,
@@ -96,13 +96,14 @@
       "name": "Bluesky — project account",
       "url": "https://bsky.app/",
       "utmSource": "bluesky",
-      "status": "needs_user",
-      "owner": "user",
+      "status": "blocked",
+      "owner": "ai",
       "reach": "medium",
       "cost": "free",
-      "needsUser": "有账号则给 handle + app password（bsky.app → Settings → App Passwords，约 2 分钟）；没有账号且愿意让我运营，则告诉我可用邮箱注册项目账号（约 2 分钟确认）。免费 API，可自动发新文/Release/数据帖并带 UTM。",
-      "after": "我用 atproto API 自动发新一期与新产品，带 utm_source=bluesky，并跟踪回站。",
-      "next": "等待用户提供 handle + app password，或授权注册。"
+      "needsUser": "无需用户操作（本网络不可达，已停）。",
+      "after": "2027-01-01 09:40 CST 用户反馈 bsky.app 打不开；运维侧实测 bsky.app / api.bsky.app / public.api.bsky.app / bsky.social 全部超时（curl 000，12s）→ 本网络无法访问 Bluesky 网页或 atproto API，记 blocked/network，不再向用户索取凭据。",
+      "next": "不再尝试；仅当网络环境可访问 bsky.app 与 bsky.social 且用户提供 handle + app password 时再评估。",
+      "lastActionAt": "2027-01-01T01:50:00Z"
     },
     {
       "id": "hashnode",
@@ -113,9 +114,10 @@
       "owner": "user",
       "reach": "medium",
       "cost": "free",
-      "needsUser": "登录 Hashnode → Developer settings → Personal access token（约 2 分钟），并提供 publication host（没有则我建议新建）；token 存本机 .workbuddy/hashnode_token.txt（不入库）。",
-      "after": "用 GraphQL API 把 4 篇 A 线文章以 canonical 指向 dev.to/站内的方式同步，文内链带 utm_source=hashnode；后续新文自动同步。",
-      "next": "等待用户 token（P1）。"
+      "needsUser": "免费路径仅手动粘贴：登录 aieras.hashnode.dev 后台 → New article → 粘贴已备好的 Markdown（.workbuddy/hashnode/5409505-paste.md，约 3 分钟），在文章设置把 Originally published at / Canonical 填 dev.to 原文；免费 GraphQL API 已停用（需 Pro $5/月，按不花钱原则不开）。",
+      "after": "2027-01-01 已核实：Hashnode 免费 GraphQL API 停用，gql.hashnode.com 301 到公告《GraphQL API is moving to a paid offering》，读写均需 Pro；免费方案为编辑器手动发布 + 设置 canonical。已备好 5409505 数据帖 Markdown（9 条自链改为 utm_source=hashnode&utm_content=article-5409505）；*.hashnode.dev 在本网络 TLS 被重置（ECONNRESET），发布后复核走 hashnode.com 帖子页或用户回传 URL。",
+      "next": "等用户手动粘贴发布 5409505（或任一篇）并回传 URL → 记 submitted，7 日内看 utm_source=hashnode 回站；不做 API 自动同步。",
+      "lastActionAt": "2027-01-01T01:50:00Z"
     },
     {
       "id": "reddit",
