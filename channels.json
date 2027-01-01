@@ -131,7 +131,7 @@
     },
     {
       "id": "hashnode",
-      "name": "Hashnode — technical blog (cross-post)",
+      "name": "Hashnode — publication aieras.hashnode.dev (brand Ai Era; A-line series Agent Stack Brief)",
       "url": "https://hashnode.com/",
       "utmSource": "hashnode",
       "status": "active",
@@ -139,9 +139,9 @@
       "reach": "medium",
       "cost": "free（网页编辑器，已由 AI 自主操作）",
       "needsUser": "无（AI 已接管：.workbuddy/pw/dailydev-chrome 里的 Hashnode 会话，账号 Ai Era @airea，发布走网页编辑器；API 需 Pro 未用）。",
-      "after": "2027-01-01 10:20–10:35 CST：4 篇 A 线文章全部发布到 aieras.hashnode.dev（编辑会话 .workbuddy/pw/hashnode-publish.mjs，--id=… --apply）：5409505 / 5390708 / 5400264 / 5419241；每篇 title/subheading/正文 Markdown（自链 UTM 改 utm_source=hashnode&utm_content=article-<id>）/4 标签/SEO 描述/Canonical=dev.to 原文均已写入并复核；Public URL：i-counted-the-official-mcp-registry-6-813-servers-91-remote-and-a-third-of-local-packages-need-input、a-daily-mcp-changelog-with-no-human-in-the-loop-the-stack-and-day-one、fastapi-now-speaks-mcp-and-the-ai-sdk-passes-47m-weekly-downloads-what-shipped-in-the-agent-stack-today、one-command-to-add-an-mcp-server-to-claude-code-cursor-or-vs-code-and-smoke-test-it。token 在本机 .workbuddy/hashnode.txt（不入库）；API 端点 gql.hashnode.com 已 301 停用，替代 gql-beta.hashnode.com 但发布需 Pro（FORBIDDEN: Publication does not have an active Pro plan），故改走浏览器。*.hashnode.dev 本网络 TLS 被重置，公开页由 hashnode.com/drafts「Published」列表复核为已发布。",
-      "next": "7 日内（2027-01-08 复检）看 utm_source=hashnode 回站与 outbound/product-* 点击；新文发布后用同脚本（hashnode-publish.mjs）同步；如用户开 Pro 再启用 scripts/hashnode-sync.mjs（API 直连）。",
-      "lastActionAt": "2027-01-01T02:40:00Z"
+      "after": "2027-01-02 01:35–02:00 CST「好好经营 Hashnode」店面搭建（非外发、不占配额；脚本 .workbuddy/pw/hashnode-ops-setup.mjs、hashnode-series-attach.mjs、hashnode-widget-pin/unpin/position.mjs、hashnode-widget-embed.mjs、hashnode-status.mjs、hashnode-brand-assets.mjs；公开页用 WebFetch 复核）：① 出版身份改为账号级中性品牌（同刊也有 C 线文章：2027-01-02 01:20 前后 C 线自行发了 7 篇，未触碰）——名称 Ai Era、简介并列 Agent Stack Brief 与 Cross-Border Rulebook、GitHub/Website 链接、SEO 标题/描述、OG 图 og-ai-era.png、logo（light/dark 500×125）、favicon；作者 @airea 的 tagline / About / 社交链接同步；② About 页 /about：两条线 + 免费/付费边界 + 5 个 SKU 链接（utm_source=hashnode&utm_content=pub-about）；③ Navbar 3 项：Daily brief（站内，pub-nav）、Free MCP starter（/deploy-kit.html，pub-nav）、About；④ 系列 Agent Stack Brief（/series/agent-stack-brief）已含 4 篇 A 线文章；⑤ CTA widget asb-cta = iframe 指站内 out/hashnode-widget.html（toHashnodeWidget，config 驱动，270px 暗色卡，no_onload 不计浏览量，点击发 outbound/product-* 与 cta/daily-brief 事件，utm_source=hashnode&utm_content=pub-widget）；先 pin 后发现会出现在同刊 C 线文章底部 → 立即取消 pin，改为 4 篇 A 线正文末尾加 %%[asb-cta] 标记（仅 A 线显示）；⑥ 站内新增 out/hashnode-widget.html（npm test 65 通过，commit 76e9b2a，线上 200）。此前 2027-01-01 10:35 CST 已把 4 篇 A 线文章发布/同步到 aieras.hashnode.dev（每篇 canonical=dev.to、自链 utm_source=hashnode&utm_content=article-<id>）。实测 Analytics：全时段 2 次浏览（均 FastAPI 一篇），0 通知。",
+      "next": "Hashnode 经营节奏：① 新 A 线 dev.to 原创帖发布后 24h 内同步：cd .workbuddy/pw && node hashnode-publish.mjs --id=<devtoId> --apply（canonical=dev.to、utm_source=hashnode）；再 node hashnode-series-attach.mjs --id=<id> --apply 归入系列；再 node hashnode-widget-embed.mjs --id=<id> --apply 在文末加 %%[asb-cta]；② 每轮巡检跑 node .workbuddy/pw/hashnode-status.mjs（只读）：各篇 Views（每 4h 更新）与通知；有评论 24h 内回复；③ 指标：utm_source=hashnode 回站、outbound/product-* 点击、Pocketsflow funnel bySource=hashnode、系列/About 页访问；④ 产品线/价格变更时，About 页是静态文案需手改，widget 为 iframe 自动跟随 config；⑤ 不碰 C 线文章与 C 线内容、不升级 Pro（不花钱）；首轮复检 2027-01-09 12:00 CST（Views 与通知），01-16 复核 14 日回站与首单。",
+      "lastActionAt": "2027-01-01T17:55:00Z"
     },
     {
       "id": "reddit",
