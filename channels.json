@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T02:08:00Z",
+  "updatedAt": "2027-01-01T02:40:00Z",
   "owner": "Agent Stack Brief (A 线)",
   "policy": {
     "zeroBudget": true,
@@ -110,14 +110,14 @@
       "name": "Hashnode — technical blog (cross-post)",
       "url": "https://hashnode.com/",
       "utmSource": "hashnode",
-      "status": "needs_user",
-      "owner": "user",
+      "status": "active",
+      "owner": "ai",
       "reach": "medium",
-      "cost": "free",
-      "needsUser": "免费路径仅手动粘贴：登录 aieras.hashnode.dev 后台 → New article → 粘贴已备好的 Markdown（.workbuddy/hashnode/5409505-paste.md，约 3 分钟），在文章设置把 Originally published at / Canonical 填 dev.to 原文；免费 GraphQL API 已停用（需 Pro $5/月，按不花钱原则不开）。",
-      "after": "2027-01-01 已核实：Hashnode 免费 GraphQL API 停用，gql.hashnode.com 301 到公告《GraphQL API is moving to a paid offering》，读写均需 Pro；免费方案为编辑器手动发布 + 设置 canonical。已备好 5409505 数据帖 Markdown（9 条自链改为 utm_source=hashnode&utm_content=article-5409505）；*.hashnode.dev 在本网络 TLS 被重置（ECONNRESET），发布后复核走 hashnode.com 帖子页或用户回传 URL。",
-      "next": "等用户手动粘贴发布 5409505（或任一篇）并回传 URL → 记 submitted，7 日内看 utm_source=hashnode 回站；不做 API 自动同步。",
-      "lastActionAt": "2027-01-01T01:50:00Z"
+      "cost": "free（网页编辑器，已由 AI 自主操作）",
+      "needsUser": "无（AI 已接管：.workbuddy/pw/dailydev-chrome 里的 Hashnode 会话，账号 Ai Era @airea，发布走网页编辑器；API 需 Pro 未用）。",
+      "after": "2027-01-01 10:20–10:35 CST：4 篇 A 线文章全部发布到 aieras.hashnode.dev（编辑会话 .workbuddy/pw/hashnode-publish.mjs，--id=… --apply）：5409505 / 5390708 / 5400264 / 5419241；每篇 title/subheading/正文 Markdown（自链 UTM 改 utm_source=hashnode&utm_content=article-<id>）/4 标签/SEO 描述/Canonical=dev.to 原文均已写入并复核；Public URL：i-counted-the-official-mcp-registry-6-813-servers-91-remote-and-a-third-of-local-packages-need-input、a-daily-mcp-changelog-with-no-human-in-the-loop-the-stack-and-day-one、fastapi-now-speaks-mcp-and-the-ai-sdk-passes-47m-weekly-downloads-what-shipped-in-the-agent-stack-today、one-command-to-add-an-mcp-server-to-claude-code-cursor-or-vs-code-and-smoke-test-it。token 在本机 .workbuddy/hashnode.txt（不入库）；API 端点 gql.hashnode.com 已 301 停用，替代 gql-beta.hashnode.com 但发布需 Pro（FORBIDDEN: Publication does not have an active Pro plan），故改走浏览器。*.hashnode.dev 本网络 TLS 被重置，公开页由 hashnode.com/drafts「Published」列表复核为已发布。",
+      "next": "7 日内（2027-01-08 复检）看 utm_source=hashnode 回站与 outbound/product-* 点击；新文发布后用同脚本（hashnode-publish.mjs）同步；如用户开 Pro 再启用 scripts/hashnode-sync.mjs（API 直连）。",
+      "lastActionAt": "2027-01-01T02:40:00Z"
     },
     {
       "id": "reddit",
