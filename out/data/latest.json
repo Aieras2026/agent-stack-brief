@@ -1,9 +1,9 @@
 {
   "brand": "Agent Stack Brief",
-  "generatedAt": "2027-01-01T08:26:17.145Z",
+  "generatedAt": "2027-01-01T14:55:28.102Z",
   "window": {
-    "since": "2026-12-31T08:26:17.145Z",
-    "until": "2027-01-01T08:26:17.145Z"
+    "since": "2026-12-31T14:55:28.102Z",
+    "until": "2027-01-01T14:55:28.102Z"
   },
   "sections": {
     "mcp": {
@@ -29,12 +29,12 @@
           "url": "https://www.npmjs.com/package/eve"
         },
         {
-          "name": "@upstash/context7-mcp",
-          "version": "4.9.22",
-          "description": "MCP server for Context7",
-          "updated": "2026-12-31T11:59:32.632Z",
-          "weekly": 1061609,
-          "url": "https://www.npmjs.com/package/@upstash/context7-mcp"
+          "name": "agent-device",
+          "version": "0.22.23",
+          "description": "Open source device layer for AI coding agents: a CLI, MCP server, and typed Node.js API to control mobile, web, TV, and desktop apps on…",
+          "updated": "2027-01-01T12:51:03.259Z",
+          "weekly": 1744365,
+          "url": "https://www.npmjs.com/package/agent-device"
         },
         {
           "name": "@tanstack/ai-mcp",
@@ -51,10 +51,10 @@
       "items": [
         {
           "repo": "modelcontextprotocol/registry",
-          "tag": "v1.8.65",
-          "name": "v1.8.65",
-          "url": "https://github.com/modelcontextprotocol/registry/releases/tag/v1.8.65",
-          "publishedAt": "2027-01-01T01:21:54Z",
+          "tag": "v1.8.68",
+          "name": "v1.8.68",
+          "url": "https://github.com/modelcontextprotocol/registry/releases/tag/v1.8.68",
+          "publishedAt": "2027-01-01T13:59:53Z",
           "prerelease": false
         }
       ],
@@ -71,20 +71,12 @@
     "devto": {
       "items": [
         {
-          "title": "AI Agents: My Recap of 2026 and an Outlook to 2027",
-          "url": "https://dev.to/expecho/ai-agents-my-recap-of-2026-and-an-outlook-to-2027-42mk",
-          "author": "Peter Bons",
-          "reactions": 7,
+          "title": "I Measured the Per Turn Token Tax and Schema Stability of 9 Popular MCP Servers",
+          "url": "https://dev.to/smartkamel/i-measured-the-per-turn-token-tax-and-schema-stability-of-9-popular-mcp-servers-dnf",
+          "author": "Aryan",
+          "reactions": 3,
           "comments": 4,
-          "publishedAt": "2026-12-31T12:24:40Z"
-        },
-        {
-          "title": "I asked Claude for a status pill. I ended up fixing my MCP server.",
-          "url": "https://dev.to/khareapurv/i-asked-claude-for-a-status-pill-i-ended-up-fixing-my-mcp-server-28af",
-          "author": "Apurv Khare",
-          "reactions": 1,
-          "comments": 1,
-          "publishedAt": "2027-01-01T07:25:41Z"
+          "publishedAt": "2027-01-01T11:57:38Z"
         }
       ],
       "warnings": []
