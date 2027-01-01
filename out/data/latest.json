@@ -1,9 +1,9 @@
 {
   "brand": "Agent Stack Brief",
-  "generatedAt": "2027-01-01T02:26:42.504Z",
+  "generatedAt": "2027-01-01T06:52:18.513Z",
   "window": {
-    "since": "2026-12-31T02:26:42.504Z",
-    "until": "2027-01-01T02:26:42.504Z"
+    "since": "2026-12-31T06:52:18.513Z",
+    "until": "2027-01-01T06:52:18.513Z"
   },
   "sections": {
     "mcp": {
@@ -52,14 +52,6 @@
           "updated": "2026-12-31T18:29:30.783Z",
           "weekly": 454759,
           "url": "https://www.npmjs.com/package/@tanstack/ai-mcp"
-        },
-        {
-          "name": "@cargo-ai/cli",
-          "version": "1.0.171",
-          "description": "Cargo, the go-to-market platform, from your terminal or coding agent: find and verify work emails, enrich companies and contacts, score…",
-          "updated": "2026-12-31T03:01:29.829Z",
-          "weekly": 202352,
-          "url": "https://www.npmjs.com/package/@cargo-ai/cli"
         }
       ],
       "warnings": []
