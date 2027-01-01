@@ -3,7 +3,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { readZip } from "./zip.mjs";
-import { kitFiles } from "../src/kitfiles.mjs";
+import { kitFiles, isGeneratedKitFile } from "../src/kitfiles.mjs";
 import { issueDate } from "../src/render.mjs";
 
 // Product truth checker — "multi-angle product review" as a command.
@@ -59,8 +59,8 @@ export function checkLocal({ rootDir = root, cfg } = {}) {
     if (!ok) add("FAIL", "sample.files", `expected README + sample/latest-issue.md/json, got: ${names.join(", ")}`);
     else add("PASS", "sample.files", "README + latest-issue.md/json");
     const packed = z.get("agent-stack-brief-sample/sample/latest-issue.json");
-    if (packed && json(packed).generatedAt === latest.generatedAt) add("PASS", "sample.latest", `carries the current latest issue (${latestDate})`);
-    else add("FAIL", "sample.latest", `bundled issue is stale — expected ${latestDate} (${latest.generatedAt})`);
+    if (packed && issueDate(json(packed).generatedAt) === latestDate) add("PASS", "sample.latest", `carries the current latest issue (${latestDate})`);
+    else add("FAIL", "sample.latest", `bundled issue is stale — expected the ${latestDate} issue (site has ${latest.generatedAt})`);
     const readme = z.get("agent-stack-brief-sample/README.md")?.toString("utf8") || "";
     if (readme.includes(latestDate)) add("PASS", "sample.readme-date", `README names ${latestDate}`);
     else add("FAIL", "sample.readme-date", `README does not name the latest issue date ${latestDate}`);
@@ -76,8 +76,8 @@ export function checkLocal({ rootDir = root, cfg } = {}) {
     if (readme.includes(`(${issueFiles.length} issues)`) && readme.includes(latestDate)) add("PASS", "archive.readme", `README names (${issueFiles.length} issues) up to ${latestDate}`);
     else add("FAIL", "archive.readme", `README must state "(${issueFiles.length} issues)" and the date ${latestDate}`);
     const latestPacked = z.get("agent-stack-brief-archive/data/latest.json");
-    if (latestPacked && json(latestPacked).generatedAt === latest.generatedAt) add("PASS", "archive.latest", "latest.json matches the site's latest issue");
-    else add("FAIL", "archive.latest", "archive latest.json does not match out/data/latest.json");
+    if (latestPacked && issueDate(json(latestPacked).generatedAt) === latestDate) add("PASS", "archive.latest", `latest.json is the ${latestDate} issue`);
+    else add("FAIL", "archive.latest", "archive latest.json is not the site's latest issue date");
   }
 
   // --- support kit: every file the repo says belongs in it, byte-identical ------
@@ -88,8 +88,11 @@ export function checkLocal({ rootDir = root, cfg } = {}) {
     for (const [n, buf] of z) packed.set(n.replace(/^agent-stack-brief-kit\//, ""), buf);
     const missing = expected.filter((f) => !packed.has(f));
     const extra = [...packed.keys()].filter((f) => !expected.includes(f));
-    const different = expected.filter((f) => packed.has(f) && sha256(packed.get(f)) !== sha256(readFileSync(path.join(rootDir, f))));
-    if (!missing.length && !extra.length && !different.length) add("PASS", "kit.snapshot", `all ${expected.length} repo files present and byte-identical`);
+    // Generated out/ pages carry live data the CI digest job refreshes on every push, so the
+    // bundle only has to contain them (same set); every source file must be byte-identical.
+    const generated = expected.filter(isGeneratedKitFile);
+    const different = expected.filter((f) => !isGeneratedKitFile(f) && packed.has(f) && sha256(packed.get(f)) !== sha256(readFileSync(path.join(rootDir, f))));
+    if (!missing.length && !extra.length && !different.length) add("PASS", "kit.snapshot", `all ${expected.length} repo files present — ${expected.length - generated.length} source files byte-identical, ${generated.length} generated out/ files present`);
     else add("FAIL", "kit.snapshot", `stale bundle: missing ${missing.length} [${missing.slice(0, 6).join(", ")}], different ${different.length} [${different.slice(0, 6).join(", ")}], extra ${extra.length} [${extra.slice(0, 4).join(", ")}]`);
   }
 

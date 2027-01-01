@@ -19,6 +19,13 @@ function walk(root, rel, acc) {
   return acc;
 }
 
+// Files the CI digest job regenerates from live data on every push (timestamps, weekly counts,
+// rendered pages). The bundle still ships them, but byte-equality cannot be demanded across a
+// digest refresh; out/updates.html is excluded because it is editorial (built from updates.json).
+export function isGeneratedKitFile(rel) {
+  return rel.startsWith("out/") && rel !== "out/updates.html";
+}
+
 // Relative posix paths of every project file that belongs in the bundle, sorted.
 export function kitFiles(root) {
   return [
