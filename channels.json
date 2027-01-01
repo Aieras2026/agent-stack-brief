@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T08:20:00Z",
+  "updatedAt": "2027-01-01T14:55:00Z",
   "owner": "Agent Stack Brief (A 线)",
   "policy": {
     "zeroBudget": true,
@@ -100,8 +100,8 @@
       "owner": "ai",
       "reach": "medium",
       "cost": "free",
-      "after": "2027-01-01 探测：/servers/agent-stack-deploy 返回 403（Cloudflare 拦 curl，需浏览器会话勘查，未确认是否已从官方 Registry 自动同步）。",
-      "next": "Q1 之后，或 Glama 被登录墙拦住时同轮改投（Q2）：只做一次表单交互（该站明确反自动抓取，不抓页面）；被登录 / 反自动化拦即记 blocked，不绕过。"
+      "after": "2027-01-01 22:55 CST 复核 /submit：现改为「提交 AI catalog（/.well-known/ai-catalog.json）」入口，Server Card 只描述 remote 端点（streamable-http/sse），本地 stdio 的 agent-stack-deploy 不适用；页面称无需账号、可 POST url 给 https://www.pulsemcp.com/submit。",
+      "next": "不提交 catalog（不硬凑）；先用只读 MCP 搜索确认是否已从官方 Registry 自动收录；未收录且以后有远程端点再做。"
     },
     {
       "id": "glama",
@@ -113,7 +113,7 @@
       "reach": "high",
       "cost": "free",
       "after": "2027-01-01 16:13 CST 只读探测：https://glama.ai/mcp/servers/Airea2026/agent-stack-deploy 与 /@Airea2026/agent-stack-deploy 均 404 → 未被自动收录；官方 MCP Registry 0.2.0/0.3.0/0.4.0 在列。",
-      "next": "2027-01-02 12:00 CST 后（外发窗口 + 日限解除）做 Q1：提交 agent-stack-deploy；登录墙 / 需 GitHub OAuth 提交即记 blocked 并在同轮改投 Q2 PulseMCP；每渠道只提 1 次。"
+      "next": "2027-01-02 12:00 CST 外发配额改投 TensorBlock（见 tensorblock）；Glama 顺延至其后最近外发窗口（≥01-03 12:00 CST）用浏览器会话试 Add Server；登录墙/需 OAuth 即记 blocked 不重试（每周最多提醒用户 1 次）。"
     },
     {
       "id": "bluesky",
@@ -234,6 +234,102 @@
       "needsUser": "X 账号；Pocketsflow 营销工作室目前 X 为 locked（free 计划不可用，需在后台连接且 PF 的 X 发布为付费能力——不买）。若用户有 X 账号可给 API 凭据（免费档可发帖）。",
       "after": "自动发 Release/新文短帖，带 utm_source=x。",
       "next": "低优先（需用户账号；零预算不买 PF 付费计划）。"
+    },
+    {
+      "id": "tensorblock",
+      "name": "TensorBlock/awesome-mcp-servers — MCP index (GitHub, 1,570 stars)",
+      "url": "https://github.com/TensorBlock/awesome-mcp-servers",
+      "utmSource": "tensorblock",
+      "status": "pending",
+      "owner": "ai",
+      "reach": "medium",
+      "cost": "free",
+      "after": "2027-01-01 22:55 CST 只读核查：仓库活跃（pushed 2027-01-01）；README「Add or Improve an Entry」给出一行 markdown 条目格式，PR 改 docs/developer-productivity--utilities.md 或 docs/build--deployment-tools.md，或用 issue 表单 add-mcp-server.yml；code search 无 Airea2026/agent-stack-deploy 现存条目；只需 GitHub token，无登录墙。",
+      "next": "2027-01-02 12:00 CST 后（当日外发配额）执行：fork + 分支 add-agent-stack-deploy → docs/developer-productivity--utilities.md 追加 1 行（Install: npx -y agent-stack-deploy mcp；Transport: stdio；Auth: none；Official MCP Registry: io.github.Airea2026/agent-stack-deploy；License: MIT）→ PR 标题 Add MCP server: agent-stack-deploy → 验证 PR 状态并记台账。"
+    },
+    {
+      "id": "bestof",
+      "name": "tolkonepiu/best-of-mcp-servers — ranked MCP list (GitHub, 532 stars, weekly)",
+      "url": "https://github.com/tolkonepiu/best-of-mcp-servers",
+      "utmSource": "bestof",
+      "status": "pending",
+      "owner": "ai",
+      "reach": "medium",
+      "cost": "free",
+      "after": "2027-01-01 22:55 CST 只读核查：CONTRIBUTING「AI agents」段要求 PR 前先 star 仓库（PUT /user/starred/tolkonepiu/best-of-mcp-servers）；PR 只向 projects.yaml 的 projects 集合追加 1 条（github_id / description / category，description 禁显式 URL），可自动合并；无 agent-stack-deploy 条目、无同名 open PR；周更。",
+      "next": "排在 tensorblock 之后（不早于 01-03 12:00 CST）：star → fork + projects.yaml 末尾追加 github_id: Airea2026/agent-stack-deploy、description、category: developer-tools → PR 标题 Add project: agent-stack-deploy。"
+    },
+    {
+      "id": "lobehub",
+      "name": "LobeHub MCP Marketplace (lhm CLI publish)",
+      "url": "https://lobehub.com/mcp",
+      "utmSource": "lobehub",
+      "status": "blocked",
+      "owner": "ai",
+      "reach": "high",
+      "cost": "free",
+      "after": "2027-01-01 22:55 CST 读 https://lobehub.com/publish-mcp/skill.md：发布走 @lobehub/market-cli，但 lhm login 与 lhm github connect 均需人类浏览器 OIDC，文档明确 never try to automate or bypass、no token-only non-interactive publish path。",
+      "next": "按规则不自动化、不催促；除非用户自行登录后授权再评估。"
+    },
+    {
+      "id": "mcprush",
+      "name": "MCPRush — MCP servers & skills directory",
+      "url": "https://mcprush.com",
+      "utmSource": "mcprush",
+      "status": "blocked",
+      "owner": "ai",
+      "reach": "medium",
+      "cost": "free",
+      "after": "2027-01-01 22:55 CST 探测：/for-publishers 返回 Cloudflare challenge page（Just a moment...），发布需注册 publisher 账号。",
+      "next": "不绕过反自动化验证；跳过。"
+    },
+    {
+      "id": "smithery",
+      "name": "Smithery — MCP registry (now part of Arcade)",
+      "url": "https://smithery.ai",
+      "utmSource": "smithery",
+      "status": "blocked",
+      "owner": "ai",
+      "reach": "medium",
+      "cost": "free",
+      "after": "2027-01-01 22:55 CST 探测：首页文案 Smithery is now part of Arcade，未找到公开免费提交通道（/docs 为前端渲染壳）。",
+      "next": "跳过；除非后续出现明确免费提交入口。"
+    },
+    {
+      "id": "docker",
+      "name": "Docker MCP Registry (docker/mcp-registry)",
+      "url": "https://github.com/docker/mcp-registry",
+      "utmSource": "docker",
+      "status": "needs_product",
+      "owner": "ai",
+      "reach": "high",
+      "cost": "free",
+      "after": "2027-01-01 22:55 CST 只读核查：官方目录，PR 提交元数据，条目以容器镜像（OCI）运行；我们目前只有 npm stdio 包，无容器镜像。",
+      "next": "不硬凑；若以后发布官方镜像（GitHub Container Registry）再评估。"
+    },
+    {
+      "id": "cline",
+      "name": "Cline MCP Marketplace (GitHub issues)",
+      "url": "https://github.com/cline/mcp-marketplace",
+      "utmSource": "cline",
+      "status": "skipped",
+      "owner": "ai",
+      "reach": "low",
+      "cost": "free",
+      "after": "2027-01-01 22:55 CST 只读核查：仓库最后 push 2025-06-24（约 18 个月未更新），提交靠 issue 模板。",
+      "next": "低价值，不投；保留只读。"
+    },
+    {
+      "id": "mcpdirectory",
+      "name": "mcp-directory.com",
+      "url": "https://mcp-directory.com",
+      "utmSource": "mcpdirectory",
+      "status": "skipped",
+      "owner": "ai",
+      "reach": "low",
+      "cost": "free",
+      "after": "2027-01-01 22:55 CST 探测：域名为 Porkbun 停放页（A Brand New Domain），非目录站。",
+      "next": "忽略。"
     }
   ]
 }
