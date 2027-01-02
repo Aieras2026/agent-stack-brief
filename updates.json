@@ -2,6 +2,18 @@
   "entries": [
     {
       "date": "2027-01-02",
+      "title": "v0.5.3: wiring the same MCP servers — measured by hand, with the free CLI, and with one command",
+      "summary": "The paid promise was \"saves time\". We put a stopwatch on it in a fresh project folder, three runs per method, with an empty npm cache for the first run, and published the numbers together with what they do not count.",
+      "items": [
+        "3 starter servers (filesystem, memory, context7), first run with an empty cache: 38.3s by hand, 34.8s free CLI, 26.6s with the kit's up.mjs. Warm cache (median of runs 2–3): 11.7s, 7.6s, 4.4s.",
+        "2 integration recipes (brave-search + firecrawl, placeholder keys — handshake only): 29.0s cold and 7.8s warm by hand; 17.5s cold and 4.3s warm with up.mjs one command.",
+        "Failure path: postgres + slack with an unreachable database and a bad Slack token — 4.5s, exit 1, both entries rolled back, no config file left behind.",
+        "What the stopwatch does not count: the timer already knows each package, pinned version and flag. Reading docs, finding a token and debugging a failed hand-written entry are not in those seconds — the \"by hand\" column is a lower bound.",
+        "Rerun it yourself: npm run time:onboarding -- --repeats=3 --kit=<unzipped kit root> in the agent-stack-deploy repository (CLI 0.5.3, npm latest). The page and the kit README read the same numbers from one config; check-product fails if they drift."
+      ]
+    },
+    {
+      "date": "2027-01-02",
       "title": "v0.5.2: a failed handshake now rolls back, and every runtime claim is checked against npm",
       "summary": "A hostile re-check of the paid pack: run every error message, compare every version, license and Node requirement with npm, and run the CLI tests on a second operating system. Six claims did not hold; all six are fixed and now locked by the gate.",
       "items": [

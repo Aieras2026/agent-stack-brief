@@ -19,6 +19,26 @@ Versions follow the bundle version (`config.json → deploy.kitVersion`, `kit/VE
 - Every release ships its changelog entry here, in `kit/CHANGELOG.md`, in the CLI `CHANGELOG.md`
   and on the storefront ("What's new").
 
+## [0.5.3] - 2027-01-02
+
+### Added
+- Measured onboarding time (v0.6 item P1 "saves time"): `agent-stack-deploy@0.5.3` ships
+  `scripts/time-onboarding.mjs` (`npm run time:onboarding`), which times the same servers three
+  ways in fresh project folders with an empty npm cache per mode — by hand (`npm view` → write
+  `.mcp.json` → handshake), free CLI (`add` + `verify`), Deploy Kit (`up.mjs` one command).
+- Published numbers (3 runs, cold = empty cache, warm = median of runs 2–3): 3 starter servers
+  38.3s / 11.7s by hand, 34.8s / 7.6s free CLI, 26.6s / 4.4s `up.mjs`; brave-search + firecrawl
+  (placeholder keys, handshake only) 29.0s / 7.8s by hand vs 17.5s / 4.3s `up.mjs`.
+- Failure-path measurement: `up.mjs --only=postgres,slack` with an unreachable database and a bad
+  Slack token — 4.5s, exit 1, both entries rolled back, no config file left behind.
+- `kit/README.md` and `/deploy-kit.html` now show that table with its method, the public rerun
+  command and what the stopwatch does not count (the manual column is a lower bound).
+
+### Changed
+- `config.json → deploy.timing` is the single source for the numbers; `check-product` fails if the
+  kit README stops matching it, and a render test fails if the page drops a value or the caveat.
+- Deploy Starter and Deploy Kit rebuilt with CLI 0.5.3; sales stay paused while v0.6 is finished.
+
 ## [0.5.2] - 2027-01-02
 
 ### Fixed — technical re-check of the paid pack against npm and a second OS

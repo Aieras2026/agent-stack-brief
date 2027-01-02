@@ -765,6 +765,23 @@ export function toDeployKit(cfg) {
     .map((r) => `<tr><td><code>${esc(r[0])}</code></td><td>${r[1]}</td><td>${r[2].toLocaleString("en-US")}</td><td>~${r[3].toLocaleString("en-US")}</td><td>${esc(r[4])}</td></tr>`)
     .join("");
 
+  // Measured onboarding time (config.deploy.timing): every number, label and caveat comes from
+  // config so the page, the kit README and check-product cannot drift apart.
+  const timing = cfg.deploy?.timing || null;
+  const timingModes = Array.isArray(timing?.modes) ? timing.modes : [];
+  const timingRows = timingModes
+    .map((m) => `<tr><td>${esc(m.label)}</td><td>${esc(String(m.cold))}s</td><td>${esc(String(m.warm))}s</td></tr>`)
+    .join("");
+  const failure = timing?.failureCheck || null;
+  const timingSection = timingModes.length
+    ? `
+<h2>Measured: the same servers by hand, with the free CLI, and with one command</h2>
+<p>Stopwatch, ${esc(timing.runtime || "")}, ${esc(timing.measuredAt || "")}: ${esc(String(timing.repeats || ""))} runs per method, each in a fresh project folder; ${esc(timing.protocol || "")}. Rerun it yourself: <code>${esc(timing.rerun || "")}</code>.</p>
+<table><thead><tr><th>Path</th><th>First run (empty cache)</th><th>Warm (median)</th></tr></thead><tbody>${timingRows}</tbody></table>
+${failure ? `<p><strong>Failure path.</strong> ${esc(failure.label)}: ${esc(String(failure.seconds))}s to completion, exit ${esc(String(failure.exit))} — ${esc(failure.outcome)}.</p>` : ""}
+<p><strong>What the stopwatch does not count.</strong> ${esc(timing.caveat || "")}</p>`
+    : "";
+
   let starterCard = starter
     ? `<div class="card"><h3>${esc(starter.name)}</h3><p><strong>Free basics — find the problem and wire one server:</strong> <code>npx agent-stack-deploy doctor</code> diagnoses your client configs (wrong root key, missing token, duplicates, unpinned packages, <code>--live</code> handshakes), and ${freeN} starter recipes (${esc(freeIds.join(", "))}) install with <code>add</code> + <code>verify</code>. MIT source, all four client writers, MCP server mode.</p><a class="btn alt" href="${esc(utmUrl(starter.url, cfg, { source: "site", content: "deploy-kit" }))}" ${clickAttr(cfg, `outbound/product-${starter.role}`)}>Download starter zip — Free</a></div>`
     : "";
@@ -869,6 +886,7 @@ node kit/scripts/fix.mjs                       # one-click repair of the mechani
 <table><thead><tr><th>Recipe</th><th>Tools</th><th>Schema chars</th><th>≈ tokens / turn</th><th>Startup</th></tr></thead><tbody>${rows}
 <tr><td><strong>Total</strong></td><td><strong>${total.tools}</strong></td><td><strong>${total.chars.toLocaleString("en-US")}</strong></td><td><strong>~${total.tokens.toLocaleString("en-US")}</strong></td><td>—</td></tr></tbody></table>
 <p>That is ${total.tools} tools and about ${total.tokens.toLocaleString("en-US")} tokens of tool schema if you attach all ${freeN} at once — the per-turn cost of "just enable a few servers" is measurable before your first message. The same numbers matched an independent measurement published on DEV this week for the overlapping servers.</p>
+${timingSection}
 
 <h2>Free basics, or the detailed solution + one-click scripts</h2>
 <div class="grid">${starterCard}${kitCard}</div>

@@ -44,3 +44,24 @@ test("deploy-kit page answers: what we can do, what you are missing, how it is s
   const strip = topStrip(OPEN, "issue");
   assert.ok(strip.includes("Missing a token"), "above-the-fold strip uses the what-are-you-missing framing");
 });
+
+test("deploy-kit page publishes the measured onboarding table from config, with its limits", () => {
+  const html = toDeployKit(OPEN);
+  const timing = cfg.deploy.timing;
+  assert.ok(Array.isArray(timing.modes) && timing.modes.length >= 5, "config.deploy.timing.modes must list every measured method");
+  assert.ok(html.includes("Measured: the same servers by hand, with the free CLI, and with one command"), "timing section heading");
+  for (const m of timing.modes) {
+    assert.ok(html.includes(`>${m.cold}s</td><td>${m.warm}s<`), `page is missing the measured row for ${m.key} (${m.cold}s cold / ${m.warm}s warm)`);
+    assert.ok(html.includes(m.label), `page is missing the measured label for ${m.key}`);
+  }
+  const f = timing.failureCheck;
+  assert.ok(html.includes(`${f.seconds}s`) && html.includes(`exit ${f.exit}`), "failure-path measurement and exit code are on the page");
+  assert.ok(html.includes("What the stopwatch does not count"), "the lower-bound caveat must be shown next to the numbers");
+  assert.ok(html.includes(esc(timing.rerun)), "the rerun command is shown so the numbers can be recomputed");
+  // Reverse assertion: the numbers live in config.json only — render.mjs must not hard-code them.
+  const src = readFileSync(new URL("../src/render.mjs", import.meta.url), "utf8");
+  for (const m of timing.modes) {
+    assert.ok(!src.includes(m.cold), `src/render.mjs hard-codes the timing value ${m.cold}`);
+    assert.ok(!src.includes(m.warm), `src/render.mjs hard-codes the timing value ${m.warm}`);
+  }
+});

@@ -131,7 +131,58 @@
         "time": "7.7s"
       }
     ],
-    "kitVersion": "0.5.2"
+    "kitVersion": "0.5.3",
+    "timing": {
+      "measuredAt": "2027-01-02",
+      "runtime": "Windows 11 (10.0.26100) · Node 22.23.4 · 16 CPUs",
+      "repeats": 3,
+      "protocol": "each mode gets its own empty npm cache: run 1 cold (one sample, network-dependent), runs 2-3 warm (median shown)",
+      "rerun": "npm run time:onboarding -- --repeats=3 --kit=<unzipped kit root> (agent-stack-deploy repo; in the unzipped pack use --kit=.)",
+      "caveat": "Mechanical time only: the timer already knows each package, pinned version and flag. Reading docs, finding a token and debugging a failed hand-written entry are not in these seconds, so the 'by hand' column is a lower bound, not a scare number.",
+      "modes": [
+        {
+          "key": "manual-starter",
+          "label": "By hand: 3 starter servers — npm view, write .mcp.json, handshake",
+          "cold": "38.3",
+          "warm": "11.7",
+          "raw": [38.304, 11.626, 11.807]
+        },
+        {
+          "key": "cli-starter",
+          "label": "Free CLI: add + verify per server (same 3 starter servers)",
+          "cold": "34.8",
+          "warm": "7.6",
+          "raw": [34.753, 7.47, 7.631]
+        },
+        {
+          "key": "kit-starter",
+          "label": "Deploy Kit: up.mjs --only=filesystem,memory,context7 (one command)",
+          "cold": "26.6",
+          "warm": "4.4",
+          "raw": [26.593, 4.841, 3.88]
+        },
+        {
+          "key": "manual-pro",
+          "label": "By hand: brave-search + firecrawl — placeholder keys (handshake only)",
+          "cold": "29.0",
+          "warm": "7.8",
+          "raw": [29.015, 7.867, 7.811]
+        },
+        {
+          "key": "kit-pro",
+          "label": "Deploy Kit: up.mjs --only=brave-search,firecrawl (one command)",
+          "cold": "17.5",
+          "warm": "4.3",
+          "raw": [17.536, 4.422, 4.112]
+        }
+      ],
+      "failureCheck": {
+        "label": "Deploy Kit: up.mjs --only=postgres,slack with an unreachable database and a bad Slack token",
+        "seconds": "4.5",
+        "exit": 1,
+        "outcome": "both handshakes failed, both entries rolled back, no config file left behind"
+      }
+    }
   },
   "price": {
     "model": "pwyw",

@@ -47,6 +47,7 @@ export function checkLocal({ rootDir = root, cfg } = {}) {
 
   const freeIds = cfg.deploy?.freeRecipeIds || [];
   const proIds = cfg.deploy?.proRecipeIds || [];
+  const timing = cfg.deploy?.timing || null;
   const latest = json(readFileSync(path.join(rootDir, "out", "data", "latest.json")));
   const latestDate = issueDate(latest.generatedAt);
   const issueFiles = readdirSync(path.join(rootDir, "out", "data")).filter((n) => /^\d{4}-\d{2}-\d{2}\.json$/.test(n));
@@ -149,6 +150,17 @@ export function checkLocal({ rootDir = root, cfg } = {}) {
     }).map((r) => r.id);
     if (!missingCredit.length) add("PASS", "kit.credits", `CREDITS-KIT.md names the package and upstream repo of all ${recipeSpecs.length} integration recipes`);
     else add("FAIL", "kit.credits", `CREDITS-KIT.md is missing the package or upstream repo of: ${missingCredit.join(", ")}`);
+    // Measured onboarding time: the kit README must carry the same cold/warm pairs as config
+    // (config.json → deploy.timing is the single source; the site page is rendered from it).
+    const kitReadme = z.get("agent-stack-deploy-kit/kit/README.md")?.toString("utf8") || "";
+    if (timing && Array.isArray(timing.modes) && timing.modes.length) {
+      const drift = timing.modes.filter((m) => !kitReadme.includes(`| ${m.cold}s | ${m.warm}s |`)).map((m) => m.key);
+      const noRerun = !kitReadme.includes("npm run time:onboarding");
+      const fail = timing.failureCheck;
+      const noFailure = fail && !kitReadme.includes(`${fail.seconds}s`);
+      if (!drift.length && !noRerun && !noFailure) add("PASS", "kit.timing", `kit README carries all ${timing.modes.length} measured cold/warm pairs from config, the rerun command and the failure-path number`);
+      else add("FAIL", "kit.timing", `kit README is out of sync with config.deploy.timing (rows: ${drift.join(", ") || "ok"}; rerun command: ${noRerun ? "missing" : "ok"}; failure path: ${noFailure ? "missing" : "ok"})`);
+    } else add("FAIL", "kit.timing", "config.deploy.timing.modes is missing — the measured onboarding numbers need a single source");
   }
 
   // --- version records: every shipped bundle says what changed in its version ----
@@ -195,6 +207,14 @@ export function checkLocal({ rootDir = root, cfg } = {}) {
     const deprecatedCopy = ["server-github", "server-postgres", "server-slack", "server-brave-search", "6 integration recipes"].filter((s) => dk.includes(s) || idx.includes(s));
     if (!deprecatedCopy.length) add("PASS", "copy.no-stale", "no deprecated package or old recipe count in the pages");
     else add("FAIL", "copy.no-stale", `stale copy on the pages: ${deprecatedCopy.join(", ")}`);
+    if (timing?.modes?.length) {
+      const missing = timing.modes.filter((m) => !dk.includes(`>${m.cold}s</td><td>${m.warm}s<`)).map((m) => m.key);
+      const noCaveat = timing.caveat ? !dk.includes("What the stopwatch does not count") : false;
+      const fail = timing.failureCheck;
+      const noFail = fail && !(dk.includes(`${fail.seconds}s`) && dk.includes(`exit ${fail.exit}`));
+      if (!missing.length && !noCaveat && !noFail) add("PASS", "copy.timing", `deploy-kit.html shows all ${timing.modes.length} measured cold/warm pairs from config, the failure path and the lower-bound caveat`);
+      else add("FAIL", "copy.timing", `deploy-kit.html timing section out of sync with config (rows: ${missing.join(", ") || "ok"}; caveat: ${noCaveat ? "missing" : "ok"}; failure path: ${noFail ? "missing" : "ok"})`);
+    }
     const badUtm = [];
     for (const [page, html] of [["index.html", idx], ["deploy-kit.html", dk]]) {
       for (const m of html.matchAll(/href="(https:\/\/agent\.pocketsflow\.com[^"]+)"/g)) {
