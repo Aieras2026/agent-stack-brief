@@ -2,16 +2,16 @@
   {
     "date": "2027-01-02",
     "file": "digest-2027-01-02.md",
-    "total": 10,
+    "total": 11,
     "bySection": {
       "mcp": 0,
       "gh": 2,
       "npm": 5,
       "osv": 0,
-      "hn": 0,
+      "hn": 1,
       "devto": 3
     },
-    "summary": "2 releases · 5 npm updates · 3 discussions"
+    "summary": "2 releases · 5 npm updates · 4 discussions"
   },
   {
     "date": "2027-01-01",
