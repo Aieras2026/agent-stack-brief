@@ -1,9 +1,9 @@
 {
   "brand": "Agent Stack Brief",
-  "generatedAt": "2027-01-01T23:49:52.918Z",
+  "generatedAt": "2027-01-02T00:02:51.592Z",
   "window": {
-    "since": "2026-12-31T23:49:52.918Z",
-    "until": "2027-01-01T23:49:52.918Z"
+    "since": "2027-01-01T00:02:51.592Z",
+    "until": "2027-01-02T00:02:51.592Z"
   },
   "sections": {
     "mcp": {
@@ -77,17 +77,10 @@
       "warnings": []
     },
     "hn": {
-      "items": [
-        {
-          "title": "Claude fraud modules use prompt injection to deter agents from doing writeups",
-          "url": "https://news.ycombinator.com/item?id=51153304",
-          "points": 16,
-          "comments": 1,
-          "hnUrl": "https://news.ycombinator.com/item?id=51153304",
-          "createdAt": "2027-01-01T22:47:43Z"
-        }
-      ],
-      "warnings": []
+      "items": [],
+      "warnings": [
+        "The operation was aborted due to timeout"
+      ]
     },
     "osv": {
       "items": [],
