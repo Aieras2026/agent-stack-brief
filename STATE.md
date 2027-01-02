@@ -1,7 +1,7 @@
 # STATE
 
-- 阶段：**L1 自主运行中，首单计时中** —— 站点、结账、订单监测、站内归档与每 6 小时自主巡检（`9c4d8776`，ACTIVE，2026-12-29 起；原每日 15:30）继续；仅「新建独立业务」迁移暂停（方案见 `.workbuddy/plan-business-split.md`，未动后台与代码）
-- 最后更新：2026-12-30
+- 阶段：**OPEN · v0.6.0 已复上架（2027-01-02 09:35 CST），首单计时中** —— 5 个 SKU `published=true`、`storeStatus.open=true`、`--live` 96 pass · 0 fail；每 6 小时自主巡检（`9c4d8776`，ACTIVE）继续，开售期每轮流程见 `playbooks/PATROL.md`（唯一口径）；仅「新建独立业务」迁移暂停（方案见 `.workbuddy/plan-business-split.md`，未动后台与代码）
+- 最后更新：2027-01-02
 - 当前项目：Agent Stack Brief（自动简报 + 数据档案，PWYW 最低 $1）
 - 仓库：https://github.com/Airea2026/agent-stack-brief
 - 正式站点：https://airea2026.github.io/agent-stack-brief/
@@ -9,6 +9,13 @@
 - 产品线（`config.json → productLine` 单一真相）：`primary` 6b330eb67c1bf84834553233 / `agent-stack-brief`（PWYW $1+，Support & Kit）；`sample` 6b3317d67c1bf84834583b37 / `agent-stack-brief-sample`（免费样品）；`archive` 6b3317e07c1bf84834583f3a / `agent-stack-brief-archive`（$5 归档数据包）；`deploy_free` 6b35a1600cf00ed072a15bb1 / `agent-stack-deploy-starter`（免费 Deploy Starter，2026-12-31）；`deploy` 6b35a1620cf00ed072a15c34 / `agent-stack-deploy-kit`（$9 Deploy Kit，2026-12-31）；店铺 5 张卡片，任一付费 SKU（primary / archive / deploy）的 paid 订单记为成功，免费 SKU 不计收入
 - DEV 账号：`ai-era`（`aieras2026` → `aiera-2026` → `ai-era`；A 线现有 4 篇：故事文 id 5390708（4 评论）、选题文 id 5400264、registry 数据帖 id 5409505（1 条外部评论 + 已回复）、Deploy Kit 发布文 id 5419241（2026-12-31）；2026-12-29 已删无回复的旧周报 5389822 与旧选题文 5394509，URL 均为 `dev.to/ai-era/...`）
 - 定价呈现核验（2026-12-28）：买家可见面全部为付费价——产品页 `$1.00+`、按钮 `Support — from $1`、店铺卡片 `From $1.00`、结账页合计 `$1.00` / `Pay $1.00`；输入 0 或 0.5 被拦截（toast `Pay want price must be at least 1 USD`），不会进入结账。API `price: 0` 仅是 PWYW 的基础价字段（`payWant: true, minPrice: 1`），不对买家展示，无需改动
+
+## 阶段判定与上架后巡检流程（2027-01-02 09:35 CST 起，口径 = playbooks/PATROL.md）
+
+- **当前阶段：OPEN（开售期，v0.6.0）**。`config.storeStatus.open=true`；5 SKU 全部 `published=true`；附件 sha256 == `dist/`、文案 == `src/storecopy.mjs`；站点购买链接与 `Tip — from $1` CTA 已恢复；`check-product --live` 基线 **96 pass · 0 warn · 0 skip · 0 fail**。
+- **每轮巡检唯一口径：`playbooks/PATROL.md`**（S1 读状态与闸门 → S2 `--live` 开售态复核 → S3 CI/Actions → S4 订单/首单协议 → S5 流量与归因 → S6 评论与需求 → S7 渠道与配额 → S8 本轮 1 个动作 → S9 改交付物 [gate → 重传 → `--live` → push] → S10 记录 → S11 汇报）。本文件只记现状与台账，不重复流程条文。
+- **三道硬不变量**：① 交付物与仓库不一致（`--live` 任何 FAIL）即事故，先修再外发；② 改任何进包文件必须 `npm run gate` → 重传受影响附件（`gate` 重写 sample/archive zip、改 STATE 改 primary zip）→ `--live` 全绿 → 才 commit/push；③ 外发每日 ≤1 且仅 12:00–23:59 CST，原创帖滚动 7 天 ≤3 / 相邻 ≥72h / 模板轮换（最早 2027-01-05 12:00 CST）。
+- **下架打磨期（POLISHING，08:10–09:35 CST）已结束**：其规则与四段门禁留档于本文件「下架打磨阶段」与 `playbooks/PATROL.md` §6。
 
 ## 迁移至新业务与品牌化（2026-12-29 09:35 CST 用户执行）
 
@@ -551,7 +558,7 @@
 
 ## 下架打磨阶段（2027-01-02 08:10 CST 起，用户「产品没打磨完整……下架打磨，直到成熟可用」）
 
-- **阶段判定**：**REOPENED（2027-01-02 09:35 CST，v0.6.0）**。原 POLISHING（5 个 SKU `published=false`、外发冻结）已结束：v0.6 清单 ①–⑤⑦ 完成、门禁全绿、5 个 SKU 已重新 `published=true` 并换上新包与新文案。复上架后 `check-product --live` 恢复全量校验（价格 / 附件 sha256 / 文案逐字段对照 `src/storecopy.mjs` / 页面 200）；任何交付物变化仍须先 `npm run gate` → 重传 → `--live`。外发仍按节奏：每日 ≤1 且 12:00–23:59 CST；原创帖解冻后最早 2027-01-05 12:00 CST。
+- **阶段判定**：**REOPENED（2027-01-02 09:35 CST，v0.6.0）**。原 POLISHING（5 个 SKU `published=false`、外发冻结）已结束：v0.6 清单 ①–⑤⑦ 完成、门禁全绿、5 个 SKU 已重新 `published=true` 并换上新包与新文案。复上架后 `check-product --live` 恢复全量校验（价格 / 附件 sha256 / 文案逐字段对照 `src/storecopy.mjs` / 页面 200）；任何交付物变化仍须先 `npm run gate` → 重传 → `--live`。外发仍按节奏：每日 ≤1 且 12:00–23:59 CST；原创帖解冻后最早 2027-01-05 12:00 CST。**开售期每轮巡检流程改按 `playbooks/PATROL.md`（唯一口径）执行，本节仅留档打磨期规则。**
 - **销售总开关**：`config.json → storeStatus.open=true`（已恢复，2027-01-02 09:35 CST）。为 false 时的下架态规则保留备用：购买链接 / JSON-LD offers 不渲染、所有页面 paused 提示、`live.paused` 要求 5 个 SKU `published=false`。
 - **恢复上架四段门禁（缺一不可）**：① `npm run gate` 全绿（brief 测试 + pack:all + check-product 本地）；② `node scripts/check-product.mjs --live` 全绿（价格/附件 sha256/文案/页面 200）；③ 三处版本记录一致（`CHANGELOG.md`、CLI `CHANGELOG.md`、`kit/CHANGELOG.md`）+ 本版 Added/Changed/Fixed/Removed 写清；④ 用户终审价值页与门禁报告后放行；另需 3 位外部测试者独立跑通记录。
 - **消费者四问 / v0.6 范围**：`.workbuddy/product-value-2027-01-02.md`。免费层「找问题」（doctor），付费层只卖 P1 省时间（实测计时）/ P2 失败回滚（自动回滚 + 破坏性测试）/ P3 排障参考（真实报错原文）。
@@ -640,3 +647,13 @@
 - **修复**：不改文案、不改 `published`；按当前 dist 重传 primary / sample / archive（备份 `.workbuddy/pf-backup-2027-01-02-reupload.json`，CDN sha256 全部 MATCH）。复跑：`npm run gate` → brief 78 测试 / `test-kit` 12/12 / 本地 44 pass · 0 fail；`--live` → **96 pass · 0 warn · 0 skip · 0 fail**。
 - **数据**：付费订单 0 / $0（watch-orders，checkedAt 01:33Z）；GoatCounter today=0 / last7d=16；A 线 4 篇 82 阅读 / 1 反应 / 8 评论 / UTM 29/29（无新评论）；C 线 4 篇 12 阅读（只读诊断）；Actions：digest 53230084955 success（v0.6.0 push）、orders success。
 - **注意（流程）**：`npm run gate` 的 `pack:all` 会重写 sample/archive zip（时间戳），改 STATE.md 会改 primary zip → **每次 gate 后必须重传受影响的附件再跑 `--live`**，否则下一次巡检 `live.file` 必 FAIL。复检：下次巡检 `--live` 与 CI digest。
+
+## 动作台账（2027-01-02 10:00 CST，复上架后巡检流程写完整 + 流程口径统一）
+
+- **gap**：v0.6.0 复上架后，开售期巡检规则散在 4 处且互有冲突——自动化提示词（09:35 版）、skill `阶段 0`（5 条要点）、STATE「下架打磨阶段」（标题与措辞仍是打磨期，文末仍写「全部完成并按四段门禁复检后才恢复上架」）、`channels.json`（glama / pulsemcp 的 `next` 仍写「外发冻结」、`policy.originalArticlesPerWeek=2` 与现行「滚动 7 天 ≤3 / 相邻 ≥72h / 模板轮换」不一致）、`references/runbook.md` §5 仍写「原创帖 ≤2 篇/周、间隔 ≥24h」。没有一份可照着逐条执行、带验收线与异常处置的完整流程。
+- **动作（文档与配置口径，非外发；记「维护」，不占配额）**：
+  - 新增 `playbooks/PATROL.md`（开售期巡检唯一口径）：§1 阶段判定与 OPEN / POLISHING 基线对照（`--live` 96 pass vs 53 pass·6 skip）；§2 每轮 S1–S11（读状态与闸门 → `--live` 开售态复核 → CI/Actions → 订单与首单协议 → 流量与归因 → 评论与需求 → 渠道与配额 → 本轮 1 个动作 → 改交付物 gate→重传→`--live`→push → 记录 → 汇报模板）；§3 上架后时间表（01-04 23:46Z outreach、01-05 12:00 原创帖、01-07 npm token、01-09 外部反馈、01-11 / 01-27 / 02-26 闸门）；§4 首单协议；§5 异常处置表（`live.file` / `live.copy-current` / `live.paused` / `live.price` / `live.npm-*` / Actions failure 等 9 类）；§6 再次下架与四段门禁留档；§7 禁止事项。
+  - `STATE.md`：顶部阶段行改 OPEN（v0.6.0）+ 最后更新 2027-01-02；头部新增「阶段判定与上架后巡检流程」节（现状 + 指向 `playbooks/PATROL.md` + 三道硬不变量）；「下架打磨阶段」REOPENED 行标注仅留档。
+  - 同步：skill `agent-stack-patrol/SKILL.md` 阶段 0 改为指向 `playbooks/PATROL.md`；`playbooks/TRAFFIC.md` §4 加口径指针；`references/runbook.md` §5 原创帖规则与校准日期改齐；`channels.json` 更新 `updatedAt` 与 `policy.originalArticlesPerWeek` 表述、glama / pulsemcp 的 `next` 改为「已复上架，12:00 CST 外发窗口按 Q1 Glama → Q2 PulseMCP 推进」。
+- **验收证据**：`npm run gate`（brief 78 测试 / 本地 check-product 44 pass / test-kit 12）；重传受影响附件（primary / sample / archive，CDN sha256 MATCH）；`check-product --live` 96 pass · 0 warn · 0 skip · 0 fail；`playbooks/PATROL.md` 随仓库与 kit zip 分发（站点只发布 `out/`，不进站点）；CI digest 复核见下。
+- **复检**：下一轮巡检按 `playbooks/PATROL.md` S1–S11 执行；2027-01-04T23:46Z 后 outreach 额度、2027-01-05 12:00 CST 原创帖额度、2027-01-07 npm token、2027-01-09 外部反馈。

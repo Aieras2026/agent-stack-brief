@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2027-01-02T08:10:00+08:00",
+  "updatedAt": "2027-01-02T10:05:00+08:00",
   "owner": "Agent Stack Brief (A 线)",
   "policy": {
     "zeroBudget": true,
     "noSpam": "不群发、不刷评、不买量；同一渠道不重复提交；每个平台先读规则再发。",
     "outboundDailyCap": 1,
     "outboundWindows": "12:00-23:59 CST（UTC+8）",
-    "originalArticlesPerWeek": 2,
+    "originalArticles": "滚动 7 天 ≤3 篇、相邻 ≥72h、连续两篇不同模板（T1–T6，台账记 template）；最早 2027-01-05 12:00 CST",
     "outreach": "config.json → outreach（滚动 7 天 ≤3、每日 ≤1、间隔 ≥24h、自链 ≤1）",
     "channelSubmissionPerChannel": 1,
     "lowRiskInternal": "站内/README/仓库元数据/结构化数据等低风险优化各巡检窗口可做，同一改动不重复。"
@@ -100,8 +100,8 @@
       "owner": "ai",
       "reach": "medium",
       "cost": "free",
-      "after": "2027-01-01 22:55 CST 复核 /submit：现改为「提交 AI catalog（/.well-known/ai-catalog.json）」入口，Server Card 只描述 remote 端点（streamable-http/sse），本地 stdio 的 agent-stack-deploy 不适用；页面称无需账号、可 POST url 给 https://www.pulsemcp.com/submit。 | 2027-01-02 08:10 CST 起：产品下架打磨（config.storeStatus.open=false，5 SKU unpublished），外发冻结；恢复上架（四段门禁 + 用户放行）后再按原计划执行 Glama / PulseMCP 提交。",
-      "next": "2027-01-02 08:10 CST 起：产品下架打磨（config.storeStatus.open=false，5 SKU unpublished），外发冻结；恢复上架（四段门禁 + 用户放行）后再按原计划执行 Glama / PulseMCP 提交。"
+      "after": "2027-01-01 22:55 CST 复核 /submit：现改为「提交 AI catalog（/.well-known/ai-catalog.json）」入口，Server Card 只描述 remote 端点（streamable-http/sse），本地 stdio 的 agent-stack-deploy 不适用；页面称无需账号、可 POST url 给 https://www.pulsemcp.com/submit。 | 2027-01-02 09:35 CST 已复上架（v0.6.0，storeStatus.open=true）；冻结解除，待 12:00–23:59 CST 外发窗口按 Q1 Glama → Q2 PulseMCP 执行（每日 ≤1；先查是否已自动收录，登录墙 / 付费即记 blocked 并同轮改下一个）。",
+      "next": "2027-01-02 09:35 CST 已复上架（v0.6.0）：12:00–23:59 CST 外发窗口内按 Q1 Glama → Q2 PulseMCP 推进（每日 ≤1，先查是否已自动收录，遇登录墙 / 付费记 blocked 并同轮改下一个）。"
     },
     {
       "id": "glama",
@@ -112,8 +112,8 @@
       "owner": "ai",
       "reach": "high",
       "cost": "free",
-      "after": "2027-01-01 23:55 CST：用现有浏览器配置（.workbuddy/pw/dailydev-chrome，GitHub Airea2026 已登录）走 Glama Sign In → GitHub OAuth（scope read:user/user:email/read:org）→ complete-profile 创建 Glama 账号成功（.workbuddy/pw/glama-login.mjs、glama-create.mjs）。Add Server 弹窗有两个页签：「Runs from source」（Name / Description / GitHub Repository URL；要求仓库含实现代码非仅文档）与「Hosted endpoint」；提交后需按邮件提供 Dockerfile 做安全与质量检查，通过才被索引。干跑脚本 .workbuddy/pw/glama-submit.mjs（name=Agent Stack Deploy，repo=https://github.com/Airea2026/agent-stack-deploy）已 PASS，未提交（01-01 外发配额 10:02 已用于 daily.dev）。 | 2027-01-02 08:10 CST 起：产品下架打磨（config.storeStatus.open=false，5 SKU unpublished），外发冻结；恢复上架（四段门禁 + 用户放行）后再按原计划执行 Glama / PulseMCP 提交。",
-      "next": "2027-01-02 08:10 CST 起：产品下架打磨（config.storeStatus.open=false，5 SKU unpublished），外发冻结；恢复上架（四段门禁 + 用户放行）后再按原计划执行 Glama / PulseMCP 提交。"
+      "after": "2027-01-01 23:55 CST：用现有浏览器配置（.workbuddy/pw/dailydev-chrome，GitHub Airea2026 已登录）走 Glama Sign In → GitHub OAuth（scope read:user/user:email/read:org）→ complete-profile 创建 Glama 账号成功（.workbuddy/pw/glama-login.mjs、glama-create.mjs）。Add Server 弹窗有两个页签：「Runs from source」（Name / Description / GitHub Repository URL；要求仓库含实现代码非仅文档）与「Hosted endpoint」；提交后需按邮件提供 Dockerfile 做安全与质量检查，通过才被索引。干跑脚本 .workbuddy/pw/glama-submit.mjs（name=Agent Stack Deploy，repo=https://github.com/Airea2026/agent-stack-deploy）已 PASS，未提交（01-01 外发配额 10:02 已用于 daily.dev）。 | 2027-01-02 09:35 CST 已复上架（v0.6.0，storeStatus.open=true）；冻结解除，待 12:00–23:59 CST 外发窗口按 Q1 Glama → Q2 PulseMCP 执行（每日 ≤1；先查是否已自动收录，登录墙 / 付费即记 blocked 并同轮改下一个）。",
+      "next": "2027-01-02 09:35 CST 已复上架（v0.6.0）：12:00–23:59 CST 外发窗口内按 Q1 Glama → Q2 PulseMCP 推进（每日 ≤1，先查是否已自动收录，遇登录墙 / 付费记 blocked 并同轮改下一个）。"
     },
     {
       "id": "bluesky",
