@@ -1,13 +1,15 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { esc, toMarkdown, toHtml, toRss, counts, toArchiveIndex, toSitemap, toRobots, toLlmsTxt, monthlyRollup, signalsRollup, toSignals, toMonthly, toMonthlyIndex, toDeployKit, toHashnodeWidget, toUpdates } from "../src/render.mjs";
+import { supportCta, topStrip, deployKitCta, moreSkusCta, salesOpen, esc, toMarkdown, toHtml, toRss, counts, toArchiveIndex, toSitemap, toRobots, toLlmsTxt, monthlyRollup, signalsRollup, toSignals, toMonthly, toMonthlyIndex, toDeployKit, toHashnodeWidget, toUpdates } from "../src/render.mjs";
 import { utmUrl } from "../src/attribution.mjs";
 
 const root = new URL("../", import.meta.url);
 const cfg = JSON.parse(readFileSync(new URL("config.json", root), "utf8"));
-const cfgWithBuy = { ...cfg, buyUrl: "https://store.example/checkout?productId=demo" };
-const cfgNoBuy = { ...cfg, buyUrl: "" };
+const OPEN = { ...cfg.storeStatus, open: true };
+const cfgWithBuy = { ...cfg, storeStatus: OPEN, buyUrl: "https://store.example/checkout?productId=demo" };
+const cfgNoBuy = { ...cfg, storeStatus: OPEN, buyUrl: "" };
+const cfgPaused = { ...cfg, storeStatus: { open: false, since: "2027-01-02", title: "Polishing v0.6 — sales are paused.", note: "Existing buyers keep their files." } };
 const digest = JSON.parse(readFileSync(new URL("test/fixtures/digest.json", root), "utf8"));
 
 test("counts totals every section including devto", () => {
@@ -173,7 +175,7 @@ test("archive index, sitemap and robots list every issue", () => {
 });
 
 test("llms.txt is an llmstxt.org map built from config: pages, free CLI/MCP server, every SKU", () => {
-  const txt = toLlmsTxt(cfg);
+  const txt = toLlmsTxt(cfgWithBuy);
   assert.ok(txt.startsWith(`# ${cfg.brand}\n\n> ${cfg.tagline}\n`), "h1 + blockquote summary");
   const base = cfg.siteUrl.replace(/\/$/, "");
   for (const page of ["/", "/archive/", "/monthly/", "/signals.html", "/data/latest.json", "/deploy-kit.html", "/rss.xml"]) {
@@ -188,10 +190,12 @@ test("llms.txt is an llmstxt.org map built from config: pages, free CLI/MCP serv
 });
 
 test("llms.txt drops the CLI section when no npm package is configured and stays free of stale handles", () => {
-  const txt = toLlmsTxt({ ...cfg, deploy: { ...cfg.deploy, npm: "" } });
+  const txt = toLlmsTxt({ ...cfg, storeStatus: OPEN, deploy: { ...cfg.deploy, npm: "" } });
   assert.ok(!txt.includes("stdio MCP server"));
   assert.ok(txt.includes("## Support and offline packs"));
-  assert.ok(toLlmsTxt(cfg) === toLlmsTxt(cfg), "deterministic");
+  assert.ok(toLlmsTxt(cfgWithBuy) === toLlmsTxt(cfgWithBuy), "deterministic");
+  const paused = toLlmsTxt({ ...cfg, storeStatus: { open: false, title: "t", note: "n" } });
+  assert.ok(paused.includes("## Status") && !/agent.pocketsflow.com/.test(paused), "paused llms.txt states the status instead of listing products for sale");
 });
 
 test("a clean issue reports every source as checked and carries no coverage warning", () => {
@@ -401,4 +405,33 @@ test("toUpdates renders every entry from data, escapes html and links the nav", 
   assert.ok(toUpdates({ entries: [] }, cfgWithBuy).includes("No updates yet."));
   const shipped = JSON.parse(readFileSync(new URL("updates.json", root), "utf8"));
   assert.ok(shipped.entries.length >= 1 && shipped.entries[0].items.length >= 1, "updates.json carries at least one dated entry");
+});
+
+
+test("paused storefront: no checkout links anywhere, a paused notice on every page, and no offers in JSON-LD", () => {
+  assert.equal(salesOpen(cfgPaused), false);
+  assert.equal(salesOpen(cfgWithBuy), true);
+  const opts = { buyUrl: "https://store.example/checkout?productId=demo", storeStatus: { open: false, title: "Polishing v0.6", note: "n" } };
+  // every CTA helper that would sell returns nothing while the store is closed
+  for (const fn of [supportCta, topStrip, deployKitCta, moreSkusCta]) assert.equal(fn({ ...cfgWithBuy, ...opts }, "issue"), "", fn.name + " must be silent while paused");
+  const html = toHtml(digest, { ...cfgWithBuy, ...opts });
+  assert.ok(html.includes('class="paused"'), "issue page carries the notice");
+  assert.ok(!/href="https:\/\/agent\.pocketsflow\.com/.test(html), "no store link on the issue page");
+  assert.ok(!/href="https:\/\/store\.example/.test(html), "no checkout link either");
+  const dk = toDeployKit({ ...cfgWithBuy, ...opts });
+  assert.ok(dk.includes('class="paused"') && dk.includes("Not on sale while we polish"), "deploy-kit page explains the pause");
+  assert.ok(!/href="https:\/\/agent\.pocketsflow\.com/.test(dk), "no buy button or offer link on the deploy-kit page");
+  assert.ok(!dk.includes('"offers"'), "JSON-LD drops the offers while paused");
+  assert.ok(dk.includes("What we can do") && dk.includes("Step 1"), "the explanatory content stays");
+  const w = toHashnodeWidget({ ...cfgWithBuy, ...opts });
+  assert.ok(w.includes("sales paused") && !/href="https:\/\/agent\.pocketsflow\.com/.test(w), "widget swaps product links for the status link");
+  const md = toMarkdown(digest, { ...cfgWithBuy, ...opts });
+  assert.ok(md.includes("Sales are paused") && !md.includes("store.example") && !md.includes("agent.pocketsflow.com/"), "markdown digest carries the status line, not links");
+});
+
+test("shipped config keeps sales paused and the product changelog records the shipped version", () => {
+  assert.equal(cfg.storeStatus.open, false, "config.storeStatus.open is the single sales switch");
+  const ch = readFileSync(new URL("CHANGELOG.md", root), "utf8");
+  assert.ok(ch.includes(`## [${cfg.deploy.kitVersion}]`), "CHANGELOG.md has a section for the shipped kit/CLI version");
+  assert.ok(ch.includes("### Added") && ch.includes("### Changed") && ch.includes("### Removed"), "changelog separates Added / Changed / Removed");
 });

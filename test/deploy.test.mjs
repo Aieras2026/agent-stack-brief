@@ -6,6 +6,7 @@ import { utmUrl } from "../src/attribution.mjs";
 import { esc } from "../src/render.mjs";
 
 const cfg = JSON.parse(readFileSync(new URL("../config.json", import.meta.url), "utf8"));
+const OPEN = { ...cfg, storeStatus: { ...(cfg.storeStatus || {}), open: true } };
 
 test("productLine keeps paid flags truthful for the deploy SKUs", () => {
   const byRole = Object.fromEntries(cfg.productLine.map((p) => [p.role, p]));
@@ -19,11 +20,11 @@ test("productLine keeps paid flags truthful for the deploy SKUs", () => {
 });
 
 test("deploy-kit landing page is config-driven, attributed and measurable", () => {
-  const html = toDeployKit(cfg);
+  const html = toDeployKit(OPEN);
   assert.ok(html.includes('<link rel="canonical" href="https://airea2026.github.io/agent-stack-brief/deploy-kit.html">'));
   for (const role of ["deploy_free", "deploy"]) {
     const p = cfg.productLine.find((x) => x.role === role);
-    const url = utmUrl(p.url, cfg, { source: "site", content: "deploy-kit" });
+    const url = utmUrl(p.url, OPEN, { source: "site", content: "deploy-kit" });
     assert.ok(html.includes(esc(url)), `missing attributed link for ${role}`);
     assert.ok(html.includes(`data-goatcounter-click="outbound/product-${role}"`), `missing click event for ${role}`);
     assert.ok(html.includes(p.name), `missing product name for ${role}`);
@@ -34,12 +35,12 @@ test("deploy-kit landing page is config-driven, attributed and measurable", () =
 });
 
 test("deploy-kit page answers: what we can do, what you are missing, how it is solved", () => {
-  const html = toDeployKit(cfg);
+  const html = toDeployKit(OPEN);
   for (const s of ["What we can do", "What are you missing", "preflight.mjs", "SOLUTIONS.md", "up.mjs", "fix.mjs", "one-click"]) {
     assert.ok(html.includes(s), `landing page must include: ${s}`);
   }
   assert.ok(html.indexOf("<h2>What we can do</h2>") < html.indexOf("Step 1"), "problem-first sections come before the step-by-step");
   assert.ok(html.indexOf("<h2>What are you missing?") < html.indexOf("Step 1"), "missing-inputs table comes before the step-by-step");
-  const strip = topStrip(cfg, "issue");
+  const strip = topStrip(OPEN, "issue");
   assert.ok(strip.includes("Missing a token"), "above-the-fold strip uses the what-are-you-missing framing");
 });

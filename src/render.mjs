@@ -9,7 +9,17 @@ export const esc = (s = "") =>
 
 export const issueDate = (isoOrMs) => new Date(isoOrMs).toISOString().slice(0, 10);
 
-export const hasBuyLink = (cfg) => Boolean(cfg.buyUrl) && !/YOUR-|REPLACE_ME/.test(cfg.buyUrl);
+// Sales switch — single truth: config.storeStatus.open. When false the products are being polished:
+// every checkout link disappears from the site, a status notice is shown instead, and the store
+// SKUs must be unpublished (scripts/check-product.mjs --live fails unless published === false).
+export const salesOpen = (cfg) => cfg?.storeStatus?.open !== false;
+export const pausedNotice = (cfg) => {
+  if (salesOpen(cfg)) return "";
+  const st = cfg.storeStatus || {};
+  const link = `<a href="${esc(siteBase(cfg))}/updates.html">What we are fixing</a>`;
+  return `<div class="paused"><strong>${esc(st.title || "Polishing the next version — sales are paused.")}</strong> ${esc(st.note || "")} ${link}.</div>`;
+};
+export const hasBuyLink = (cfg) => salesOpen(cfg) && Boolean(cfg.buyUrl) && !/YOUR-|REPLACE_ME/.test(cfg.buyUrl);
 
 // Privacy-friendly, cookie-less page counting (GoatCounter). Driven by config.analytics.goatcounter;
 // the script itself is vendored at assets/goatcounter.js and served first-party, because the upstream
@@ -31,6 +41,7 @@ export const clickAttr = (cfg, path) => {
 // recipe counts come from config.productLine / config.deploy; the click is tracked so the
 // landing page's pull can be compared with store clicks (`outbound/product-*`).
 export function deployKitCta(cfg, content = "issue") {
+  if (!salesOpen(cfg)) return "";
   const pick = (role) => (cfg.productLine || []).find((p) => p.role === role);
   const starter = pick("deploy_free");
   const kit = pick("deploy");
@@ -53,6 +64,7 @@ export function deployKitCta(cfg, content = "issue") {
 // click from the pages that actually get traffic. Labels and prices come from config, never copy;
 // each click is tracked with its own `outbound/product-<role>` event.
 export function moreSkusCta(cfg, content = "issue") {
+  if (!salesOpen(cfg)) return "";
   const pick = (role) => (cfg.productLine || []).find((p) => p.role === role);
   const link = (p) => {
     const label = String(p.name || "").split("—").pop().trim() || p.slug || p.id;
@@ -211,6 +223,8 @@ export function toMarkdown(d, cfg, opts = {}) {
   ];
   if (hasBuyLink(cfg)) {
     footer.push(`_Found this useful? Support it — pay what you want, from $${cfg.price.minUsd}: ${cfg.buyUrl}_`);
+  } else if (!salesOpen(cfg)) {
+    footer.push(`_Sales are paused while we polish the next version; the brief stays free. What we are fixing: ${siteBase(cfg)}/updates.html_`);
   }
   footer.push(`_Free JSON, archive, signals and RSS: ${cfg.siteUrl}_`);
   footer.push(`_Sources checked: ${coverageLine(d)}_`);
@@ -234,6 +248,9 @@ code{font:12.5px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;backgr
 .strip{margin:10px 0 0;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;padding:9px 12px;font-size:13.5px;color:var(--muted)}
 .strip strong{color:var(--fg)}.strip a{font-weight:600}
 .cov{margin:14px 0 0;background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn-fg);border-radius:10px;padding:10px 14px;font-size:13.5px}
+.paused{margin:0 0 18px;background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn-fg);border-radius:10px;padding:10px 14px;font-size:13.5px}
+.paused a{color:inherit;text-decoration:underline}
+.paused-inline{font-style:normal;font-weight:600;color:var(--warn-fg);background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:6px;padding:2px 8px;font-size:13px}
 .cov strong{font-weight:600}
 .cta a.btn{display:inline-block;margin-top:10px;background:var(--accent);color:#fff;padding:9px 14px;border-radius:8px;font-weight:600}
 .cta p.alt{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:13.5px}.cta p.alt a{font-weight:600}
@@ -329,7 +346,7 @@ export function toHtml(d, cfg, opts = {}) {
 <link rel="alternate" type="application/rss+xml" title="${esc(cfg.brand)} RSS" href="${esc(`${base}/rss.xml`)}">
 ${jsonLd(issueJsonLd(d, cfg, { canonical }))}
 <style>${STYLE}</style></head><body><main>
-<nav class="nav"><a href="${esc(base)}/">Today</a><a href="${esc(base)}/archive/">Archive</a><a href="${esc(base)}/monthly/">Monthly</a><a href="${esc(base)}/signals.html">Signals</a><a href="${esc(base)}/deploy-kit.html">Deploy Kit</a><a href="${esc(base)}/updates.html">Updates</a><a href="${esc(base)}/rss.xml">RSS</a></nav>
+<nav class="nav"><a href="${esc(base)}/">Today</a><a href="${esc(base)}/archive/">Archive</a><a href="${esc(base)}/monthly/">Monthly</a><a href="${esc(base)}/signals.html">Signals</a><a href="${esc(base)}/deploy-kit.html">Deploy Kit</a><a href="${esc(base)}/updates.html">Updates</a><a href="${esc(base)}/rss.xml">RSS</a></nav>${pausedNotice(cfg)}
 <h1>${esc(cfg.brand)} — ${esc(date)}</h1>
 <div class="meta">${esc(cfg.tagline)}</div>
 <div class="summary"><strong>${esc(opts.summaryLabel || "Today")}:</strong> ${esc(summary)}</div>
@@ -367,7 +384,7 @@ ${jsonLd({
   hasPart: history.slice(0, 50).map((h) => ({ "@type": "Article", headline: `${cfg.brand} — ${h.date}`, url: `${base}/archive/${h.date}.html`, datePublished: h.date })),
 })}
 <style>${STYLE}</style></head><body><main>
-<nav class="nav"><a href="${esc(base)}/">Today</a><a href="${esc(base)}/archive/">Archive</a><a href="${esc(base)}/monthly/">Monthly</a><a href="${esc(base)}/signals.html">Signals</a><a href="${esc(base)}/deploy-kit.html">Deploy Kit</a><a href="${esc(base)}/updates.html">Updates</a><a href="${esc(base)}/rss.xml">RSS</a></nav>
+<nav class="nav"><a href="${esc(base)}/">Today</a><a href="${esc(base)}/archive/">Archive</a><a href="${esc(base)}/monthly/">Monthly</a><a href="${esc(base)}/signals.html">Signals</a><a href="${esc(base)}/deploy-kit.html">Deploy Kit</a><a href="${esc(base)}/updates.html">Updates</a><a href="${esc(base)}/rss.xml">RSS</a></nav>${pausedNotice(cfg)}
 <h1>${esc(cfg.brand)} — Archive</h1>
 <div class="meta">${esc(cfg.tagline)}</div>
 <ul>${rows || `<li><p>No issues yet.</p></li>`}</ul>
@@ -427,7 +444,7 @@ export function toLlmsTxt(cfg) {
       ""
     );
   }
-  const skus = (cfg.productLine || []).filter((p) => p && p.url);
+  const skus = salesOpen(cfg) ? (cfg.productLine || []).filter((p) => p && p.url) : [];
   if (skus.length) {
     lines.push("## Support and offline packs (all reading is free)");
     for (const p of skus) {
@@ -436,8 +453,10 @@ export function toLlmsTxt(cfg) {
     }
     lines.push("");
   }
-  if (cfg.buyUrl) {
+  if (hasBuyLink(cfg)) {
     lines.push("## Optional", `- [Support the run](${cfg.buyUrl}): pay what you want, from $${Number(cfg.price?.minUsd ?? 1)}.`, "");
+  } else if (!salesOpen(cfg)) {
+    lines.push("## Status", `- Sales are paused while we polish the next version. The brief stays free. What we are fixing: ${siteBase(cfg)}/updates.html`, "");
   }
   return `${lines.join("\n").trimEnd()}\n`;
 }
@@ -524,7 +543,7 @@ export function toMonthly(rollup, cfg, opts = {}) {
 <link rel="alternate" type="application/rss+xml" title="${esc(cfg.brand)} RSS" href="${esc(base)}/rss.xml">
 ${jsonLd(ld)}
 <style>${STYLE}</style></head><body><main>
-<nav class="nav"><a href="${esc(base)}/">Today</a><a href="${esc(base)}/archive/">Archive</a><a href="${esc(base)}/monthly/">Monthly</a><a href="${esc(base)}/signals.html">Signals</a><a href="${esc(base)}/deploy-kit.html">Deploy Kit</a><a href="${esc(base)}/updates.html">Updates</a><a href="${esc(base)}/rss.xml">RSS</a></nav>
+<nav class="nav"><a href="${esc(base)}/">Today</a><a href="${esc(base)}/archive/">Archive</a><a href="${esc(base)}/monthly/">Monthly</a><a href="${esc(base)}/signals.html">Signals</a><a href="${esc(base)}/deploy-kit.html">Deploy Kit</a><a href="${esc(base)}/updates.html">Updates</a><a href="${esc(base)}/rss.xml">RSS</a></nav>${pausedNotice(cfg)}
 <h1>${esc(title)}</h1>
 <div class="meta">${esc(desc)}</div>
 <div class="summary"><strong>${esc(label)}:</strong> ${rollup.total} distinct items across ${rollup.days} issue${rollup.days === 1 ? "" : "s"}.</div>
@@ -548,7 +567,7 @@ export function toMonthlyIndex(months, cfg) {
 <link rel="canonical" href="${esc(base)}/monthly/">
 <link rel="alternate" type="application/rss+xml" title="${esc(cfg.brand)} RSS" href="${esc(base)}/rss.xml">
 <style>${STYLE}</style></head><body><main>
-<nav class="nav"><a href="${esc(base)}/">Today</a><a href="${esc(base)}/archive/">Archive</a><a href="${esc(base)}/monthly/">Monthly</a><a href="${esc(base)}/signals.html">Signals</a><a href="${esc(base)}/deploy-kit.html">Deploy Kit</a><a href="${esc(base)}/updates.html">Updates</a><a href="${esc(base)}/rss.xml">RSS</a></nav>
+<nav class="nav"><a href="${esc(base)}/">Today</a><a href="${esc(base)}/archive/">Archive</a><a href="${esc(base)}/monthly/">Monthly</a><a href="${esc(base)}/signals.html">Signals</a><a href="${esc(base)}/deploy-kit.html">Deploy Kit</a><a href="${esc(base)}/updates.html">Updates</a><a href="${esc(base)}/rss.xml">RSS</a></nav>${pausedNotice(cfg)}
 <h1>${esc(cfg.brand)} — Monthly</h1>
 <div class="meta">Each month rolls up every distinct item seen in the daily issues, so it keeps growing as the archive does.</div>
 <ul>${rows || `<li><p>No months yet.</p></li>`}</ul>
@@ -692,7 +711,7 @@ export function toSignals(rollup, cfg) {
 <link rel="alternate" type="application/rss+xml" title="${esc(cfg.brand)} RSS" href="${esc(`${base}/rss.xml`)}">
 ${jsonLd(ld)}
 <style>${STYLE}</style></head><body><main>
-<nav class="nav"><a href="${esc(base)}/">Today</a><a href="${esc(base)}/archive/">Archive</a><a href="${esc(base)}/monthly/">Monthly</a><a href="${esc(base)}/signals.html">Signals</a><a href="${esc(base)}/deploy-kit.html">Deploy Kit</a><a href="${esc(base)}/updates.html">Updates</a><a href="${esc(base)}/rss.xml">RSS</a></nav>
+<nav class="nav"><a href="${esc(base)}/">Today</a><a href="${esc(base)}/archive/">Archive</a><a href="${esc(base)}/monthly/">Monthly</a><a href="${esc(base)}/signals.html">Signals</a><a href="${esc(base)}/deploy-kit.html">Deploy Kit</a><a href="${esc(base)}/updates.html">Updates</a><a href="${esc(base)}/rss.xml">RSS</a></nav>${pausedNotice(cfg)}
 <h1>${esc(title)}</h1>
 <div class="meta">A running tally computed from every daily issue's machine-readable JSON — free, source-linked, rebuilt daily.</div>
 <div class="summary"><strong>Tracking:</strong> ${esc(String(rollup.issues))} issue${rollup.issues === 1 ? "" : "s"} (${esc(range)}) · ${esc(String(rollup.distinct))} distinct item${rollup.distinct === 1 ? "" : "s"} · ${esc(String(rollup.mentions))} total mention${rollup.mentions === 1 ? "" : "s"} · ${keysLine(rollup.bySection, sectionLabel)}</div>
@@ -746,12 +765,18 @@ export function toDeployKit(cfg) {
     .map((r) => `<tr><td><code>${esc(r[0])}</code></td><td>${r[1]}</td><td>${r[2].toLocaleString("en-US")}</td><td>~${r[3].toLocaleString("en-US")}</td><td>${esc(r[4])}</td></tr>`)
     .join("");
 
-  const starterCard = starter
+  let starterCard = starter
     ? `<div class="card"><h3>${esc(starter.name)}</h3><p><strong>Free basics — find the problem and wire one server:</strong> <code>npx agent-stack-deploy doctor</code> diagnoses your client configs (wrong root key, missing token, duplicates, unpinned packages, <code>--live</code> handshakes), and ${freeN} starter recipes (${esc(freeIds.join(", "))}) install with <code>add</code> + <code>verify</code>. MIT source, all four client writers, MCP server mode.</p><a class="btn alt" href="${esc(utmUrl(starter.url, cfg, { source: "site", content: "deploy-kit" }))}" ${clickAttr(cfg, `outbound/product-${starter.role}`)}>Download starter zip — Free</a></div>`
     : "";
-  const kitCard = kit
+  let kitCard = kit
     ? `<div class="card"><h3>${esc(kit.name)}</h3><p><strong>Detailed solution + three one-click scripts:</strong> <code>kit/SOLUTIONS.md</code> walks through every integration (what you are missing, where to get it, verify, troubleshooting); <code>kit/scripts/preflight.mjs</code> tells you what you are missing right now; <code>kit/scripts/up.mjs</code> prefetches every package in parallel, writes all chosen servers in one write (backup first) and handshakes each one; <code>kit/scripts/fix.mjs</code> repairs the <code>doctor</code> findings that can be fixed mechanically. Includes ${proN} integration recipes (${esc(proIds.join(", "))}), <code>preflight.json</code> and offline docs. ${freeN + proN} recipes total.</p><a class="btn" href="${esc(utmUrl(kit.url, cfg, { source: "site", content: "deploy-kit" }))}" ${clickAttr(cfg, `outbound/product-${kit.role}`)}>Get Deploy Kit — $${esc(String(kit.priceUsd))}</a></div>`
     : "";
+
+  if (!salesOpen(cfg)) {
+    const note = `<em class="paused-inline">Not on sale while we polish v0.6 — see <a href="${esc(base)}/updates.html">updates</a></em>`;
+    starterCard = starterCard.replace(/<a class="btn[^>]*>[^<]*<\/a>/, note);
+    kitCard = kitCard.replace(/<a class="btn[^>]*>[^<]*<\/a>/, note);
+  }
 
   const ld = {
     "@context": "https://schema.org",
@@ -762,9 +787,11 @@ export function toDeployKit(cfg) {
     url: canonical,
     sameAs: repo || undefined,
     description: "One command to wire an MCP server into Claude Code, Cursor, VS Code or Claude Desktop and smoke-test it with a real initialize/tools/list handshake.",
-    offers: [starter, kit]
-      .filter(Boolean)
-      .map((p) => ({ "@type": "Offer", name: p.name, price: String(p.priceUsd), priceCurrency: "USD", url: p.url })),
+    offers: salesOpen(cfg)
+      ? [starter, kit]
+          .filter(Boolean)
+          .map((p) => ({ "@type": "Offer", name: p.name, price: String(p.priceUsd), priceCurrency: "USD", url: p.url }))
+      : undefined,
   };
 
   return `<!doctype html>
@@ -780,7 +807,7 @@ export function toDeployKit(cfg) {
 <link rel="alternate" type="application/rss+xml" title="${esc(cfg.brand)} RSS" href="${esc(`${base}/rss.xml`)}">
 ${jsonLd(ld)}
 <style>${STYLE}</style></head><body><main>
-<nav class="nav"><a href="${esc(base)}/">Today</a><a href="${esc(base)}/archive/">Archive</a><a href="${esc(base)}/monthly/">Monthly</a><a href="${esc(base)}/signals.html">Signals</a><a href="${esc(base)}/deploy-kit.html">Deploy Kit</a><a href="${esc(base)}/updates.html">Updates</a><a href="${esc(base)}/rss.xml">RSS</a></nav>
+<nav class="nav"><a href="${esc(base)}/">Today</a><a href="${esc(base)}/archive/">Archive</a><a href="${esc(base)}/monthly/">Monthly</a><a href="${esc(base)}/signals.html">Signals</a><a href="${esc(base)}/deploy-kit.html">Deploy Kit</a><a href="${esc(base)}/updates.html">Updates</a><a href="${esc(base)}/rss.xml">RSS</a></nav>${pausedNotice(cfg)}
 <h1>What can we do? What are you missing? What does it take to deploy your MCP servers?</h1>
 <div class="meta">agent-stack-deploy — zero-dependency Node CLI · MIT open source${repo ? ` · <a href="${esc(repoLink)}">${esc(repoLabel)}</a>` : ""}</div>
 <div class="summary"><strong>Short answer:</strong> we find what is wrong with your MCP setup for free, tell you exactly what is missing, and solve it in one command. Wiring an MCP server means copying a package name and flags into one of four client config formats, then finding out it silently fails on a missing env var. <code>agent-stack-deploy</code> writes the right config for your client, refuses to guess required inputs, and runs a real <code>initialize → tools/list</code> handshake to show tool count, schema size and startup time — and its free <code>doctor</code> tells you what is already broken before you touch anything.</div>
@@ -883,7 +910,7 @@ export function toUpdates(updates, cfg) {
 <link rel="canonical" href="${esc(canonical)}">
 <link rel="alternate" type="application/rss+xml" title="${esc(cfg.brand)} RSS" href="${esc(`${base}/rss.xml`)}">
 <style>${STYLE}</style></head><body><main>
-<nav class="nav"><a href="${esc(base)}/">Today</a><a href="${esc(base)}/archive/">Archive</a><a href="${esc(base)}/monthly/">Monthly</a><a href="${esc(base)}/signals.html">Signals</a><a href="${esc(base)}/deploy-kit.html">Deploy Kit</a><a href="${esc(base)}/updates.html">Updates</a><a href="${esc(base)}/rss.xml">RSS</a></nav>
+<nav class="nav"><a href="${esc(base)}/">Today</a><a href="${esc(base)}/archive/">Archive</a><a href="${esc(base)}/monthly/">Monthly</a><a href="${esc(base)}/signals.html">Signals</a><a href="${esc(base)}/deploy-kit.html">Deploy Kit</a><a href="${esc(base)}/updates.html">Updates</a><a href="${esc(base)}/rss.xml">RSS</a></nav>${pausedNotice(cfg)}
 <h1>${esc(cfg.brand)} — Updates</h1>
 <div class="meta">What changed in the product, the data and the site — written and shipped by the same automated agent that publishes the brief.</div>
 ${entries || "<p>No updates yet.</p>"}
@@ -905,7 +932,7 @@ export function toHashnodeWidget(cfg) {
   links.push(
     `<a class="b" href="${esc(utmUrl(`${base}/`, cfg, { source: "hashnode", content }))}" target="_blank" rel="noopener"${clickAttr(cfg, "cta/daily-brief")}>Read today's issue</a>`
   );
-  for (const role of ["sample", "primary", "archive", "deploy"]) {
+  if (salesOpen(cfg)) for (const role of ["sample", "primary", "archive", "deploy"]) {
     const p = pick(role);
     if (!p || !p.url) continue;
     const label = String(p.name || "").replace(/^.*?—\s*/, "") || p.slug || p.id;
@@ -914,6 +941,7 @@ export function toHashnodeWidget(cfg) {
       `<a href="${esc(utmUrl(p.url, cfg, { source: "hashnode", content }))}" target="_blank" rel="noopener"${clickAttr(cfg, `outbound/product-${p.role}`)}>${esc(label + price)}</a>`
     );
   }
+  if (!salesOpen(cfg)) links.push(`<a href="${esc(utmUrl(`${base}/updates.html`, cfg, { source: "hashnode", content }))}" target="_blank" rel="noopener"${clickAttr(cfg, "cta/updates")}>Polishing v0.6 — sales paused</a>`);
   const brand = esc(cfg.brand || "Agent Stack Brief");
   return `<!doctype html>
 <html lang="en">

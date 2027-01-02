@@ -4,7 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { readZip } from "./zip.mjs";
 import { kitFiles, isGeneratedKitFile } from "../src/kitfiles.mjs";
-import { issueDate } from "../src/render.mjs";
+import { issueDate, salesOpen } from "../src/render.mjs";
 
 // Product truth checker — "multi-angle product review" as a command.
 //
@@ -144,6 +144,23 @@ export function checkLocal({ rootDir = root, cfg } = {}) {
     else add("FAIL", "kit.no-deprecated", `integration recipes still using deprecated packages: ${bad.join(", ")}`);
   }
 
+  // --- version records: every shipped bundle says what changed in its version ----
+  {
+    const kv = String(cfg.deploy?.kitVersion || "");
+    const product = readFileSync(path.join(rootDir, "CHANGELOG.md"), "utf8");
+    if (product.includes(`## [${kv}]`)) add("PASS", "changelog.product", `CHANGELOG.md records v${kv}`);
+    else add("FAIL", "changelog.product", `CHANGELOG.md has no "## [${kv}]" section`);
+    const zs = read(ROLE_ZIP.deploy_free);
+    const cli = zs.get("agent-stack-deploy-starter/CHANGELOG.md")?.toString("utf8") || "";
+    if (cli.includes(`## [${starterVersion}]`)) add("PASS", "changelog.cli", `starter zip ships CHANGELOG.md with [${starterVersion}]`);
+    else add("FAIL", "changelog.cli", `starter zip CHANGELOG.md missing or has no [${starterVersion}] section`);
+    const zk = read(ROLE_ZIP.deploy);
+    const kitCh = zk.get("agent-stack-deploy-kit/kit/CHANGELOG.md")?.toString("utf8") || "";
+    const cliCh = zk.get("agent-stack-deploy-kit/CHANGELOG.md")?.toString("utf8") || "";
+    if (kitCh.includes(`## [${kv}]`) && cliCh.includes(`## [${starterVersion}]`)) add("PASS", "changelog.kit", `deploy kit zip records kit [${kv}] and CLI [${starterVersion}]`);
+    else add("FAIL", "changelog.kit", `deploy kit zip missing version records (kit=${kitCh.includes(`## [${kv}]`)}, cli=${cliCh.includes(`## [${starterVersion}]`)})`);
+  }
+
   // --- every shipped recipe pins an explicit version -----------------------------
   {
     const bad = recipePkgs.filter((r) => !r.spec || !/@\d/.test(r.spec));
@@ -158,7 +175,8 @@ export function checkLocal({ rootDir = root, cfg } = {}) {
     const dk = readFileSync(path.join(rootDir, "out", "deploy-kit.html"), "utf8");
     const kit = pick(cfg, "deploy");
     const label = `Deploy Kit: ${proIds.length} integration recipes + 3 scripts, $${kit.priceUsd}`;
-    if (idx.includes(label)) add("PASS", "copy.cta-count", `issue CTA labels the $${kit.priceUsd} kit with its own ${proIds.length} recipes`);
+    if (!salesOpen(cfg)) add("SKIP", "copy.cta-count", "sales paused — checkout CTA is intentionally not rendered");
+    else if (idx.includes(label)) add("PASS", "copy.cta-count", `issue CTA labels the $${kit.priceUsd} kit with its own ${proIds.length} recipes`);
     else add("FAIL", "copy.cta-count", `issue CTA must contain "${label}"`);
     if (!/\b12 recipes/.test(idx)) add("PASS", "copy.no-summed-count", "issue page has no summed free+pro recipe label");
     else add("FAIL", "copy.no-summed-count", "issue page labels the kit with a summed recipe count");
@@ -179,6 +197,21 @@ export function checkLocal({ rootDir = root, cfg } = {}) {
     }
     if (!badUtm.length) add("PASS", "copy.utm", "every store link on the two pages carries site/referral/agent-stack-brief UTM");
     else add("FAIL", "copy.utm", `store links missing neutral UTM: ${badUtm.slice(0, 3).join(" | ")}`);
+    if (!salesOpen(cfg)) {
+      const pages = ["index.html", "deploy-kit.html", "signals.html", "archive/index.html", "monthly/index.html", "updates.html"];
+      const leaks = [];
+      const noNotice = [];
+      for (const p of pages) {
+        const html = readFileSync(path.join(rootDir, "out", p), "utf8");
+        if (!html.includes('class="paused"')) noNotice.push(p);
+        const m = html.match(/href="https:\/\/agent\.pocketsflow\.com[^"]*"/);
+        if (m) leaks.push(`${p}: ${m[0].slice(0, 50)}`);
+      }
+      if (!noNotice.length) add("PASS", "closed.notice", `${pages.length} pages carry the paused-sales notice`);
+      else add("FAIL", "closed.notice", `paused store but no notice on: ${noNotice.join(", ")}`);
+      if (!leaks.length) add("PASS", "closed.no-checkout", `paused store: none of the ${pages.length} pages links to checkout`);
+      else add("FAIL", "closed.no-checkout", `paused store but pages still link to checkout: ${leaks.join(" | ")}`);
+    }
   }
 
   // --- config sanity -------------------------------------------------------------
@@ -211,6 +244,11 @@ export async function checkLive({ rootDir = root, cfg, pfKey, fetchImpl = fetch 
     try {
       const body = await (await api(`https://api.pocketsflow.com/products/${sku.id}`)).json();
       const p = body.product || body;
+      if (!salesOpen(cfg)) {
+        if (p.published === false) add("PASS", "live.paused", `${role}: unpublished in the store (not purchasable)`);
+        else add("FAIL", "live.paused", `${role}: still published in the store while sales are closed`);
+        continue;
+      }
       const priceOk = Number(p.price) === Number(sku.priceUsd) && (sku.model !== "pwyw" || Number(p.minPrice) === Number(sku.priceUsd));
       if (priceOk) add("PASS", "live.price", `${role}: $${p.price}${sku.model === "pwyw" ? ` (min $${p.minPrice})` : ""}`);
       else add("FAIL", "live.price", `${role}: store price $${p.price} / min $${p.minPrice} != config $${sku.priceUsd}`);
@@ -238,6 +276,7 @@ export async function checkLive({ rootDir = root, cfg, pfKey, fetchImpl = fetch 
 
   // --- store pages reachable ------------------------------------------------------
   for (const sku of cfg.productLine || []) {
+    if (!salesOpen(cfg)) { add("SKIP", "live.url", `${sku.role}: sales paused — storefront intentionally unpublished`); continue; }
     try {
       const r = await fetchImpl(sku.url, { redirect: "follow", signal: AbortSignal.timeout(30000) });
       if (r.ok) add("PASS", "live.url", `${sku.role} page ${r.status}`);

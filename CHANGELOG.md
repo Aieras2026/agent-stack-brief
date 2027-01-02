@@ -1,0 +1,51 @@
+# Changelog — Agent Stack Brief
+
+Product changelog for everything this repository ships: the daily brief and site, the Support & Kit
+bundle, the Archive & Data Pack, the free Deploy Starter and the paid Deploy Kit. The delivered
+files carry their own version records as well: the CLI in `CHANGELOG.md` (npm `agent-stack-deploy`)
+and the integration kit in `kit/CHANGELOG.md`.
+
+Versions follow the bundle version (`config.json → deploy.kitVersion`, `kit/VERSION`, CLI
+`package.json`). Dates are UTC.
+
+## [Unreleased]
+
+### Planned for 0.6.0 — storefront closed while we polish
+
+- Buyer-value page: what the paid pack finds, what it solves, how much time it saves and why it is
+  worth paying — each claim tied to a command and a reproducible measurement, not adjectives.
+- Release gate in CI: `npm test` (unit + destructive), `npm run pack:all`, `node scripts/check-product.mjs`
+  (33 local checks) and `--live` (69 checks) must be green before any bundle is uploaded or any SKU is republished.
+- Every release ships its changelog entry here, in `kit/CHANGELOG.md`, in the CLI `CHANGELOG.md`
+  and on the storefront ("What's new").
+
+## [0.5.0] - 2027-01-02
+
+### Added
+- `/updates.html`: the iteration brief (data-driven from `updates.json`), linked from every page,
+  `sitemap.xml` and `llms.txt`.
+- `npm run check:product`: 33 local checks (bundles, kit snapshot, versions, recipe boundaries,
+  copy, UTM tags, SKU config) and 69 live checks with `--live` (store price, name, attached file
+  sha256 vs `dist/`, store copy scan, page availability, npm pin and deprecation audit).
+- `scripts/check-product.mjs --live` fails unless every SKU is unpublished while sales are closed.
+
+### Changed
+- Deploy Kit: 5 integration recipes — postgres (DBHub), slack (slack-mcp-server), brave-search
+  (official Brave server), firecrawl, mcp-remote — replacing the archived GitHub recipe; SOLUTIONS.md,
+  CREDITS-KIT.md and README rewritten for the 5 integrations and measured handshakes.
+- Free Deploy Starter and Deploy Kit now ship the same CLI and kit version, 0.5.0; starter pins
+  filesystem 3.0.0, memory 2.2.5, context7 4.9.22.
+- Recipe lists, measured tool counts and prices are driven from `config.json`
+  (`deploy.freeRecipeIds`, `proRecipeIds`, `measured`); the site no longer hardcodes "12 recipes".
+- Support & Kit bundle rebuilt from the repository on every release (90 files).
+
+### Removed
+- Four upstream packages that were archived (`server-github`, `server-postgres`, `server-slack`,
+  `server-brave-search`); the summed "12 recipes, $9" label.
+
+## Earlier builds (2026-12-28 → 2026-12-31)
+
+- Daily brief, archive, monthly rollups, RSS, signals, `llms.txt` and GoatCounter-based analytics.
+- Support & Kit (pay-what-you-want from $1), Archive & Data Pack ($5), Free Sample, Deploy Starter
+  and Deploy Kit ($9) created on Pocketsflow.
+- `agent-stack-deploy` CLI first published to npm (0.1.0 → 0.4.0; see the CLI changelog).

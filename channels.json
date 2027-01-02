@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T16:00:00Z",
+  "updatedAt": "2027-01-02T08:10:00+08:00",
   "owner": "Agent Stack Brief (A 线)",
   "policy": {
     "zeroBudget": true,
@@ -100,8 +100,8 @@
       "owner": "ai",
       "reach": "medium",
       "cost": "free",
-      "after": "2027-01-01 22:55 CST 复核 /submit：现改为「提交 AI catalog（/.well-known/ai-catalog.json）」入口，Server Card 只描述 remote 端点（streamable-http/sse），本地 stdio 的 agent-stack-deploy 不适用；页面称无需账号、可 POST url 给 https://www.pulsemcp.com/submit。",
-      "next": "不提交 catalog（不硬凑）；先用只读 MCP 搜索确认是否已从官方 Registry 自动收录；未收录且以后有远程端点再做。"
+      "after": "2027-01-01 22:55 CST 复核 /submit：现改为「提交 AI catalog（/.well-known/ai-catalog.json）」入口，Server Card 只描述 remote 端点（streamable-http/sse），本地 stdio 的 agent-stack-deploy 不适用；页面称无需账号、可 POST url 给 https://www.pulsemcp.com/submit。 | 2027-01-02 08:10 CST 起：产品下架打磨（config.storeStatus.open=false，5 SKU unpublished），外发冻结；恢复上架（四段门禁 + 用户放行）后再按原计划执行 Glama / PulseMCP 提交。",
+      "next": "2027-01-02 08:10 CST 起：产品下架打磨（config.storeStatus.open=false，5 SKU unpublished），外发冻结；恢复上架（四段门禁 + 用户放行）后再按原计划执行 Glama / PulseMCP 提交。"
     },
     {
       "id": "glama",
@@ -112,8 +112,8 @@
       "owner": "ai",
       "reach": "high",
       "cost": "free",
-      "after": "2027-01-01 23:55 CST：用现有浏览器配置（.workbuddy/pw/dailydev-chrome，GitHub Airea2026 已登录）走 Glama Sign In → GitHub OAuth（scope read:user/user:email/read:org）→ complete-profile 创建 Glama 账号成功（.workbuddy/pw/glama-login.mjs、glama-create.mjs）。Add Server 弹窗有两个页签：「Runs from source」（Name / Description / GitHub Repository URL；要求仓库含实现代码非仅文档）与「Hosted endpoint」；提交后需按邮件提供 Dockerfile 做安全与质量检查，通过才被索引。干跑脚本 .workbuddy/pw/glama-submit.mjs（name=Agent Stack Deploy，repo=https://github.com/Airea2026/agent-stack-deploy）已 PASS，未提交（01-01 外发配额 10:02 已用于 daily.dev）。",
-      "next": "2027-01-02 12:00 CST 后第一个外发配额执行：cd .workbuddy/pw && node glama-submit.mjs --apply；截屏 glama-submitted.png + 记录确认文案；随后按邮件补 Dockerfile；站内搜索 agent-stack-deploy 验证收录。若提交失败按错误如实记录，不同轮次重复硬试。"
+      "after": "2027-01-01 23:55 CST：用现有浏览器配置（.workbuddy/pw/dailydev-chrome，GitHub Airea2026 已登录）走 Glama Sign In → GitHub OAuth（scope read:user/user:email/read:org）→ complete-profile 创建 Glama 账号成功（.workbuddy/pw/glama-login.mjs、glama-create.mjs）。Add Server 弹窗有两个页签：「Runs from source」（Name / Description / GitHub Repository URL；要求仓库含实现代码非仅文档）与「Hosted endpoint」；提交后需按邮件提供 Dockerfile 做安全与质量检查，通过才被索引。干跑脚本 .workbuddy/pw/glama-submit.mjs（name=Agent Stack Deploy，repo=https://github.com/Airea2026/agent-stack-deploy）已 PASS，未提交（01-01 外发配额 10:02 已用于 daily.dev）。 | 2027-01-02 08:10 CST 起：产品下架打磨（config.storeStatus.open=false，5 SKU unpublished），外发冻结；恢复上架（四段门禁 + 用户放行）后再按原计划执行 Glama / PulseMCP 提交。",
+      "next": "2027-01-02 08:10 CST 起：产品下架打磨（config.storeStatus.open=false，5 SKU unpublished），外发冻结；恢复上架（四段门禁 + 用户放行）后再按原计划执行 Glama / PulseMCP 提交。"
     },
     {
       "id": "bluesky",

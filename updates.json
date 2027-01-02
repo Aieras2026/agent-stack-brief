@@ -2,6 +2,17 @@
   "entries": [
     {
       "date": "2027-01-02",
+      "title": "Sales paused while we polish v0.6 — and what v0.6 has to prove",
+      "summary": "We took all five kits off sale. An audit from the buyer's side found the paid packs did not yet answer the only questions that matter: what problem does this find for me, what does it solve, how much time does it save, and why is it worth paying for.",
+      "items": [
+        "All five SKUs are unpublished in the store and every checkout link is removed from this site. Existing buyers keep their files and keep access; nothing is deleted and nobody is charged while sales are paused.",
+        "What was missing: no version record (nothing said what each release added or fixed), no destructive tests (broken .mcp.json, no network, read-only folders, paths with spaces or CJK, duplicate entries, concurrent runs), and no release gate that stops a mismatched bundle before upload.",
+        "What we are adding before anything goes back on sale: a CHANGELOG for the CLI and the kit with Added / Changed / Fixed / Removed / Breaking per version; a destructive test suite with a documented expected message for every failure; a release gate (tests + product audit + bundle byte-check) that runs in CI; and a buyer-value page that answers the four questions with reproducible evidence instead of adjectives.",
+        "Release gate: node scripts/check-product.mjs (local: 33 checks) and --live (69 checks) keep running in CI on every push, and now also verify that a paused store has no purchasable SKU."
+      ]
+    },
+    {
+      "date": "2027-01-02",
       "title": "Product fixes: audit what we ship, then fix what it finds",
       "summary": "We audited the five deliverables against the public repository, the site and npm. Six things did not match what the listings promised; all six are fixed and a machine check now blocks the same drift before anything is uploaded.",
       "items": [

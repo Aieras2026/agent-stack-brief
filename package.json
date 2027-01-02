@@ -33,6 +33,8 @@
     "pack": "node scripts/pack-kit.mjs",
     "pack:products": "node scripts/pack-products.mjs",
     "pack:all": "node scripts/pack-kit.mjs && node scripts/pack-products.mjs",
-    "check:product": "node scripts/check-product.mjs"
+    "check:product": "node scripts/check-product.mjs",
+    "gate": "npm test && npm run pack:all && node scripts/check-product.mjs",
+    "gate:live": "npm run gate && node scripts/check-product.mjs --live"
   }
 }
