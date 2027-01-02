@@ -631,3 +631,12 @@
 - **复上架**：`config.storeStatus.open=true`；站点离线重建（paused 提示移除、购买链接恢复）；备份 `.workbuddy/pf-backup-2027-01-02-before-reopen.json` 后，Pocketsflow 5 个 SKU：上传 0.6.0 zip + 生成文案（CDN sha256 全部 MATCH）→ `published=true`（5/5）。
 - **验证**：brief 测试 78/78；`npm run gate` → 44 pass · 0 skip · 0 fail，test-kit 12/12；`npm run test:newuser` 8/8；`check-product --live` → **96 pass · 0 warn · 0 skip · 0 fail**（5 SKU 价格 / 名称 / 附件 / 文案一致 / 页面 200；11 个配方 npm pin 与 engines 全 PASS）。
 - **复检**：CI digest 后重跑本地；外发继续按节奏（原创帖解冻最早 2027-01-05 12:00 CST）；上架后 7 天内必须收集外部反馈；npm token 2027-01-07 到期需续期。
+
+
+## 动作台账（2027-01-02 09:45 CST，复上架后巡检：附件漂移修复）
+
+- **阶段**：用户 09:35 已按决策日志完成 v0.6.0 收尾并恢复上架（STATE 下架打磨阶段标 REOPENED；5 SKU `published=true`）。本次巡检不重复上架动作，只做复上架后复核。
+- **发现（`--live` 实测）**：首次复跑 `check-product --live` → 93 pass · 3 FAIL：`live.file` primary / sample / archive 附件 sha256 与 `npm run gate` 从仓库重建的 dist 不一致（primary 2,883,996 vs 2,884,042 B；sample 4,557 vs 4,566；archive 75,078 vs 75,118）——上传时打的是 STATE.md 最终修改前的包，且 sample/archive 每次打包用当前时间戳；deploy_free / deploy 一致。
+- **修复**：不改文案、不改 `published`；按当前 dist 重传 primary / sample / archive（备份 `.workbuddy/pf-backup-2027-01-02-reupload.json`，CDN sha256 全部 MATCH）。复跑：`npm run gate` → brief 78 测试 / `test-kit` 12/12 / 本地 44 pass · 0 fail；`--live` → **96 pass · 0 warn · 0 skip · 0 fail**。
+- **数据**：付费订单 0 / $0（watch-orders，checkedAt 01:33Z）；GoatCounter today=0 / last7d=16；A 线 4 篇 82 阅读 / 1 反应 / 8 评论 / UTM 29/29（无新评论）；C 线 4 篇 12 阅读（只读诊断）；Actions：digest 53230084955 success（v0.6.0 push）、orders success。
+- **注意（流程）**：`npm run gate` 的 `pack:all` 会重写 sample/archive zip（时间戳），改 STATE.md 会改 primary zip → **每次 gate 后必须重传受影响的附件再跑 `--live`**，否则下一次巡检 `live.file` 必 FAIL。复检：下次巡检 `--live` 与 CI digest。
