@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T10:05:00+08:00",
+  "updatedAt": "2027-01-02T15:10:00+08:00",
   "owner": "Agent Stack Brief (A 线)",
   "policy": {
     "zeroBudget": true,
@@ -108,12 +108,13 @@
       "name": "Glama — MCP servers directory",
       "url": "https://glama.ai/mcp/servers",
       "utmSource": "glama",
-      "status": "pending",
+      "status": "submitted",
       "owner": "ai",
       "reach": "high",
       "cost": "free",
-      "after": "2027-01-01 23:55 CST：用现有浏览器配置（.workbuddy/pw/dailydev-chrome，GitHub Airea2026 已登录）走 Glama Sign In → GitHub OAuth（scope read:user/user:email/read:org）→ complete-profile 创建 Glama 账号成功（.workbuddy/pw/glama-login.mjs、glama-create.mjs）。Add Server 弹窗有两个页签：「Runs from source」（Name / Description / GitHub Repository URL；要求仓库含实现代码非仅文档）与「Hosted endpoint」；提交后需按邮件提供 Dockerfile 做安全与质量检查，通过才被索引。干跑脚本 .workbuddy/pw/glama-submit.mjs（name=Agent Stack Deploy，repo=https://github.com/Airea2026/agent-stack-deploy）已 PASS，未提交（01-01 外发配额 10:02 已用于 daily.dev）。 | 2027-01-02 09:35 CST 已复上架（v0.6.0，storeStatus.open=true）；冻结解除，待 12:00–23:59 CST 外发窗口按 Q1 Glama → Q2 PulseMCP 执行（每日 ≤1；先查是否已自动收录，登录墙 / 付费即记 blocked 并同轮改下一个）。",
-      "next": "2027-01-02 09:35 CST 已复上架（v0.6.0）：12:00–23:59 CST 外发窗口内按 Q1 Glama → Q2 PulseMCP 推进（每日 ≤1，先查是否已自动收录，遇登录墙 / 付费记 blocked 并同轮改下一个）。"
+      "after": "2027-01-01 23:55 CST：用现有浏览器配置（.workbuddy/pw/dailydev-chrome，GitHub Airea2026 已登录）走 Glama Sign In → GitHub OAuth（scope read:user/user:email/read:org）→ complete-profile 创建 Glama 账号成功（.workbuddy/pw/glama-login.mjs、glama-create.mjs）。Add Server 弹窗有两个页签：「Runs from source」（Name / Description / GitHub Repository URL；要求仓库含实现代码非仅文档）与「Hosted endpoint」；提交后需按邮件提供 Dockerfile 做安全与质量检查，通过才被索引。干跑脚本 .workbuddy/pw/glama-submit.mjs（name=Agent Stack Deploy，repo=https://github.com/Airea2026/agent-stack-deploy）已 PASS，未提交（01-01 外发配额 10:02 已用于 daily.dev）。 | 2027-01-02 09:35 CST 已复上架（v0.6.0，storeStatus.open=true）；冻结解除，待 12:00–23:59 CST 外发窗口按 Q1 Glama → Q2 PulseMCP 执行（每日 ≤1；先查是否已自动收录，登录墙 / 付费即记 blocked 并同轮改下一个）。 | 2027-01-02 15:05 CST 外发动作（当日外发 1/1，12:00–23:59 窗口）：audit READY 后确认未收录（listing 404）→ .workbuddy/pw/glama-submit.mjs --apply 走 Add Server「Runs from source」提交（Name=Agent Stack Deploy，repo=https://github.com/Airea2026/agent-stack-deploy，描述含 npx agent-stack-deploy mcp；干跑先 PASS）→ 点击 Submit for Review 后弹窗关闭（无报错）。审核与 Dockerfile 指引邮件发至 Glama 账号邮箱 soall@163.com；通过前不索引（listing 仍 404 属正常）。",
+      "next": "不重复提交（每渠道 1 次）。复检：listing https://glama.ai/mcp/servers/Airea2026/agent-stack-deploy 404→200 即上架 + GoatCounter utm_source=glama；Glama 审核/Dockerfile 邮件在用户邮箱 soall@163.com（需用户转发，提醒每周 ≤1 次）；下一个外发候选（下一窗口 2027-01-03 12:00 CST 后，每日 ≤1）：按 channels.json 待办顺序（PulseMCP 已改 ai-catalog 仅 remote → 先复核是否适用；tensorblock / bestof 清单 PR 或 pulsemcp 提交）。",
+      "lastActionAt": "2027-01-02T07:07:00Z"
     },
     {
       "id": "bluesky",
