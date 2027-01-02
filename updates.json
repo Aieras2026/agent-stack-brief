@@ -2,6 +2,20 @@
   "entries": [
     {
       "date": "2027-01-02",
+      "title": "v0.6.0: back on sale — 14-day refund, 48-hour first reply, and what's new on every product page",
+      "summary": "The polish list is done and the five kits are back on sale. What changed is mostly about being straight with the buyer: the terms are written on the page, every product says what is new in this version, the store copy is generated from the same config as the site, and a new-user simulation runs the documented commands from an empty folder on every release check.",
+      "items": [
+        "All five SKUs are published again and every checkout link is back. The 0.5.x bundles were rebuilt as 0.6.0 (CLI, starter, kit).",
+        "Terms now appear on the Deploy Kit page, in the kit README and on every store listing: paid packs carry a 14-day refund, no questions asked; support is a public GitHub issue titled support: … with a first reply within 48 hours. Support & Kit is described as a tip — it unlocks nothing.",
+        "What's new in v0.6.0 is on the product page, the deploy-kit page and each store listing; the version and the items are read from one source (updates.json + config.deploy.kitVersion).",
+        "Store copy is generated from config.json (prices, 6 starter + 5 integration recipe ids, terms, measured stopwatch) and check-product --live fails if a live listing drifts from it. The old listing that still advertised a retired github recipe and an obsolete CLI version is gone.",
+        "New: npm run test:newuser (scripts/newuser-sim.mjs) — an empty temp folder, only the documented commands: npx agent-stack-deploy doctor / add / verify / doctor --report, then the kit's preflight + up.mjs + doctor. It runs as part of the release check.",
+        "SOLUTIONS.md now quotes what the tools really return: firecrawl with an invalid key answers 'Unauthorized: Invalid token' (HTTP 401 from the API); brave-search on a network that cannot reach api.search.brave.com returns 'fetch failed' — the handshake still passes because tools/list calls no API.",
+        "What the stopwatch does not count stays written next to the numbers; 402/quota responses from Brave or Firecrawl were not reproduced here (no paid account) and are not quoted as if they were."
+      ]
+    },
+    {
+      "date": "2027-01-02",
       "title": "v0.5.3: wiring the same MCP servers — measured by hand, with the free CLI, and with one command",
       "summary": "The paid promise was \"saves time\". We put a stopwatch on it in a fresh project folder, three runs per method, with an empty npm cache for the first run, and published the numbers together with what they do not count.",
       "items": [

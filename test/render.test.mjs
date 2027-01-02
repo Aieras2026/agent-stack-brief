@@ -429,8 +429,13 @@ test("paused storefront: no checkout links anywhere, a paused notice on every pa
   assert.ok(md.includes("Sales are paused") && !md.includes("store.example") && !md.includes("agent.pocketsflow.com/"), "markdown digest carries the status line, not links");
 });
 
-test("shipped config keeps sales paused and the product changelog records the shipped version", () => {
-  assert.equal(cfg.storeStatus.open, false, "config.storeStatus.open is the single sales switch");
+test("shipped config's sales switch matches the built pages, and the changelog records the shipped version", () => {
+  assert.equal(typeof cfg.storeStatus.open, "boolean", "config.storeStatus.open is the single sales switch");
+  const idx = readFileSync(new URL("../out/index.html", import.meta.url), "utf8");
+  const linked = /href="https:\/\/agent\.pocketsflow\.com/.test(idx);
+  assert.equal(linked, cfg.storeStatus.open, "out/index.html must be rebuilt after flipping config.storeStatus.open (store links present iff open)");
+  if (cfg.storeStatus.open) assert.ok(!idx.includes('class="paused"'), "open store: the issue page carries no paused notice");
+  else assert.ok(idx.includes('class="paused"'), "paused store: the issue page carries the notice");
   const ch = readFileSync(new URL("CHANGELOG.md", root), "utf8");
   assert.ok(ch.includes(`## [${cfg.deploy.kitVersion}]`), "CHANGELOG.md has a section for the shipped kit/CLI version");
   assert.ok(ch.includes("### Added") && ch.includes("### Changed") && ch.includes("### Removed"), "changelog separates Added / Changed / Removed");

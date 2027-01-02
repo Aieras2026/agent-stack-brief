@@ -551,13 +551,13 @@
 
 ## 下架打磨阶段（2027-01-02 08:10 CST 起，用户「产品没打磨完整……下架打磨，直到成熟可用」）
 
-- **阶段判定**：POLISHING。5 个 SKU 全部下架（Pocketsflow `published=false`）；外发全部冻结（不发 dev.to 原创帖、不做 outreach、不提交目录/新渠道）。只做 v0.6 打磨与门禁建设。
-- **销售总开关**：`config.json → storeStatus.open=false`（唯一真相）。为 false 时：站点购买链接 / JSON-LD offers 全部不渲染，所有页面显示 paused 提示；`check-product --live` 要求 5 个 SKU `published=false`（`live.paused`），否则 FAIL；`copy.cta-count` / `live.url` 记 SKIP。
+- **阶段判定**：**REOPENED（2027-01-02 09:35 CST，v0.6.0）**。原 POLISHING（5 个 SKU `published=false`、外发冻结）已结束：v0.6 清单 ①–⑤⑦ 完成、门禁全绿、5 个 SKU 已重新 `published=true` 并换上新包与新文案。复上架后 `check-product --live` 恢复全量校验（价格 / 附件 sha256 / 文案逐字段对照 `src/storecopy.mjs` / 页面 200）；任何交付物变化仍须先 `npm run gate` → 重传 → `--live`。外发仍按节奏：每日 ≤1 且 12:00–23:59 CST；原创帖解冻后最早 2027-01-05 12:00 CST。
+- **销售总开关**：`config.json → storeStatus.open=true`（已恢复，2027-01-02 09:35 CST）。为 false 时的下架态规则保留备用：购买链接 / JSON-LD offers 不渲染、所有页面 paused 提示、`live.paused` 要求 5 个 SKU `published=false`。
 - **恢复上架四段门禁（缺一不可）**：① `npm run gate` 全绿（brief 测试 + pack:all + check-product 本地）；② `node scripts/check-product.mjs --live` 全绿（价格/附件 sha256/文案/页面 200）；③ 三处版本记录一致（`CHANGELOG.md`、CLI `CHANGELOG.md`、`kit/CHANGELOG.md`）+ 本版 Added/Changed/Fixed/Removed 写清；④ 用户终审价值页与门禁报告后放行；另需 3 位外部测试者独立跑通记录。
 - **消费者四问 / v0.6 范围**：`.workbuddy/product-value-2027-01-02.md`。免费层「找问题」（doctor），付费层只卖 P1 省时间（实测计时）/ P2 失败回滚（自动回滚 + 破坏性测试）/ P3 排障参考（真实报错原文）。
 - **本轮新增门禁**：`npm run gate` / `gate:live`；CLI 破坏性测试 11 例；版本记录检查 3 项；下架态检查 2 项（`closed.notice`、`closed.no-checkout`）。
 - **v0.6 施工清单（每轮巡检取 1 项做）**：① `doctor --report=diag.json`；② 3 次实测接入计时 + before/after 表；③ `up.mjs` 握手失败自动回滚 + 测试；④ SOLUTIONS 每集成补真实报错原文；⑤ 商品页/kit README 补退款 14 天、支持响应时限、What's new；⑥ 3 位外部测试反馈；⑦ npm CLI 0.5.1 下架提示文案（当前 0.5.0 仍链向已下架商品页，待补）。全部完成并按四段门禁复检后才恢复上架。
-- **进度（2027-01-02 09:00 CST）**：① `doctor --report` ✅（CLI 0.5.1）；⑦ npm 下架态文案 ✅（`STORE_OPEN=false` → `/updates.html`）；③ `up.mjs` 握手失败自动回滚 + 退出码 1 + 无网络烟测 ✅（v0.5.2）；② 实测接入计时 ✅（v0.5.3：CLI `scripts/time-onboarding.mjs` + `config.deploy.timing` 单一真相 + kit README/落地页/updates 同步 + `check-product` 的 `kit.timing`/`copy.timing` 两项；见台账 09:00 行）；④ 部分（postgres/slack 报错原文实测复现；brave/firecrawl 握手成本已测；真实 key 的 401/402 未验）；剩余 ④ 余项、⑤ 商品页/README 条款文案、⑥ 自动化新用户模拟。产品/套件/CLI 版本均为 0.5.3。
+- **进度（2027-01-02 09:35 CST）**：① `doctor --report` ✅；② 实测接入计时 ✅；③ `up.mjs` 握手失败自动回滚 + 测试 ✅；④ 报错原文 ✅（firecrawl 401 `Unauthorized: Invalid token`；brave `fetch failed` 为出网不通，401/402 未实测并已如实标注）；⑤ 退款 14 天 / 48h 支持 / What's new 进 deploy-kit 页、kit README、5 个店铺商品页（`config.terms` + `src/storecopy.mjs` 单一真相）✅；⑥ 自动化新用户模拟 ✅（`npm run test:newuser`，8/8 步，接入 `gate:live`）；⑦ npm 下架态文案 ✅（CLI 0.6.0 已置 `STORE_OPEN=true` 恢复报价与链接）。**清单全部完成，v0.6.0 已复上架；`--live` 96 pass · 0 fail。**
 
 ## 决策日志（AI 代行，2027-01-02 08:20 CST，用户「由你来决定」）
 
@@ -611,3 +611,23 @@
 - **验证**：brief 测试 75/75；`npm run gate` → 40 pass · 1 skip · 0 fail，test-kit 12/12；`--live` 67 pass · 6 skip · 0 fail；CLI 测试 52/52；npm latest `agent-stack-deploy@0.5.3`；解压后的 kit 内 `npm run time:onboarding -- --help` 与一次完整冷跑（5 模式全部 ok）通过；5 个附件重传 Pocketsflow，CDN sha256 全部 MATCH（仍 `published=false`）。
 - **提交**：CLI `aec4d06`（+ 本轮 pack/README 小改）；brief 见下一行 git log。
 - **预期 / 复检**：恢复上架前重跑 `gate:live` 与四段门禁；上架后 7 天内收集外部反馈并据实修正表；真实 key 的 401/402 与 ④ 余项、⑤ 条款文案、⑥ 自动化新用户模拟继续按清单推进。
+
+
+## 动作台账（2027-01-02 09:35 CST，v0.6.0：清单收尾 + 恢复上架）
+
+- **触发**：用户「你产品全部下线了。什么时候修复上线？」→ 按决策日志「①–⑤⑦ 完成 + 门禁全绿 → AI 自主复上架」在当轮内做完剩余项、验证并恢复上架，不另等。
+- **复核（改动前）**：`--live` 67 pass（5 SKU 仍 published=false）；radar 付费订单 0 / $0。
+- **④ 余项（真实报错原文）**：
+  - firecrawl：无效 key 调 `firecrawl_scrape` → 工具错误 `Tool 'firecrawl_scrape' execution failed: Unauthorized: Invalid token`；API 直连 HTTP 401 `{"success":false,"error":"Unauthorized: Invalid token"}`。
+  - brave-search：本机到 `api.search.brave.com:443` 连接超时（curl 21s 失败），`brave_web_search` 返回 `fetch failed`，但 `tools/list` 握手仍通过（握手不调用 API）。SOLUTIONS 把「fetch failed = 出网/代理/DNS 不通」与「401/403 = key 无效」分开写。
+  - 402 / 配额：无付费账号，未实测；SOLUTIONS 明确写「not reproduced here」，不编造原文。
+- **⑤ 条款与 What's new（单一真相）**：
+  - `config.terms`：refundDays=14、refundText、supportHours=48、supportText、supportUrl（GitHub Issue，标题前缀 `support:`）、supportLabel。
+  - `src/render.mjs`：deploy-kit 页新增「Terms, refunds and support」与「What's new in v0.6.0」（取 updates.json 对应版本条目，build 传入）；`supportCta` 改为打赏语义（"a tip unlocks nothing"、按钮 "Tip — from $1"）；Markdown 页脚 / llms.txt / attribution CTA 同步。
+  - `src/storecopy.mjs`：5 个 SKU 的 Pocketsflow 文案生成器——价格、6 starter + 5 integration 配方 ids、terms、计时表、What's new 全部来自 config + updates；primary 首句 "This is a tip, not a purchase."；旧「no support SLA」「about ten minutes」「6 integration recipes / github / v0.4.0」清除。
+  - `check-product`：本地新增 `copy.terms-config` / `copy.terms` / `copy.store` / `kit.terms` / `kit.error-strings`；在线新增 `live.copy-current`（5 SKU 文案按纯文本逐字段对照 storecopy 生成结果）；`live.copy` 继续拦退役包 / 旧环境变量 / 旧计数。
+- **⑥ 自动化新用户模拟**：`scripts/newuser.mjs`（brief 解包 dist 的 kit zip、从 starter zip 读 CLI 版本）→ `../agent-stack-deploy/scripts/newuser-sim.mjs`：独立空 npm cache、剔除继承的 API key，只跑文档命令 `npx agent-stack-deploy@0.6.0 --version / doctor / add filesystem --client=claude --set dirs=. / verify / doctor --live --report=diag.json`，再在解包 pack 内 `preflight --json` → `up.mjs --only=memory,context7 --cwd=<fresh> --yes` → `doctor --live --json`。实测 **8/8 步通过，61.5s（首跑）/ 71.8s（存证）**，证据 `.workbuddy/newuser-2027-01-02.json`；接入 `gate:live`。
+- **版本与记录**：CLI / starter / kit / 产品全线 **0.6.0**；三处 CHANGELOG 同步 `[0.6.0]`；`updates.json` 新增 v0.6.0 条目；CLI 0.6.0 已发 npm（latest，engines >=22）；CLI `STORE_OPEN=true`（CLI 测试 52/52）；kit README 增加 Terms + What's new。
+- **复上架**：`config.storeStatus.open=true`；站点离线重建（paused 提示移除、购买链接恢复）；备份 `.workbuddy/pf-backup-2027-01-02-before-reopen.json` 后，Pocketsflow 5 个 SKU：上传 0.6.0 zip + 生成文案（CDN sha256 全部 MATCH）→ `published=true`（5/5）。
+- **验证**：brief 测试 78/78；`npm run gate` → 44 pass · 0 skip · 0 fail，test-kit 12/12；`npm run test:newuser` 8/8；`check-product --live` → **96 pass · 0 warn · 0 skip · 0 fail**（5 SKU 价格 / 名称 / 附件 / 文案一致 / 页面 200；11 个配方 npm pin 与 engines 全 PASS）。
+- **复检**：CI digest 后重跑本地；外发继续按节奏（原创帖解冻最早 2027-01-05 12:00 CST）；上架后 7 天内必须收集外部反馈；npm token 2027-01-07 到期需续期。

@@ -4,7 +4,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { readZip } from "./zip.mjs";
 import { kitFiles, isGeneratedKitFile } from "../src/kitfiles.mjs";
-import { issueDate, salesOpen } from "../src/render.mjs";
+import { issueDate, salesOpen, whatsNew } from "../src/render.mjs";
+import { storeCopy } from "../src/storecopy.mjs";
 
 // Product truth checker — "multi-angle product review" as a command.
 //
@@ -241,6 +242,70 @@ export function checkLocal({ rootDir = root, cfg } = {}) {
     }
   }
 
+  // --- terms, store copy generator and the shipped kit README --------------------
+  // config.terms is the single source for the refund window, the support window and the
+  // support link; storeCopy() is the single source for the five Pocketsflow listings.
+  const terms = cfg.terms || {};
+  const updatesPath = path.join(rootDir, "updates.json");
+  const updates = existsSync(updatesPath) ? json(readFileSync(updatesPath)) : { entries: [] };
+  {
+    const missing = [];
+    if (!Number(terms.refundDays)) missing.push("config.terms.refundDays");
+    if (!Number(terms.supportHours)) missing.push("config.terms.supportHours");
+    if (!terms.refundText?.includes(`${terms.refundDays}-day`)) missing.push(`terms.refundText must state "${terms.refundDays}-day"`);
+    if (!terms.supportText?.includes(`${terms.supportHours} hours`)) missing.push(`terms.supportText must state "${terms.supportHours} hours"`);
+    if (!terms.supportUrl?.includes("github.com/Airea2026/agent-stack-brief/issues")) missing.push("terms.supportUrl");
+    if (!missing.length) add("PASS", "copy.terms-config", `config.terms: ${terms.refundDays}-day refund, ${terms.supportHours}-hour first reply, support issue link`);
+    else add("FAIL", "copy.terms-config", `config.terms is incomplete: ${missing.join("; ")}`);
+  }
+  {
+    const dk = readFileSync(path.join(rootDir, "out", "deploy-kit.html"), "utf8");
+    const wn = whatsNew(cfg, updates);
+    const miss = [];
+    if (!dk.includes(`${terms.refundDays}-day`)) miss.push(`${terms.refundDays}-day refund`);
+    if (!dk.includes(`${terms.supportHours} hours`)) miss.push(`${terms.supportHours} hours support`);
+    if (!dk.includes("github.com/Airea2026/agent-stack-brief/issues")) miss.push("support issue link");
+    if (!wn) miss.push("a What's new entry for the shipped version in updates.json");
+    else if (!dk.includes(`What's new in v${cfg.deploy.kitVersion}`) || !dk.includes(wn.summary)) miss.push(`What's new in v${cfg.deploy.kitVersion} block`);
+    if (!miss.length) add("PASS", "copy.terms", `deploy-kit.html states the refund (${terms.refundDays}-day), support (${terms.supportHours}h + issue link) and What's new in v${cfg.deploy.kitVersion}`);
+    else add("FAIL", "copy.terms", `deploy-kit.html is missing: ${miss.join(", ")}`);
+  }
+  {
+    const copy = storeCopy(cfg, updates);
+    const proIds = cfg.deploy?.proRecipeIds || [];
+    const freeIds = cfg.deploy?.freeRecipeIds || [];
+    const bad = [];
+    const stale = ["6 integration recipes", "server-github", "server-postgres", "server-slack", "server-brave-search", "GITHUB_PERSONAL_ACCESS_TOKEN", "SLACK_BOT_TOKEN", "SLACK_TEAM_ID", "v0.4.", "kit v0.4"];
+    for (const [role, c] of Object.entries(copy)) {
+      const text = [c.subtitle, c.description, c.checkoutText, c.thankYouText].join("\n");
+      for (const s of stale) if (text.includes(s)) bad.push(`${role}: stale "${s}"`);
+      if (!text.includes("github.com/Airea2026/agent-stack-brief/issues")) bad.push(`${role}: support link missing`);
+      if (!text.includes(`${terms.supportHours} hours`)) bad.push(`${role}: support window missing`);
+    }
+    for (const role of ["primary", "archive", "deploy"]) if (!copy[role].description.includes(`${terms.refundDays}-day`)) bad.push(`${role}: refund window missing`);
+    if (!/^<p><strong>This is a tip, not a purchase\.<\/strong>/.test(copy.primary.description)) bad.push("primary: must open with 'This is a tip, not a purchase'");
+    if (!copy.deploy.description.includes(`${proIds.length} integration recipes`) || !proIds.every((id) => copy.deploy.description.includes(id))) bad.push("deploy: integration recipe count/ids not from config");
+    if (copy.deploy.description.includes(`${freeIds.length + proIds.length} integration recipes`)) bad.push("deploy: sums starter and integration recipes");
+    if (!copy.deploy_free.description.includes(`${freeIds.length} starter recipes`)) bad.push("deploy_free: starter count missing");
+    if (!copy.deploy.description.includes(`What's new in v${cfg.deploy.kitVersion}`)) bad.push("deploy: What's new block missing");
+    if (!bad.length) add("PASS", "copy.store", `storeCopy(cfg, updates) produces all 5 listings with current terms, counts, ids and What's new; no stale package or count`);
+    else add("FAIL", "copy.store", `generated store copy problems: ${bad.slice(0, 6).join("; ")}`);
+  }
+  {
+    const z = read(ROLE_ZIP.deploy);
+    const kitReadme = z.get("agent-stack-deploy-kit/kit/README.md")?.toString("utf8") || "";
+    const miss = [];
+    if (!kitReadme.includes(`${terms.refundDays}-day refund`)) miss.push(`${terms.refundDays}-day refund`);
+    if (!kitReadme.includes(`${terms.supportHours} hours`)) miss.push(`${terms.supportHours} hours`);
+    if (!kitReadme.includes("github.com/Airea2026/agent-stack-brief/issues")) miss.push("support issue link");
+    if (!kitReadme.includes(`What's new in ${cfg.deploy.kitVersion}`)) miss.push(`What's new in ${cfg.deploy.kitVersion}`);
+    if (!miss.length) add("PASS", "kit.terms", `kit README states the ${terms.refundDays}-day refund, ${terms.supportHours}-hour support, issue link and What's new in ${cfg.deploy.kitVersion}`);
+    else add("FAIL", "kit.terms", `kit README is missing: ${miss.join(", ")}`);
+    const sol = z.get("agent-stack-deploy-kit/kit/SOLUTIONS.md")?.toString("utf8") || "";
+    if (sol.includes("Unauthorized: Invalid token") && sol.includes("fetch failed") && sol.includes("not reproduced")) add("PASS", "kit.error-strings", "SOLUTIONS.md quotes the reproduced firecrawl 401 and brave fetch failed strings and marks 402 as not reproduced");
+    else add("FAIL", "kit.error-strings", "SOLUTIONS.md must quote the reproduced firecrawl/brave errors and mark unreproduced ones");
+  }
+
   // --- config sanity -------------------------------------------------------------
   {
     const roles = (cfg.productLine || []).map((p) => p.role).join(",");
@@ -264,6 +329,10 @@ export async function checkLive({ rootDir = root, cfg, pfKey, fetchImpl = fetch 
     if (!r.ok) throw new Error(`HTTP ${r.status} for ${url}`);
     return r;
   };
+
+  const plain = (s) => String(s || "").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, " ").trim();
+  const updatesLive = json(readFileSync(path.join(rootDir, "updates.json")));
+  const generatedCopy = salesOpen(cfg) ? storeCopy(cfg, updatesLive) : null;
 
   // --- each SKU: price/name match config, attached file == local dist zip ---------
   for (const [role, zipName] of Object.entries(ROLE_ZIP)) {
@@ -296,6 +365,14 @@ export async function checkLive({ rootDir = root, cfg, pfKey, fetchImpl = fetch 
       for (const env of ["GITHUB_PERSONAL_ACCESS_TOKEN", "SLACK_BOT_TOKEN", "SLACK_TEAM_ID"]) if (text.includes(env)) stale.push(env);
       if (!stale.length) add("PASS", "live.copy", `${role}: no retired package, env var or old count in the store copy`);
       else add("FAIL", "live.copy", `${role}: store copy still mentions ${stale.join(", ")}`);
+      // The live listing must be the generated copy (src/storecopy.mjs from config + updates),
+      // compared as plain text so HTML whitespace/formatting cannot hide a drift.
+      if (generatedCopy) {
+        const fields = ["subtitle", "description", "checkoutText", "thankYouText"];
+        const diff = fields.filter((f) => plain(p[f]) !== plain(generatedCopy[role][f]));
+        if (!diff.length) add("PASS", "live.copy-current", `${role}: listing matches the generated copy (config + updates, v${cfg.deploy.kitVersion})`);
+        else add("FAIL", "live.copy-current", `${role}: live listing differs from src/storecopy.mjs in ${diff.join(", ")} — regenerate and upload the store copy`);
+      }
     } catch (e) {
       add("FAIL", "live.product", `${role}: ${e.message}`);
     }

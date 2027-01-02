@@ -68,10 +68,11 @@ writeFileSync(path.join(monthlyDir, "index.html"), toMonthlyIndex(monthSummaries
 // Evergreen signals page: cross-issue tally from every archived daily JSON, rebuilt daily.
 const signals = signalsRollup(allDays);
 writeFileSync(path.join(out, "signals.html"), toSignals(signals, cfg));
-// Evergreen landing page for the Deploy Kit (free CLI + paid offline pack).
-writeFileSync(path.join(out, "deploy-kit.html"), toDeployKit(cfg));
+// Evergreen landing page for the Deploy Kit (free CLI + paid offline pack). Reads updates.json
+// first so its "What's new" block is the entry for the version this build ships.
 const updatesFile = path.join(root, "updates.json");
 const updates = existsSync(updatesFile) ? JSON.parse(readFileSync(updatesFile, "utf8")) : { entries: [] };
+writeFileSync(path.join(out, "deploy-kit.html"), toDeployKit(cfg, updates));
 writeFileSync(path.join(out, "updates.html"), toUpdates(updates, cfg));
 const updatesLast = (updates.entries || []).map((e) => e.date).sort().pop();
 // Embeddable CTA card for the Hashnode publication (pinned widget on every cross-posted article).

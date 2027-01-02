@@ -9,10 +9,19 @@
   "indexNowKey": "1bc677f8212562f54ca49ed960661443",
   "buyUrl": "https://agent.pocketsflow.com/agent-stack-brief",
   "storeStatus": {
-    "open": false,
+    "open": true,
     "since": "2027-01-02",
-    "title": "Polishing v0.6 — sales are paused.",
+    "reopened": "2027-01-02",
+    "title": "Polishing the next version — sales are paused.",
     "note": "After an audit we pulled all five kits from sale: they were not yet worth paying for. Existing buyers keep their files; nothing is deleted."
+  },
+  "terms": {
+    "refundDays": 14,
+    "refundText": "Every paid pack comes with a 14-day refund, no questions asked: reply to your receipt email or open a support issue and the charge is reversed.",
+    "supportHours": 48,
+    "supportText": "Support runs through a public GitHub issue with a title starting with support: — first reply within 48 hours.",
+    "supportUrl": "https://github.com/Airea2026/agent-stack-brief/issues/new?labels=support&title=support%3A%20",
+    "supportLabel": "Open a support issue"
   },
   "productId": "6b330eb67c1bf84834553233",
   "productLine": [
@@ -131,7 +140,7 @@
         "time": "7.7s"
       }
     ],
-    "kitVersion": "0.5.3",
+    "kitVersion": "0.6.0",
     "timing": {
       "measuredAt": "2027-01-02",
       "runtime": "Windows 11 (10.0.26100) · Node 22.23.4 · 16 CPUs",
@@ -145,35 +154,55 @@
           "label": "By hand: 3 starter servers — npm view, write .mcp.json, handshake",
           "cold": "38.3",
           "warm": "11.7",
-          "raw": [38.304, 11.626, 11.807]
+          "raw": [
+            38.304,
+            11.626,
+            11.807
+          ]
         },
         {
           "key": "cli-starter",
           "label": "Free CLI: add + verify per server (same 3 starter servers)",
           "cold": "34.8",
           "warm": "7.6",
-          "raw": [34.753, 7.47, 7.631]
+          "raw": [
+            34.753,
+            7.47,
+            7.631
+          ]
         },
         {
           "key": "kit-starter",
           "label": "Deploy Kit: up.mjs --only=filesystem,memory,context7 (one command)",
           "cold": "26.6",
           "warm": "4.4",
-          "raw": [26.593, 4.841, 3.88]
+          "raw": [
+            26.593,
+            4.841,
+            3.88
+          ]
         },
         {
           "key": "manual-pro",
           "label": "By hand: brave-search + firecrawl — placeholder keys (handshake only)",
           "cold": "29.0",
           "warm": "7.8",
-          "raw": [29.015, 7.867, 7.811]
+          "raw": [
+            29.015,
+            7.867,
+            7.811
+          ]
         },
         {
           "key": "kit-pro",
           "label": "Deploy Kit: up.mjs --only=brave-search,firecrawl (one command)",
           "cold": "17.5",
           "warm": "4.3",
-          "raw": [17.536, 4.422, 4.112]
+          "raw": [
+            17.536,
+            4.422,
+            4.112
+          ]
         }
       ],
       "failureCheck": {

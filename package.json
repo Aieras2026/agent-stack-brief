@@ -36,6 +36,7 @@
     "check:product": "node scripts/check-product.mjs",
     "test:kit": "node scripts/test-kit.mjs",
     "gate": "npm test && npm run pack:all && node scripts/check-product.mjs && node scripts/test-kit.mjs",
-    "gate:live": "npm run gate && node scripts/check-product.mjs --live"
+    "gate:live": "npm run gate && npm run test:newuser && node scripts/check-product.mjs --live",
+    "test:newuser": "node scripts/newuser.mjs"
   }
 }

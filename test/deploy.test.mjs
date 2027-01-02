@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { toDeployKit, topStrip } from "../src/render.mjs";
+import { toDeployKit, topStrip, whatsNew } from "../src/render.mjs";
 import { utmUrl } from "../src/attribution.mjs";
 import { esc } from "../src/render.mjs";
 
@@ -64,4 +64,22 @@ test("deploy-kit page publishes the measured onboarding table from config, with 
     assert.ok(!src.includes(m.cold), `src/render.mjs hard-codes the timing value ${m.cold}`);
     assert.ok(!src.includes(m.warm), `src/render.mjs hard-codes the timing value ${m.warm}`);
   }
+});
+
+test("deploy-kit page carries the terms and the What's new block from config and updates.json", () => {
+  const updates = JSON.parse(readFileSync(new URL("../updates.json", import.meta.url), "utf8"));
+  const html = toDeployKit(OPEN, updates);
+  const t = cfg.terms;
+  assert.ok(html.includes("Terms, refunds and support"), "terms section heading");
+  assert.ok(html.includes(`${t.refundDays}-day`), "refund window comes from config.terms");
+  assert.ok(html.includes(`${t.supportHours} hours`), "support window comes from config.terms");
+  assert.ok(html.includes(esc(t.supportUrl)), "support issue link comes from config.terms");
+  assert.ok(html.includes(`What's new in v${cfg.deploy.kitVersion}`), "What's new heading names the shipped version");
+  const wn = whatsNew(cfg, updates);
+  assert.ok(wn && html.includes(esc(wn.summary)), "What's new summary is the updates.json entry for this version");
+  for (const item of wn.items) assert.ok(html.includes(esc(item)), `What's new item missing: ${item.slice(0, 40)}`);
+  // Reverse assertion: the terms numbers and What's new text live in config/updates, not in render.mjs.
+  const src = readFileSync(new URL("../src/render.mjs", import.meta.url), "utf8");
+  assert.ok(!/\b14-day\b/.test(src) && !/\b48 hours\b/.test(src), "render.mjs must not hard-code the refund or support window");
+  assert.ok(!src.includes(wn.summary.slice(0, 40)), "render.mjs must not hard-code the What's new text");
 });

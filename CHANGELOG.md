@@ -8,16 +8,41 @@ and the integration kit in `kit/CHANGELOG.md`.
 Versions follow the bundle version (`config.json → deploy.kitVersion`, `kit/VERSION`, CLI
 `package.json`). Dates are UTC.
 
-## [Unreleased]
+## [0.6.0] - 2027-01-02
 
-### Planned for 0.6.0 — storefront closed while we polish
+### Added
+- Terms, refunds and support, stated from `config.terms` on the Deploy Kit page, in
+  `kit/README.md` and on every store listing: paid packs carry a 14-day refund, no questions
+  asked; support is a public GitHub issue titled `support:` with a first reply within 48 hours.
+  Support & Kit is described as a tip — it unlocks nothing and every free page stays free without
+  it.
+- "What's new in v0.6.0" on the Deploy Kit page, in `kit/README.md` and on each store listing,
+  read from `updates.json` and `config.deploy.kitVersion`.
+- `src/storecopy.mjs`: one generator for the five Pocketsflow listings (prices, 6 starter + 5
+  integration recipe ids, terms, the measured stopwatch, What's new) from `config.json` +
+  `updates.json`. `check-product --live` fails when a live listing drifts from it.
+- `scripts/newuser-sim.mjs` (`npm run test:newuser`, part of `gate:live`): an empty folder through
+  only the documented commands — `npx agent-stack-deploy --version / doctor / add / verify /
+  doctor --report`, then the unzipped pack's `preflight`, `up.mjs` and `doctor --live`.
+- `SOLUTIONS.md` quotes reproduced errors: `firecrawl_scrape` with an invalid key returns
+  `Tool 'firecrawl_scrape' execution failed: Unauthorized: Invalid token` (API: HTTP 401
+  `{"success":false,"error":"Unauthorized: Invalid token"}`); `brave_web_search` returns
+  `fetch failed` where `api.search.brave.com` is unreachable while `tools/list` still passes.
 
-- Buyer-value page: what the paid pack finds, what it solves, how much time it saves and why it is
-  worth paying — each claim tied to a command and a reproducible measurement, not adjectives.
-- Release gate in CI: `npm test` (unit + destructive), `npm run pack:all`, `node scripts/check-product.mjs`
-  (33 local checks) and `--live` (69 checks) must be green before any bundle is uploaded or any SKU is republished.
-- Every release ships its changelog entry here, in `kit/CHANGELOG.md`, in the CLI `CHANGELOG.md`
-  and on the storefront ("What's new").
+### Changed
+- Store reopened: `config.storeStatus.open = true`; all five SKUs published again with refreshed
+  attachments and generated copy. Bundles rebuilt as 0.6.0 (CLI, starter, kit).
+- The issue-page CTA calls Support & Kit a tip ("Tip — from $1") and says a tip unlocks nothing.
+- `check-product`: new `copy.terms`, `copy.store` (generated-copy audit) and `kit.terms` checks;
+  the paused-store checks remain as an invariant for `config.storeStatus.open = false`.
+
+### Removed
+- The stale store copy (v0.4.0, "6 integration recipes" including the retired `github` package,
+  "no support SLA") is replaced by the generated listings; `live.copy` still fails on any retired
+  package, old env var or old count.
+
+### Fixed
+- 0.5.x audit follow-ups: the store now matches the shipped version and the published terms.
 
 ## [0.5.3] - 2027-01-02
 

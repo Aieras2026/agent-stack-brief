@@ -21,6 +21,14 @@ export const pausedNotice = (cfg) => {
 };
 export const hasBuyLink = (cfg) => salesOpen(cfg) && Boolean(cfg.buyUrl) && !/YOUR-|REPLACE_ME/.test(cfg.buyUrl);
 
+// Latest "What's new" block: the updates.json entry for the shipped version (or the newest entry).
+// Single source for the deploy-kit page, the kit README check and the store copy.
+export function whatsNew(cfg, updates) {
+  const version = String(cfg?.deploy?.kitVersion || "");
+  const entries = Array.isArray(updates?.entries) ? updates.entries : [];
+  return entries.find((e) => String(e.title || "").includes(`v${version}`)) || entries[0] || null;
+}
+
 // Privacy-friendly, cookie-less page counting (GoatCounter). Driven by config.analytics.goatcounter;
 // the script itself is vendored at assets/goatcounter.js and served first-party, because the upstream
 // gc.zgo.at CDN is unreachable from some networks while the count endpoint remains reachable.
@@ -95,10 +103,11 @@ export function topStrip(cfg, content = "issue") {
 }
 
 // One CTA block shared by issue/archive pages (toHtml) and the signals page, so the SKU ladder
-// cannot drift between templates. Empty when no checkout link is configured.
+// cannot drift between templates. Empty when no checkout link is configured. The primary SKU is
+// a tip, not a purchase (config decision 2027-01-02): the copy says so before the button.
 export function supportCta(cfg, content = "issue") {
   if (!hasBuyLink(cfg)) return "";
-  return `<div class="cta"><strong>Found this useful?</strong><p>This brief is free and compiled by an automated agent. Support it with any amount from $${esc(cfg.price.minUsd)} — pay what you want.</p><a class="btn" href="${esc(utmUrl(cfg.buyUrl, cfg, { source: "site", content }))}"${clickAttr(cfg, "outbound/product-primary")}>Support — from $${esc(cfg.price.minUsd)}</a>${deployKitCta(cfg, content)}${moreSkusCta(cfg, content)}</div>`;
+  return `<div class="cta"><strong>Found this useful?</strong><p>Every issue and every archive page is free and stays free — a tip unlocks nothing. If this saves you time, you can tip any amount from $${esc(cfg.price.minUsd)} to fund the automated run (pay what you want).</p><a class="btn" href="${esc(utmUrl(cfg.buyUrl, cfg, { source: "site", content }))}"${clickAttr(cfg, "outbound/product-primary")}>Tip — from $${esc(cfg.price.minUsd)}</a>${deployKitCta(cfg, content)}${moreSkusCta(cfg, content)}</div>`;
 }
 
 export const siteBase = (cfg) => String(cfg.siteUrl || "").replace(/\/+$/, "");
@@ -222,7 +231,7 @@ export function toMarkdown(d, cfg, opts = {}) {
     `_Compiled and published by an automated agent (Fully Autonomous). Every item links to its primary source; nothing here is hand-written or sponsored._`,
   ];
   if (hasBuyLink(cfg)) {
-    footer.push(`_Found this useful? Support it — pay what you want, from $${cfg.price.minUsd}: ${cfg.buyUrl}_`);
+    footer.push(`_Found this useful? The brief stays free — you can tip from $${cfg.price.minUsd} (pay what you want, it unlocks nothing): ${cfg.buyUrl}_`);
   } else if (!salesOpen(cfg)) {
     footer.push(`_Sales are paused while we polish the next version; the brief stays free. What we are fixing: ${siteBase(cfg)}/updates.html_`);
   }
@@ -454,7 +463,7 @@ export function toLlmsTxt(cfg) {
     lines.push("");
   }
   if (hasBuyLink(cfg)) {
-    lines.push("## Optional", `- [Support the run](${cfg.buyUrl}): pay what you want, from $${Number(cfg.price?.minUsd ?? 1)}.`, "");
+    lines.push("## Optional", `- [Tip the run](${cfg.buyUrl}): optional, unlocks nothing — pay what you want, from ${Number(cfg.price?.minUsd ?? 1)}.`, "");
   } else if (!salesOpen(cfg)) {
     lines.push("## Status", `- Sales are paused while we polish the next version. The brief stays free. What we are fixing: ${siteBase(cfg)}/updates.html`, "");
   }
@@ -739,7 +748,7 @@ function keysLine(bySection, labels) {
 // Evergreen landing page for the Deploy Kit (free open-source CLI + paid offline pack).
 // Product names, URLs and prices come from config.productLine; every outbound link carries the
 // neutral site attribution and a GoatCounter click event so product clicks are measurable.
-export function toDeployKit(cfg) {
+export function toDeployKit(cfg, updates = null) {
   const base = siteBase(cfg);
   const canonical = `${base}/deploy-kit.html`;
   const pick = (role) => (cfg.productLine || []).find((p) => p.role === role);
@@ -794,6 +803,29 @@ ${failure ? `<p><strong>Failure path.</strong> ${esc(failure.label)}: ${esc(Stri
     starterCard = starterCard.replace(/<a class="btn[^>]*>[^<]*<\/a>/, note);
     kitCard = kitCard.replace(/<a class="btn[^>]*>[^<]*<\/a>/, note);
   }
+
+  // Terms (refund days, support window, support issue link) and What's new: both come from
+  // config.terms / config.deploy.kitVersion and updates.json — never typed into this template.
+  const terms = cfg.terms || {};
+  const refundDays = Number(terms.refundDays || 0);
+  const supportHours = Number(terms.supportHours || 0);
+  const termsSection = terms.refundText || terms.supportText
+    ? `
+<h2>Terms, refunds and support</h2>
+<ul>
+${refundDays && terms.refundText ? `<li><strong>Refund:</strong> ${esc(terms.refundText)}</li>` : ""}
+${supportHours && terms.supportText ? `<li><strong>Support:</strong> ${esc(terms.supportText)}${terms.supportUrl ? ` <a href="${esc(terms.supportUrl)}">${esc(terms.supportLabel || "Open a support issue")}</a>.` : ""}</li>` : ""}
+<li><strong>Existing buyers:</strong> if a pack is ever paused again, your files stay yours — nothing is deleted.</li>
+</ul>`
+    : "";
+  const wn = whatsNew(cfg, updates);
+  const whatsNewSection = wn
+    ? `
+<h2>What's new in v${esc(String(cfg.deploy?.kitVersion || ""))}</h2>
+<p>${esc(wn.summary || "")}</p>
+<ul>${(wn.items || []).map((i) => `<li>${esc(i)}</li>`).join("")}</ul>
+<p>Full history: <a href="${esc(`${base}/updates.html`)}">updates</a>${repo ? ` · <a href="${esc(repoLink)}">CHANGELOG.md</a>` : ""}.</p>`
+    : "";
 
   const ld = {
     "@context": "https://schema.org",
@@ -894,6 +926,7 @@ ${timingSection}
 
 <h2>Copyright and credits</h2>
 <p>Upstream servers are <strong>never bundled, modified or relicensed</strong>. Each recipe only records the official npm package, a pinned version and its required inputs; <code>npx</code> fetches the package from npm at run time. Copyright in every server stays with its original authors, and the repository's <code>CREDITS.md</code> plus the kit's <code>kit/CREDITS-KIT.md</code> list each project's authors, repository and license. The CLI and starter recipes are MIT; the kit's own scripts and integration recipes remain © Airea2026. If an upstream author wants a recipe changed or removed, an issue on the repository is enough.</p>
+${termsSection}${whatsNewSection}
 
 <h2>More from ${esc(cfg.brand)}</h2>
 <p>The daily, source-linked MCP changelog is free: <a href="${esc(utmUrl(cfg.siteUrl, cfg, { source: "site", content: "deploy-kit" }))}">today's issue</a> · <a href="${esc(utmUrl(`${base}/archive/`, cfg, { source: "site", content: "deploy-kit" }))}">archive</a> · <a href="${esc(utmUrl(`${base}/signals.html`, cfg, { source: "site", content: "deploy-kit" }))}">cross-issue signals</a>.</p>
