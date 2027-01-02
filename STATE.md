@@ -557,3 +557,19 @@
 - **消费者四问 / v0.6 范围**：`.workbuddy/product-value-2027-01-02.md`。免费层「找问题」（doctor），付费层只卖 P1 省时间（实测计时）/ P2 失败回滚（自动回滚 + 破坏性测试）/ P3 排障参考（真实报错原文）。
 - **本轮新增门禁**：`npm run gate` / `gate:live`；CLI 破坏性测试 11 例；版本记录检查 3 项；下架态检查 2 项（`closed.notice`、`closed.no-checkout`）。
 - **v0.6 施工清单（每轮巡检取 1 项做）**：① `doctor --report=diag.json`；② 3 次实测接入计时 + before/after 表；③ `up.mjs` 握手失败自动回滚 + 测试；④ SOLUTIONS 每集成补真实报错原文；⑤ 商品页/kit README 补退款 14 天、支持响应时限、What's new；⑥ 3 位外部测试反馈；⑦ npm CLI 0.5.1 下架提示文案（当前 0.5.0 仍链向已下架商品页，待补）。全部完成并按四段门禁复检后才恢复上架。
+- **进度（2027-01-02 08:20 CST）**：① `doctor --report` ✅（CLI 0.5.1）；⑦ npm 下架态文案 ✅（`STORE_OPEN=false` → `/updates.html`）；剩余 ②③④⑤⑥（⑥ 改为自动化新用户模拟，见决策日志）。产品/套件/CLI 版本均为 0.5.1。
+
+## 决策日志（AI 代行，2027-01-02 08:20 CST，用户「由你来决定」）
+
+- **定价**：Deploy Kit 保留 $9 一次性 + 14 天无理由退款（不问原因）；Support & Kit 降格为纯打赏（PWYW ≥$1，页面首句写明「不买也能用全部免费内容」，不作卖点）；Archive & Data Pack $5 保留为离线数据包（次要、不推）；Deploy Starter 免费不变（无功能限制）。
+- **支持承诺**：GitHub Issue（`Airea2026/agent-stack-brief`，标题前缀 `support:`）48 小时内首次回复；不公开个人邮箱。
+- **重新上架**：v0.6 清单 ①–⑤、⑦ 完成 + 四段门禁全绿 → 由 AI 自主重新上架并在当轮汇报依据；不另等人工终审。原 ⑥「3 位外部测试者」改为「自动化新用户模拟」（全新目录只按文档命令从 0 跑通，纳入 gate）；外部真实反馈改为上架后 7 天内必办。
+- **依据**：消费者四问（`.workbuddy/product-value-2027-01-02.md`）；说不清省多少时间的功能不收费；不锁功能、不锁内容。
+
+## 动作台账（2027-01-02 08:20 CST，巡检 · 下架打磨第 1 项施工 + 用户授权代决）
+
+- **gap**：免费 CLI 缺「可带走的诊断报告」（doctor 只能看屏）；CLI 0.5.0 文案仍链向已下架店铺（404），免费用户被指向买不到的商品，报价 $9 名不副实。
+- **动作**：CLI 0.5.1（npm 已发）— `doctor --report[=<file>]`（默认 diag.json；含 clients/issues/--live 握手/summary；只含路径与环境变量名，测试断言不泄 env 值；`--json` 时路径走 stderr 保持 stdout 纯 JSON；不可写路径一行报错无堆栈）；`links.mjs` 新增 `STORE_OPEN=false` 单一开关，kit offer / after-value / unknown-recipe 全部改指 `/updates.html`（中性 UTM、不报价、不链 pocketsflow）。版本全线 0.5.1（CLI/kit/产品），三处 CHANGELOG 同步，starter 与 Deploy Kit 重打；站点 `updates.html` 新增条目；CLI 测试 44/44（+3 report 测试，链接测试按开关断言且「关店不得出现 pocketsflow」）。
+- **决定**：见「决策日志（AI 代行）」——$9 + 14 天退款、Support & Kit 纯打赏、Issue 支持 48h、AI 自决上架。
+- **预期**：免费层可产出可分享的诊断文件；关店期 CLI 输出零死链零报价；复检 `check-product --live` 保持 0 FAIL。
+- **复检**：下一轮巡检（`npx agent-stack-deploy doctor --report` 的 npm 0.5.1 传播复核 + `--live`）；店铺附件仍是 0.5.0 旧包，**重新上架时必须重传**（关店期 --live 不校验附件哈希）。

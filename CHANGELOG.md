@@ -19,6 +19,20 @@ Versions follow the bundle version (`config.json → deploy.kitVersion`, `kit/VE
 - Every release ships its changelog entry here, in `kit/CHANGELOG.md`, in the CLI `CHANGELOG.md`
   and on the storefront ("What's new").
 
+## [0.5.1] - 2027-01-02
+
+### Added
+- CLI `doctor --report[=<file>]` (npm `agent-stack-deploy@0.5.1`): writes the full diagnosis —
+  clients, issues with code/severity/fixable, `--live` handshake results, summary — to JSON for
+  sharing or archiving. Config paths and env var names only; a test asserts no env value leaks.
+
+### Changed
+- With the storefront closed, CLI output no longer links a paused checkout: the kit offer, the
+  after-value line and the unknown-recipe hint point at `/updates.html` (same neutral UTM) and
+  quote no price. `STORE_OPEN` in the CLI's `src/links.mjs` is the single switch.
+- Starter zip and Deploy Kit rebuilt with CLI 0.5.1 (kit content unchanged); `updates.html`
+  records the release.
+
 ## [0.5.0] - 2027-01-02
 
 ### Added

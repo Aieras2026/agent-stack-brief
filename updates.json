@@ -2,6 +2,17 @@
   "entries": [
     {
       "date": "2027-01-02",
+      "title": "CLI 0.5.1: doctor --report, and no dead links to a paused store",
+      "summary": "The free CLI got two changes while the paid kits stay off sale: the diagnosis can be exported as a file, and nothing it prints sends you to a checkout that is closed.",
+      "items": [
+        "doctor --report=diag.json writes the same findings as --json to a file you can attach to an issue or diff over time: clients, issue codes, --live handshake results. Config paths and env var names only — never an env value; a test asserts it.",
+        "While sales are paused, the CLI's kit offer, after-value line and unknown-recipe hint point at this page with the usual UTM instead of the unpublished store pages, and quote no price.",
+        "Version records updated together: CLI 0.5.1 (npm), product 0.5.1 (CHANGELOG.md), kit 0.5.1 (kit/CHANGELOG.md — kit content unchanged, ships the new CLI).",
+        "Free starter zip and Deploy Kit rebuilt on CLI 0.5.1; the store attachments are refreshed when the store reopens."
+      ]
+    },
+    {
+      "date": "2027-01-02",
       "title": "Sales paused while we polish v0.6 — and what v0.6 has to prove",
       "summary": "We took all five kits off sale. An audit from the buyer's side found the paid packs did not yet answer the only questions that matter: what problem does this find for me, what does it solve, how much time does it save, and why is it worth paying for.",
       "items": [
