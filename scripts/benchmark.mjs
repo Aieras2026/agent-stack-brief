@@ -61,6 +61,14 @@ const [pub, mine] = await Promise.all([
   key ? getJson("https://dev.to/api/articles/me/published?per_page=100", true).catch(() => []) : Promise.resolve([]),
 ]);
 const viewsById = new Map((Array.isArray(mine) ? mine : []).map((x) => [x.id, x.page_views_count ?? null]));
+// Drift guard: the comparison only counts ids listed in config.devtoCompare. Any account article
+// missing from both lists is silently excluded from the totals - surface it instead of undercounting
+// a line (this is how the C line "overtook" on comments before its 3 newer posts were added here).
+const mappedIds = new Set(allIds);
+const unmapped = (Array.isArray(mine) ? mine : [])
+  .filter((x) => x && x.id && !mappedIds.has(x.id))
+  .map((x) => ({ id: x.id, title: String(x.title || ""), publishedAt: x.published_at, views: x.page_views_count ?? null, comments: x.comments_count ?? 0 }))
+  .sort((p, q) => new Date(p.publishedAt) - new Date(q.publishedAt));
 
 const rows = pub.map((x) => {
   const body = x.body_html || "";
@@ -142,7 +150,7 @@ const peerTags = topTags(rows.filter((r) => r.line === "A").map((r) => r.tags), 
 const peer = peerTags.length ? await fetchPeer(peerTags) : { tags: [], byTag: {}, pooled: peerStats([]) };
 const aMedianReactions = median(rows.filter((r) => r.line === "A").map((r) => r.reactions));
 
-const out = { checkedAt: new Date().toISOString(), lineA: agg("A"), lineC: agg("C"), peer, rows };
+const out = { checkedAt: new Date().toISOString(), lineA: agg("A"), lineC: agg("C"), peer, unmapped, rows };
 
 if (process.argv.includes("--json")) {
   console.log(JSON.stringify(out, null, 2));
@@ -153,6 +161,10 @@ if (process.argv.includes("--json")) {
   console.log(`  A: ${a.posts} posts | views ${a.views} (avg ${a.viewsPerPost}) | reactions ${a.reactions} | comments ${a.comments} | reading median ${a.medianReadingMin}m | ${a.postsPerDay}/day | UTM own-links ${a.utmOwnLinks}/${a.ownLinks} (${a.utmPosts}/${a.posts} posts) | self-canonical ${a.selfCanonicalPosts}/${a.posts} | extLinks/post ${a.avgExtLinks}`);
   console.log(`  C: ${c.posts} posts | views ${c.views} (avg ${c.viewsPerPost}) | reactions ${c.reactions} | comments ${c.comments} | reading median ${c.medianReadingMin}m | ${c.postsPerDay}/day | UTM own-links ${c.utmOwnLinks}/${c.ownLinks} (${c.utmPosts}/${c.posts} posts) | self-canonical ${c.selfCanonicalPosts}/${c.posts} | extLinks/post ${c.avgExtLinks}`);
   console.log(`  views ratio A/C: ${c.viewsPerPost ? (a.viewsPerPost / c.viewsPerPost).toFixed(1) : "n/a"}x per post`);
+  if (unmapped.length) {
+    console.log(`  WARN: ${unmapped.length} account post(s) not in config.devtoCompare - excluded from both lines' totals:`);
+    for (const u of unmapped) console.log(`    ${u.id} ${String(u.views ?? "?").padStart(3)}v ${u.comments}c ${String(u.publishedAt).slice(0, 10)} | ${u.title.slice(0, 70)}`);
+  }
   const pp = peer.pooled;
   if (pp.n) {
     const gap = pp.medianReactions ? (aMedianReactions / pp.medianReactions).toFixed(2) : "n/a";

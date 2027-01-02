@@ -44,6 +44,12 @@ test("reverse lock: benchmark must report the peer gap, not only the A/C ratio",
   assert.match(src, /diagnostic only/, "A/C ratio must be labelled diagnostic, never a growth signal");
 });
 
+test("reverse lock: benchmark flags account posts missing from devtoCompare", () => {
+  const src = read("scripts/benchmark.mjs");
+  assert.match(src, /unmapped/, "benchmark must detect account articles absent from config.devtoCompare");
+  assert.match(src, /not in config\.devtoCompare/, "benchmark must print the drift warning when a line has unmapped posts");
+});
+
 test("reverse lock: anti-self-deception gate stays in the operating rules", () => {
   const traffic = read("playbooks/TRAFFIC.md");
   assert.match(traffic, /反自欺闸门/, "TRAFFIC.md keeps the gate");

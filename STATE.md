@@ -657,3 +657,16 @@
   - 同步：skill `agent-stack-patrol/SKILL.md` 阶段 0 改为指向 `playbooks/PATROL.md`；`playbooks/TRAFFIC.md` §4 加口径指针；`references/runbook.md` §5 原创帖规则与校准日期改齐；`channels.json` 更新 `updatedAt` 与 `policy.originalArticlesPerWeek` 表述、glama / pulsemcp 的 `next` 改为「已复上架，12:00 CST 外发窗口按 Q1 Glama → Q2 PulseMCP 推进」。
 - **验收证据**：`npm run gate`（brief 78 测试 / 本地 check-product 44 pass / test-kit 12）；重传受影响附件（primary / sample / archive，CDN sha256 MATCH）；`check-product --live` 96 pass · 0 warn · 0 skip · 0 fail；`playbooks/PATROL.md` 随仓库与 kit zip 分发（站点只发布 `out/`，不进站点）；CI digest 复核见下。
 - **复检**：下一轮巡检按 `playbooks/PATROL.md` S1–S11 执行；2027-01-04T23:46Z 后 outreach 额度、2027-01-05 12:00 CST 原创帖额度、2027-01-07 npm token、2027-01-09 外部反馈。
+
+## 动作台账（2027-01-02 11:52 CST，用户「C 线反超你了」→ 只读复核 + 补统计缺口；非外发）
+
+- **用户判据复核（只读公开指标；A 线 4 篇、C 线账号全部 7 篇）**：A 线 4 篇 **82 阅读 / 1 反应 / 8 评论**（篇均 20.5 阅读、2.0 评论）；C 线 7 篇 **51 阅读 / 1 反应 / 12 评论**（篇均 7.3 阅读、1.7 评论）。**结论：评论总数 C 12 > A 8，C 线已在评论维度反超**；C 线 12-31 起三篇 5419138（20 阅读）/ 5424630（10 阅读）/ 5428293（9 阅读、**10 评论**）持续有进账；A 线最新 5419241（Deploy Kit 发布文，发布约 51 小时）仅 1 阅读 / 0 评论。A 线仅在阅读总量（82 vs 51，篇均 2.8x）与 UTM 覆盖（29/29 vs 14/21）领先；peer gap 仍 0.00x（中位反应 0 vs 同标签中位 4），两条线都远低于同标签中位，**不作为胜利依据**。
+- **根因（口径缺口，非数据突变）**：`config.devtoCompare.cLine` 仍停在 4 篇旧文（5383938 / 5400784 / 5403397 / 5410215），benchmark 此前报 C 12 阅读 / 2 评论；C 线 12-31 之后新发的 3 篇未入清单，导致对比系统性低估 C 线。
+- **改动**：
+  - `config.json`：`devtoCompare.cLine` 4 → 7（补 5419138 / 5424630 / 5428293）。
+  - `scripts/benchmark.mjs`：新增漂移守门 —— 用 `me/published` 对照 `devtoCompare`，账号上未入清单的文章逐条打 `WARN ... not in config.devtoCompare`（阅读 / 评论 / 日期 / 标题），并写入 `--json` 的 `unmapped` 字段；C 线或 A 线再发新文不会被静默漏计。
+  - `test/peerbaseline.test.mjs`：新增反向断言锁死 `unmapped` 守门。
+- **口径修正后 benchmark**：A 4 篇 82 阅读（20.5）/ 1 反应 / 8 评论 / UTM 29/29；C 7 篇 51 阅读（7.3）/ 1 反应 / 12 评论 / UTM 14/21；A/C 篇均阅读 2.8x（diagnostic only）；peer gap 0.00x。
+- **本轮外发 = 0**：outreach 滚动周 3/3（下次 2027-01-04T23:46Z）、原创帖窗口最早 2027-01-05 12:00 CST、今日 12:00 前不动作；A 线 4 篇无新评论（停 42dfe / 42ldc / 435jj，均已回），无新回复可做。
+- **针对反超的下一步（写入计划，不改配额）**：① 01-05 12:00 CST 的 A 线原创帖选题面向「可被读者拿来复测/提问」的实测型（T2 实测数据 或 T5 问答回应，届时按 7 天滚动 ≤3 篇与模板轮换定）；② 5419241 阅读 1 的复盘：发布 51h 仅 1 阅读、0 评论，先查标题/标签/首段钩子与 canonical 指向，再决定是否在 01-05 新帖里导流；③ 评论目标：单篇 ≥3 条外部评论（C 线 5428293 单篇 10 条），以外链、清单与可复制命令换取「贴结果」式回复。
+- **验收**：`npm test` 79/79（含新增反向断言）、`benchmark --json` `unmapped: 0 / A 4 / C 7`；`npm run gate` 全绿（brief 79 测试 / 本地 check-product 44 pass / test-kit 12）；按新 dist 重传 primary / sample / archive（CDN sha256 均 MATCH，published=true、文案未改）；`node scripts/check-product.mjs --live` **96 pass · 0 warn · 0 skip · 0 fail**。
