@@ -142,6 +142,13 @@ export function checkLocal({ rootDir = root, cfg } = {}) {
     const bad = recipeSpecs.filter((r) => (r.args || []).some((a) => deprecated.some((d) => String(a).startsWith(d)))).map((r) => r.id);
     if (!bad.length) add("PASS", "kit.no-deprecated", `no integration recipe uses an archived upstream package (${recipeSpecs.length} recipes checked)`);
     else add("FAIL", "kit.no-deprecated", `integration recipes still using deprecated packages: ${bad.join(", ")}`);
+    const credits = z.get("agent-stack-deploy-kit/kit/CREDITS-KIT.md")?.toString("utf8") || "";
+    const missingCredit = recipeSpecs.filter((r) => {
+      const spec = (r.args || []).find((a) => typeof a === "string" && !a.startsWith("-") && a.includes("@"));
+      return !spec || !credits.includes(spec) || !credits.includes(r.credit?.repo || "");
+    }).map((r) => r.id);
+    if (!missingCredit.length) add("PASS", "kit.credits", `CREDITS-KIT.md names the package and upstream repo of all ${recipeSpecs.length} integration recipes`);
+    else add("FAIL", "kit.credits", `CREDITS-KIT.md is missing the package or upstream repo of: ${missingCredit.join(", ")}`);
   }
 
   // --- version records: every shipped bundle says what changed in its version ----
@@ -291,10 +298,10 @@ export async function checkLive({ rootDir = root, cfg, pfKey, fetchImpl = fetch 
       if (!n.startsWith(`${prefix}/recipes/`) && !n.startsWith(`${prefix}/kit/recipes/`)) continue;
       const r = json(buf);
       const spec = (r.args || []).find((a) => typeof a === "string" && !a.startsWith("-") && a.includes("@"));
-      if (spec) specs.set(`${r.id}`, spec);
+      if (spec) specs.set(`${r.id}`, { spec, node: r.node || null });
     }
   }
-  for (const [id, spec] of specs) {
+  for (const [id, { spec, node: recipeNode }] of specs) {
     const at = spec.lastIndexOf("@");
     const pkg = at > 0 ? spec.slice(0, at) : spec;
     const pin = at > 0 ? spec.slice(at + 1) : "";
@@ -303,6 +310,9 @@ export async function checkLive({ rootDir = root, cfg, pfKey, fetchImpl = fetch 
       const latest = j["dist-tags"]?.latest;
       const v = j.versions?.[latest] || {};
       if (v.deprecated) { add("FAIL", "live.npm-deprecated", `${id}: ${pkg}@${latest} is deprecated — ${String(v.deprecated).slice(0, 80)}`); continue; }
+      const declared = j.versions?.[pin]?.engines?.node || null;
+      if ((declared || null) === (recipeNode || null)) add("PASS", "live.npm-engines", `${id}: recipe node "${recipeNode || "(none)"}" == npm engines "${declared || "(none)"}"`);
+      else add("FAIL", "live.npm-engines", `${id}: recipe node "${recipeNode || ""}" != npm engines "${declared || ""}" for ${pkg}@${pin} — the declared runtime drifted`);
       if (latest === pin) add("PASS", "live.npm-pin", `${id}: ${pkg}@${pin} is latest and maintained`);
       else add("WARN", "live.npm-drift", `${id}: pinned ${pin}, latest ${latest} (maintained, newer available)`);
     } catch (e) { add("WARN", "live.npm", `${id}: registry lookup failed (${e.message})`); }

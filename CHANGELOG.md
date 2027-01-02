@@ -19,6 +19,26 @@ Versions follow the bundle version (`config.json → deploy.kitVersion`, `kit/VE
 - Every release ships its changelog entry here, in `kit/CHANGELOG.md`, in the CLI `CHANGELOG.md`
   and on the storefront ("What's new").
 
+## [0.5.2] - 2027-01-02
+
+### Fixed — technical re-check of the paid pack against npm and a second OS
+- `up.mjs` rollback: a failed handshake restores the previous entry (or removes a new one) and
+  exits 1 instead of 0; `--keep-failed` keeps the entry when you want to inspect it.
+- Windows: a client config that starts a server with `command: "node"` no longer fails its
+  handshake because `node` was rewritten to a non-existent `node.cmd`.
+- Client configs are written atomically (temp file + rename).
+- Runtime honesty: Node 22.23.4 is the tested runtime (CLI test suite on Windows 11 and Ubuntu
+  22.04); upstream `engines.node` is recorded per recipe (four reference servers >=24, dbhub
+  >=22.5.0, firecrawl >=22.18.0) and shown at preflight / up time.
+- Credits: mcp-remote → punkpeye/mcp-remote; the four reference servers are in an
+  MIT → Apache-2.0 transition.
+
+### Added
+- `scripts/test-kit.mjs` (in `npm run gate`): unpacks the shipped kit zip and proves rollback,
+  exit codes, `--no-verify`, `--keep-failed` and preflight's node fields without network.
+- `check-product`: `live.npm-engines` (recipe node == npm engines of the pinned version) and
+  `kit.credits` (each integration recipe's package + upstream repo named in CREDITS-KIT.md).
+
 ## [0.5.1] - 2027-01-02
 
 ### Added

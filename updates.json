@@ -2,6 +2,19 @@
   "entries": [
     {
       "date": "2027-01-02",
+      "title": "v0.5.2: a failed handshake now rolls back, and every runtime claim is checked against npm",
+      "summary": "A hostile re-check of the paid pack: run every error message, compare every version, license and Node requirement with npm, and run the CLI tests on a second operating system. Six claims did not hold; all six are fixed and now locked by the gate.",
+      "items": [
+        "up.mjs: a server that fails its handshake is rolled back (previous entry restored, or removed if new), the config it created is deleted when nothing in it worked, and the command exits 1. --keep-failed keeps the entry for inspection.",
+        "Windows: a client config that starts a server with command \"node\" works again — the handshake used to look for a non-existent node.cmd.",
+        "Client configs are written atomically (temp file + rename) after the backup.",
+        "Runtime: Node 22.23.4 is the tested runtime, on Windows 11 and Ubuntu 22.04 (CLI tests pass on both). Each recipe records the upstream engines.node (four reference servers >=24, playwright >=20, context7 >=20.18.1, dbhub >=22.5.0, firecrawl >=22.18.0); preflight and up print a note when your Node is below it.",
+        "Measured cost is now stated per integration: brave-search 9 tools, ~31.2k tokens/turn, 2.5 s; firecrawl 41 tools, ~43.7k tokens/turn, 13.4 s. The handshake answers before any API call — it does not prove the key.",
+        "Credits corrected: mcp-remote is published from punkpeye/mcp-remote (formerly geelen/mcp-remote); the four @modelcontextprotocol reference servers are in an MIT → Apache-2.0 transition, not plain MIT."
+      ]
+    },
+    {
+      "date": "2027-01-02",
       "title": "CLI 0.5.1: doctor --report, and no dead links to a paused store",
       "summary": "The free CLI got two changes while the paid kits stay off sale: the diagnosis can be exported as a file, and nothing it prints sends you to a checkout that is closed.",
       "items": [
